@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中會考生物｜脊椎動物五大類總比較</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f9;
+      --border: #dde4ee;
+      --text: #1f2937;
+      --text-muted: #5b6676;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --fish: #0284c7;
+      --fish-bg: #e0f2fe;
+      --amphibian: #16a34a;
+      --amphibian-bg: #dcfce7;
+      --reptile: #ca8a04;
+      --reptile-bg: #fef9c3;
+      --bird: #db2777;
+      --bird-bg: #fce7f3;
+      --mammal: #7c3aed;
+      --mammal-bg: #ede9fe;
+      --invert: #64748b;
+      --invert-bg: #f1f5f9;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.96rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: #b8c5d6; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: #1d4ed8; }
+    .btn.hero-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .btn.hero-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Tabs */
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #b8c5d6; }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    section.panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    section.panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p.sub {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Controls bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: #94a3b8; }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    thead th {
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+
+    thead th.label-col {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      width: 120px;
+    }
+
+    th.col-fish { background: var(--fish-bg); color: var(--fish); }
+    th.col-amphibian { background: var(--amphibian-bg); color: var(--amphibian); }
+    th.col-reptile { background: var(--reptile-bg); color: #a16207; }
+    th.col-bird { background: var(--bird-bg); color: var(--bird); }
+    th.col-mammal { background: var(--mammal-bg); color: var(--mammal); }
+
+    tbody td.row-label {
+      background: #fafbfd;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover td.row-label { background: #f1f5f9; }
+
+    td.dimmed {
+      opacity: 0.28;
+      transition: opacity 0.2s ease;
+    }
+    td.highlighted {
+      background: #fffbeb !important;
+      box-shadow: inset 0 0 0 2px #f59e0b;
+      transition: all 0.2s ease;
+    }
+
+    /* Hide / Recall mode */
+    body.recall-mode td.recall-cell {
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+    body.recall-mode td.recall-cell:not(.revealed) > * ,
+    body.recall-mode td.recall-cell:not(.revealed) {
+      color: transparent !important;
+      text-shadow: none !important;
+    }
+    body.recall-mode td.recall-cell:not(.revealed) {
+      background: #e9eff7 !important;
+    }
+    body.recall-mode td.recall-cell:not(.revealed)::after {
+      content: "點我顯示";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b6b80;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 1px 0;
+    }
+    .tag-fish { background: var(--fish-bg); color: var(--fish); }
+    .tag-amphibian { background: var(--amphibian-bg); color: var(--amphibian); }
+    .tag-reptile { background: var(--reptile-bg); color: #a16207; }
+    .tag-bird { background: var(--bird-bg); color: var(--bird); }
+    .tag-mammal { background: var(--mammal-bg); color: var(--mammal); }
+    .tag-invert { background: var(--invert-bg); color: var(--invert); }
+
+    .note-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .mnemonic {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .mnemonic .title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+    .mnemonic .verse {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #78350f;
+      letter-spacing: 0.03em;
+    }
+
+    /* Evolution cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .evo-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fcfdff;
+    }
+    .evo-step {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .evo-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .evo-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.92rem; }
+
+    .flow-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      justify-content: center;
+    }
+    .flow-node {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .flow-arrow { color: var(--text-muted); font-weight: 800; }
+
+    /* Trap grid */
+    .search-input {
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .trap-item {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .trap-name { font-weight: 800; font-size: 1rem; }
+    .trap-why { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .quiz-q h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 700; }
+    .opt-btn:disabled { cursor: default; }
+
+    .explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      display: none;
+    }
+    .explain.show { display: block; }
+    .explain.ok { background: var(--ok-bg); color: #14532d; }
+    .explain.bad { background: var(--bad-bg); color: #7f1d1d; }
+
+    /* Bonus notes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .bonus-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fcfdff;
+    }
+    .bonus-box h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .bonus-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.92rem; }
+    .bonus-box li { margin-bottom: 5px; }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 26px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header.hero { background: #1d4ed8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      nav.tabs, .hero-actions, .controls, .quiz-meta { display: none !important; }
+      section.panel { display: block !important; page-break-inside: avoid; }
+      .card { box-shadow: none; border-color: #cbd5e1; }
+      body.recall-mode td.recall-cell { color: inherit !important; background: transparent !important; }
+      body.recall-mode td.recall-cell::after { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">國中教育會考｜生物重點整理</span>
+        <h1>脊椎動物五大類總比較</h1>
+        <p>魚類・兩生類・爬蟲類・鳥類・哺乳類｜支援重點標示、遮蔽背誦、陷阱搜尋與即時測驗</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn hero-btn" id="toggleRecallBtn" type="button">🙈 開啟遮蔽背誦</button>
+        <button class="btn hero-btn" type="button" onclick="window.print()">🖨️ 列印全部</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="compare" role="tab">📊 五大類總比較表</button>
+      <button class="tab-btn" data-tab="evolution" role="tab">🧬 三大演化分界點</button>
+      <button class="tab-btn" data-tab="traps" role="tab">⚠️ 名字騙人陷阱清單</button>
+      <button class="tab-btn" data-tab="quiz" role="tab">✏️ 會考快問快答</button>
+      <button class="tab-btn" data-tab="bonus" role="tab">📝 延伸筆記（前兩題）</button>
+    </nav>
+
+    <!-- Panel 1: Comparison Table -->
+    <section class="panel active" id="panel-compare">
+      <div class="card">
+        <h2>五大類核心特徵比較</h2>
+        <p class="sub">點下方標籤可自動醒目提示符合條件的欄位；開啟右上角「遮蔽背誦」後，點任意格子即可翻開答案自我抽考。</p>
+
+        <div class="controls">
+          <div class="chip-group" id="highlightGroup">
+            <button class="chip active" data-filter="none" type="button">顯示全部</button>
+            <button class="chip" data-filter="endotherm" type="button">🔥 內溫（恆溫）</button>
+            <button class="chip" data-filter="ectotherm" type="button">❄️ 外溫（變溫）</button>
+            <button class="chip" data-filter="internal" type="button">體內受精</button>
+            <button class="chip" data-filter="external" type="button">體外受精</button>
+            <button class="chip" data-filter="shell" type="button">離水繁殖（有殼／胎生）</button>
+          </div>
+          <button class="btn" id="revealAllBtn" type="button" style="display:none;">全部翻開</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="compareTable">
+            <thead>
+              <tr>
+                <th class="label-col">比較項目</th>
+                <th class="col-fish">🐟 魚類</th>
+                <th class="col-amphibian">🐸 兩生類</th>
+                <th class="col-reptile">🐢 爬蟲類</th>
+                <th class="col-bird">🦅 鳥類</th>
+                <th class="col-mammal">🐬 哺乳類</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">體表特徵</td>
+                <td class="recall-cell">潮濕、多有<strong>鱗片</strong>與黏液</td>
+                <td class="recall-cell">裸露、<strong>潮濕</strong>、有黏液（無鱗／羽／毛）</td>
+                <td class="recall-cell" data-tags="shell"><strong>乾燥</strong>、有<strong>鱗片或骨板</strong></td>
+                <td class="recall-cell" data-tags="endotherm">有<strong>羽毛</strong>（腳部有鱗片）</td>
+                <td class="recall-cell" data-tags="endotherm">有<strong>毛髮</strong>（具<strong>乳腺</strong>）</td>
+              </tr>
+              <tr>
+                <td class="row-label">呼吸構造</td>
+                <td class="recall-cell"><strong>鰓</strong></td>
+                <td class="recall-cell">幼體：<strong>鰓</strong><br>成體：<strong>肺＋皮膚</strong></td>
+                <td class="recall-cell"><strong>肺</strong></td>
+                <td class="recall-cell"><strong>肺</strong>（＋氣囊協助）</td>
+                <td class="recall-cell"><strong>肺</strong></td>
+              </tr>
+              <tr>
+                <td class="row-label">受精方式</td>
+                <td class="recall-cell" data-tags="external">多為<strong>體外</strong></td>
+                <td class="recall-cell" data-tags="external"><strong>體外</strong></td>
+                <td class="recall-cell" data-tags="internal shell"><strong>體內</strong></td>
+                <td class="recall-cell" data-tags="internal shell"><strong>體內</strong></td>
+                <td class="recall-cell" data-tags="internal shell"><strong>體內</strong></td>
+              </tr>
+              <tr>
+                <td class="row-label">生殖方式</td>
+                <td class="recall-cell" data-tags="external">多為<strong>卵生</strong>（卵無殼）</td>
+                <td class="recall-cell" data-tags="external"><strong>卵生</strong>（卵無殼）</td>
+                <td class="recall-cell" data-tags="shell">多為<strong>卵生</strong>（卵有殼）</td>
+                <td class="recall-cell" data-tags="shell"><strong>卵生</strong>（硬殼卵）</td>
+                <td class="recall-cell" data-tags="shell">多為<strong>胎生</strong>（＋哺乳）</td>
+              </tr>
+              <tr>
+                <td class="row-label">體溫調節</td>
+                <td class="recall-cell" data-tags="ectotherm"><strong>外溫</strong>（變溫）</td>
+                <td class="recall-cell" data-tags="ectotherm"><strong>外溫</strong>（變溫）</td>
+                <td class="recall-cell" data-tags="ectotherm"><strong>外溫</strong>（變溫）</td>
+                <td class="recall-cell" data-tags="endotherm"><strong>內溫</strong>（恆溫）</td>
+                <td class="recall-cell" data-tags="endotherm"><strong>內溫</strong>（恆溫）</td>
+              </tr>
+              <tr>
+                <td class="row-label">心臟（補充）</td>
+                <td class="recall-cell">1 心房 1 心室</td>
+                <td class="recall-cell">2 心房 1 心室</td>
+                <td class="recall-cell">多為 2 心房 1 心室<br><small style="color:#64748b;">（心室有不完全隔膜）</small></td>
+                <td class="recall-cell" data-tags="endotherm"><strong>2 心房 2 心室</strong></td>
+                <td class="recall-cell" data-tags="endotherm"><strong>2 心房 2 心室</strong></td>
+              </tr>
+              <tr>
+                <td class="row-label">代表生物</td>
+                <td class="recall-cell">鯉魚、鯊魚、海馬、彈塗魚、魟魚</td>
+                <td class="recall-cell">青蛙、蟾蜍、蠑螈、山椒魚</td>
+                <td class="recall-cell">烏龜、鱷魚、蛇、壁虎、蜥蜴</td>
+                <td class="recall-cell">麻雀、老鷹、企鵝、鴕鳥</td>
+                <td class="recall-cell">人、鯨魚、海豚、蝙蝠、鴨嘴獸</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>特別例外補充：</strong>
+          魚類與爬蟲類中有少數種類（例如大肚魚、孔雀魚、部分鯊魚與蛇類）採<strong>體內受精</strong>，且受精卵在母體內孵化；哺乳類中，<strong>鴨嘴獸、針鼴</strong>為少數<strong>卵生</strong>哺乳類，但仍具毛髮、內溫、會分泌乳汁哺育幼體。
+        </div>
+
+        <div class="mnemonic">
+          <div class="title">一句話記憶口訣</div>
+          <div class="verse">魚兩體外卵無殼，爬鳥體內卵有殼；<br>爬蟲開始全陸生，鳥哺內溫四腔室。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Evolution -->
+    <section class="panel" id="panel-evolution">
+      <div class="card">
+        <h2>會考最愛考的三個「演化分界點」</h2>
+        <p class="sub">背表格容易忘，抓準這三個關鍵轉變，遇到沒看過的動物也能快速判斷！</p>
+
+        <div class="grid-3">
+          <div class="evo-card">
+            <span class="evo-step">分界點 1｜離水繁殖</span>
+            <h3>受精方式與卵的保護</h3>
+            <ul>
+              <li><strong>魚類、兩生類：</strong>多為<strong>體外受精＋無殼卵</strong>，必須在水中完成受精與發育。</li>
+              <li><strong>爬蟲類、鳥類、哺乳類：</strong>皆為<strong>體內受精</strong>（搭配有殼卵或胎生），繁殖擺脫對水的依賴。</li>
+            </ul>
+          </div>
+
+          <div class="evo-card">
+            <span class="evo-step">分界點 2｜真正登陸</span>
+            <h3>體表防水（防散失水分）</h3>
+            <ul>
+              <li><strong>兩生類：</strong>只是<strong>過渡階段</strong>，成體仍需潮濕皮膚協助呼吸，離不開水邊。</li>
+              <li><strong>爬蟲類：</strong>是第一群能<strong>完全適應陸地生活</strong>的脊椎動物（乾燥鱗片／骨板＋體內受精＋有殼卵）。</li>
+            </ul>
+          </div>
+
+          <div class="evo-card">
+            <span class="evo-step">分界點 3｜體溫恆定</span>
+            <h3>內溫動物 vs. 外溫動物</h3>
+            <ul>
+              <li><strong>魚類、兩生類、爬蟲類：</strong>都是<strong>外溫動物</strong>，體溫隨環境波動，調節多靠行為（曬太陽／躲陰涼）。</li>
+              <li><strong>鳥類、哺乳類：</strong>才是<strong>內溫動物</strong>（羽毛／毛髮保溫＋兩心房兩心室，供氧效率高）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-bar" aria-label="脊椎動物演化順序">
+          <span class="flow-node tag-fish">🐟 魚類（全水生）</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node tag-amphibian">🐸 兩生類（水陸過渡）</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node tag-reptile">🐢 爬蟲類（完全陸生）</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node tag-bird">🦅 鳥類（內溫＋飛行）</span>
+          <span class="flow-arrow">／</span>
+          <span class="flow-node tag-mammal">🐬 哺乳類（內溫＋哺乳）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Traps -->
+    <section class="panel" id="panel-traps">
+      <div class="card">
+        <h2>名字／外型最容易騙人的分類陷阱</h2>
+        <p class="sub">先搜尋動物名稱或點選正確分類篩選，考前快速掃一遍就不容易被騙！</p>
+
+        <div class="controls">
+          <input class="search-input" id="trapSearch" type="search" placeholder="搜尋動物（例：山椒魚、鯨、鴨嘴獸…）" />
+          <div class="chip-group" id="trapFilters">
+            <button class="chip active" data-cat="all" type="button">全部</button>
+            <button class="chip" data-cat="mammal" type="button">哺乳類</button>
+            <button class="chip" data-cat="bird" type="button">鳥類</button>
+            <button class="chip" data-cat="amphibian" type="button">兩生類</button>
+            <button class="chip" data-cat="reptile" type="button">爬蟲類</button>
+            <button class="chip" data-cat="fish" type="button">魚類</button>
+            <button class="chip" data-cat="invert" type="button">無脊椎動物</button>
+          </div>
+        </div>
+
+        <div class="trap-grid" id="trapGrid"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz">
+      <div class="card">
+        <h2>會考風格快問快答（共 8 題）</h2>
+        <p class="sub">點選選項立刻批改並顯示詳解，答錯也沒關係，看完解析馬上重測！</p>
+
+        <div class="quiz-meta">
+          <span id="quizScore">作答進度：0 / 8　｜　答對：0 題</span>
+          <button class="btn" id="resetQuizBtn" type="button">🔄 重新測驗</button>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Panel 5: Bonus Notes -->
+    <section class="panel" id="panel-bonus">
+      <div class="card">
+        <h2>同場補充筆記（本次對話整理）</h2>
+        <p class="sub">順手把剛剛問過的另外兩個常考觀念也收在這裡，一併複習！</p>
+
+        <div class="grid-2">
+          <div class="bonus-box">
+            <h3>🔬 細胞質流動（胞質環流）</h3>
+            <ul>
+              <li><strong>觀察方式：</strong>水蘊草葉片放在複式顯微鏡下，觀察<strong>葉綠體</strong>被細胞質帶著沿邊緣繞圈移動。</li>
+              <li><strong>生理功能：</strong>加速細胞內物質運輸、帶動葉綠體均勻受光；在變形蟲則與偽足運動／攝食有關。</li>
+              <li><strong>重要性質：</strong>需消耗能量（ATP），只有<strong>活細胞</strong>會發生（與不需耗能的布朗運動不同）。</li>
+              <li><strong>會考陷阱 1（方向）：</strong>顯微鏡成像為上下顛倒、左右相反（平面旋轉 180°），<strong>順時針看起來還是順時針</strong>！</li>
+              <li><strong>會考陷阱 2（移玻片）：</strong>口訣「<strong>偏哪裡，往哪裡移</strong>」（葉綠體往右上跑出視野，玻片就往右上推）。</li>
+            </ul>
+          </div>
+
+          <div class="bonus-box">
+            <h3>🌡️ 體溫調節中樞：下視丘 vs. 腦幹</h3>
+            <ul>
+              <li><strong>正確科學答案：</strong>人體真正的體溫調節中樞（以及水分／口渴、飢餓調節）位於間腦的<strong>下視丘</strong>。</li>
+              <li><strong>會考應答原則：</strong>
+                <br>• 選項有「下視丘」→ 選<strong>下視丘</strong>
+                <br>• 選項只有「大腦、小腦、腦幹、脊髓」→ 選<strong>腦幹</strong>
+              </li>
+              <li><strong>更常考的重點（調節機制）：</strong>
+                <br>• <strong>太熱（散熱↑）：</strong>皮膚微血管<strong>擴張</strong>、<strong>排汗</strong>增加、食慾下降
+                <br>• <strong>太冷（散熱↓／產熱↑）：</strong>皮膚微血管<strong>收縮</strong>、發抖、食慾增加
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      國中教育會考自然科複習小卡｜可離線開啟、列印或另存 PDF
+    </footer>
+  </div>
+
+  <script>
+    // --- Tabs ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('section.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- Recall (hide cells) mode ---
+    const toggleRecallBtn = document.getElementById('toggleRecallBtn');
+    const revealAllBtn = document.getElementById('revealAllBtn');
+    const recallCells = document.querySelectorAll('.recall-cell');
+
+    toggleRecallBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('recall-mode');
+      toggleRecallBtn.textContent = active ? '👁️ 關閉遮蔽背誦' : '🙈 開啟遮蔽背誦';
+      revealAllBtn.style.display = active ? 'inline-block' : 'none';
+      if (active) {
+        // Switch to compare tab so user immediately sees it working
+        document.querySelector('.tab-btn[data-tab="compare"]').click();
+        recallCells.forEach(c => c.classList.remove('revealed'));
+      } else {
+        recallCells.forEach(c => c.classList.remove('revealed'));
+      }
+    });
+
+    recallCells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        if (document.body.classList.contains('recall-mode')) {
+          cell.classList.toggle('revealed');
+        }
+      });
+    });
+
+    revealAllBtn.addEventListener('click', () => {
+      const anyHidden = Array.from(recallCells).some(c => !c.classList.contains('revealed'));
+      recallCells.forEach(c => c.classList.toggle('revealed', anyHidden));
+      revealAllBtn.textContent = anyHidden ? '全部遮住' : '全部翻開';
+    });
+
+    // --- Table highlight filter ---
+    const highlightChips = document.querySelectorAll('#highlightGroup .chip');
+    highlightChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        highlightChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        recallCells.forEach(cell => {
+          cell.classList.remove('dimmed', 'highlighted');
+          if (filter === 'none') return;
+          const tags = (cell.dataset.tags || '').split(/\s+/).filter(Boolean);
+          if (tags.includes(filter)) {
+            cell.classList.add('highlighted');
+          } else {
+            cell.classList.add('dimmed');
+          }
+        });
+      });
+    });
+
+    // --- Traps data ---
+    const trapsData = [
+      { name: '鯨魚、海豚', cat: 'mammal', label: '哺乳類', why: '住水裡、名字有「魚」，但用肺呼吸、胎生、會哺乳。' },
+      { name: '蝙蝠', cat: 'mammal', label: '哺乳類', why: '會飛，但體表有毛髮（不是羽毛）、胎生、哺乳。' },
+      { name: '鴨嘴獸、針鼴', cat: 'mammal', label: '哺乳類', why: '少數會下蛋（卵生）的哺乳類，但有毛髮、內溫、會哺乳。' },
+      { name: '企鵝、鴕鳥', cat: 'bird', label: '鳥類', why: '雖然不會飛，但有羽毛、用肺呼吸、產硬殼卵、內溫。' },
+      { name: '山椒魚', cat: 'amphibian', label: '兩生類', why: '名字有「魚」，但幼體用鰓、成體用肺與潮濕皮膚呼吸。' },
+      { name: '蠑螈', cat: 'amphibian', label: '兩生類', why: '外型很像蜥蜴，但皮膚潮濕裸露、無鱗片，屬於兩生類。' },
+      { name: '烏龜、鱷魚', cat: 'reptile', label: '爬蟲類', why: '常在水邊活動，但體表乾燥有骨板／鱗片、體內受精、卵有殼。' },
+      { name: '壁虎、蜥蜴、蛇', cat: 'reptile', label: '爬蟲類', why: '皮膚乾燥有鱗片、用肺呼吸、外溫動物，並非兩生類。' },
+      { name: '海馬、彈塗魚、鯊魚、魟魚', cat: 'fish', label: '魚類', why: '外型特別或能爬上泥灘，但仍用鰓呼吸、具鰭，屬魚類。' },
+      { name: '章魚、魷魚、烏賊、墨魚', cat: 'invert', label: '無脊椎動物', why: '名字都有「魚」，其實是軟體動物，連脊椎骨都沒有！' },
+      { name: '鮑魚、文蛤', cat: 'invert', label: '無脊椎動物', why: '軟體動物，沒有脊椎骨。' },
+      { name: '衣魚、星魚（海星）', cat: 'invert', label: '無脊椎動物', why: '衣魚是昆蟲（節肢動物）；海星是棘皮動物，都不是魚。' }
+    ];
+
+    const trapGrid = document.getElementById('trapGrid');
+    const trapSearch = document.getElementById('trapSearch');
+    const trapFilterBtns = document.querySelectorAll('#trapFilters .chip');
+    let activeTrapCat = 'all';
+
+    function renderTraps() {
+      const q = trapSearch.value.trim();
+      const filtered = trapsData.filter(item => {
+        const matchCat = activeTrapCat === 'all' || item.cat === activeTrapCat;
+        const matchText = !q || item.name.includes(q) || item.label.includes(q) || item.why.includes(q);
+        return matchCat && matchText;
+      });
+      if (filtered.length === 0) {
+        trapGrid.innerHTML = '<p style="color:#64748b;grid-column:1/-1;text-align:center;margin:16px 0;">找不到符合的動物，試試看別的關鍵字。</p>';
+        return;
+      }
+      trapGrid.innerHTML = filtered.map(item => `
+        <div class="trap-item">
+          <div class="trap-top">
+            <span class="trap-name">${item.name}</span>
+            <span class="tag tag-${item.cat}">${item.label}</span>
+          </div>
+          <p class="trap-why">${item.why}</p>
+        </div>
+      `).join('');
+    }
+
+    trapSearch.addEventListener('input', renderTraps);
+    trapFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        trapFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTrapCat = btn.dataset.cat;
+        renderTraps();
+      });
+    });
+    renderTraps();
+
+    // --- Quiz ---
+    const quizData = [
+      {
+        q: '1. 下列哪一種動物的體表乾燥、具有鱗片或骨板，是第一群能「完全適應陸地生活」的脊椎動物類群？',
+        options: ['山椒魚', '鱷魚', '蟾蜍', '海馬'],
+        answer: 1,
+        explain: '鱷魚屬於爬蟲類，具乾燥鱗片／骨板、體內受精且卵有殼，能完全適應陸地生活。山椒魚與蟾蜍為兩生類，海馬為魚類。'
+      },
+      {
+        q: '2. 關於「兩生類」命名的原因，下列何者最正確？',
+        options: ['牠們可以發出兩種不同的叫聲', '只要會游泳又會上岸的動物都是兩生類', '幼體在水中以鰓呼吸，成體可在陸地以肺和皮膚呼吸', '一生同時具有卵生與胎生兩種生殖方式'],
+        answer: 2,
+        explain: '「兩生」是指生活史有兩種形態（幼體水生用鰓、成體水陸兩棲用肺＋潮濕皮膚），並非會叫兩種聲音或會游泳就算。'
+      },
+      {
+        q: '3. 鴨嘴獸會「產卵」，但科學家仍將牠歸類為哺乳類，最主要的原因是？',
+        options: ['牠生活在水中且會游泳', '牠具有毛髮且會分泌乳汁哺育幼體', '牠是外溫動物且有硬殼卵', '牠用鰓呼吸'],
+        answer: 1,
+        explain: '鴨嘴獸與針鼴屬於少數的卵生哺乳類，判定哺乳類的關鍵特徵是「有毛髮、內溫、具乳腺會哺乳」。'
+      },
+      {
+        q: '4. 下列四種動物中，哪一種和「鯨魚」屬於同一類？',
+        options: ['鯊魚', '海龜', '蝙蝠', '章魚'],
+        answer: 2,
+        explain: '鯨魚與蝙蝠都是哺乳類！鯊魚是魚類，海龜是爬蟲類，章魚是無脊椎動物（軟體動物）。'
+      },
+      {
+        q: '5. 下列哪一組動物「全部」都是內溫（恆溫）動物？',
+        options: ['企鵝、鯨魚', '青蛙、麻雀', '蛇、老鷹', '海豚、烏龜'],
+        answer: 0,
+        explain: '只有鳥類與哺乳類是內溫動物。企鵝（鳥類）與鯨魚（哺乳類）皆是內溫動物。'
+      },
+      {
+        q: '6. 下列名稱中帶有「魚」字的生物，哪一種屬於「兩生類」？',
+        options: ['彈塗魚', '鮑魚', '山椒魚', '鯨魚'],
+        answer: 2,
+        explain: '山椒魚是兩生類！彈塗魚是魚類，鮑魚是無脊椎動物（軟體動物），鯨魚是哺乳類。'
+      },
+      {
+        q: '7. 魚類與兩生類通常需要把卵產在水中，最主要的原因是牠們皆具有哪一項共同特徵？',
+        options: ['內溫動物', '卵無硬殼，且多為體外受精', '具有羽毛保護卵', '使用氣囊協助呼吸'],
+        answer: 1,
+        explain: '魚類與兩生類多為體外受精、卵無殼，若離開水環境，精子無法游動且卵會乾死。'
+      },
+      {
+        q: '8. 某種未知的脊椎動物特徵如下：「體內受精、卵有硬殼、用肺呼吸、外溫動物」。牠最可能屬於哪一類？',
+        options: ['兩生類', '爬蟲類', '鳥類', '哺乳類'],
+        answer: 1,
+        explain: '體內受精＋有殼卵＝爬蟲類或鳥類；再加上「外溫動物」，即可鎖定是「爬蟲類」！（鳥類為內溫動物）'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreEl = document.getElementById('quizScore');
+    let answered = 0;
+    let correct = 0;
+
+    function updateScore() {
+      quizScoreEl.textContent = `作答進度：${answered} / ${quizData.length}　｜　答對：${correct} 題`;
+    }
+
+    function renderQuiz() {
+      answered = 0;
+      correct = 0;
+      updateScore();
+      quizContainer.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-q" data-idx="${idx}">
+          <h3>${item.q}</h3>
+          <div class="options">
+            ${item.options.map((opt, oi) => `
+              <button class="opt-btn" type="button" data-q="${idx}" data-o="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>
+            `).join('')}
+          </div>
+          <div class="explain" id="exp-${idx}"></div>
+        </div>
+      `).join('');
+
+      quizContainer.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          const data = quizData[qi];
+          const group = quizContainer.querySelectorAll(`.opt-btn[data-q="${qi}"]`);
+          const exp = document.getElementById('exp-' + qi);
+
+          group.forEach(b => b.disabled = true);
+          answered++;
+
+          if (oi === data.answer) {
+            correct++;
+            btn.classList.add('correct');
+            exp.className = 'explain show ok';
+            exp.textContent = '✅ 答對了！' + data.explain;
+          } else {
+            btn.classList.add('wrong');
+            group[data.answer].classList.add('correct');
+            exp.className = 'explain show bad';
+            exp.textContent = `❌ 正確答案是 ${String.fromCharCode(65 + data.answer)}。` + data.explain;
+          }
+          updateScore();
+        });
+      });
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>
