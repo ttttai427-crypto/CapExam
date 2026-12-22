@@ -635,6 +635,68 @@
     .ann-box.open { display: block; }
     .ann-box b { color: var(--strong); }
   </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .hero-top, .ruler, .q-head {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+      .page-head h1, h1 { font-size: 1.15em !important; line-height: 1.35 !important; }
+      .head-right, .nav-arrows, .ruler-jumps {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+      }
+      .jbtn, .abtn, .head-link, .theme-btn, .fs-btn {
+        padding: 4px 8px !important;
+        font-size: 12px !important;
+      }
+      .map-grid, .card-grid, .grid {
+        grid-template-columns: 1fr !important;
+      }
+      .stats { flex-wrap: wrap !important; gap: 8px !important; }
+      .hscroll { -webkit-overflow-scrolling: touch; }
+      table.tl { font-size: 0.92em; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+      }
+      .page-head, .ruler, .track-bar, .nav-arrows, .theme-btn, .fs-ctrl, .abtn, .jbtn,
+      #hlBtn, #quizBtn, #qReset, #btnLeft, #btnRight, .map-zoom-hint, .lb-overlay {
+        display: none !important;
+      }
+      .hscroll {
+        overflow: visible !important;
+        border: none !important;
+      }
+      table, table.tl, table.ref, .q-box, .map-card, .note {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #444444 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      th, td, .q-item {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #666666 !important;
+      }
+      strong, h1, h2, h3, .q-stem { color: #000000 !important; }
+      strong.hl-must, strong.hl-user {
+        background: #fff3b0 !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #999999 !important;
+      }
+      body.quiz-mode table.tl strong { color: #000000 !important; background: transparent !important; }
+      .ann-box.open { display: block !important; background: #f5f5f5 !important; border-color: #666666 !important; }
+      .q-item.answered .q-exp { display: block !important; }
+      a { color: #111111 !important; text-decoration: none !important; }
+    }
+  </style>
 </head>
 <body>
   <div class="page-head">
@@ -1290,6 +1352,81 @@
       if (sc) sc.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('beforeunload', save);
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      let qDone = 0, qRight = 0;
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+
+      function updateScore() {
+        if (doneEl) doneEl.textContent = String(qDone);
+        if (rightEl) rightEl.textContent = String(qRight);
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            qDone++;
+            const liveAns = Number(item.dataset.ans);
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              qRight++;
+            } else {
+              btn.classList.add('wrong');
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateScore();
+          });
+        });
+      }
+
+      function initAll() {
+        qDone = 0; qRight = 0;
+        updateScore();
+        document.querySelectorAll('.q-item[data-ans]').forEach(shuffleAndBind);
+      }
+
+      initAll();
+      const oldReset = document.getElementById('qReset');
+      if (oldReset) {
+        const freshReset = oldReset.cloneNode(true);
+        oldReset.parentNode.replaceChild(freshReset, oldReset);
+        freshReset.addEventListener('click', initAll);
+      }
     })();
   </script>
 </body>
