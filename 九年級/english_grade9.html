@@ -893,5 +893,44 @@
       });
     })();
   </script>
+  <script id="scroll-mem-js">
+    // Remember horizontal + vertical scroll position across page refreshes (unless jumping via #era=cXX)
+    (function(){
+      const KEY = 'capexam_scroll_' + decodeURIComponent(location.pathname.split('/').pop());
+      const sc = document.getElementById('mainScroll');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({
+            x: sc ? sc.scrollLeft : 0,
+            y: window.scrollY || 0
+          }));
+        } catch(e) {}
+      }
+
+      const hasEraHash = /^#(?:era=)?c\d+$/.test(location.hash);
+      if (!hasEraHash) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (saved) {
+            const restore = () => {
+              if (sc && typeof saved.x === 'number') sc.scrollLeft = saved.x;
+              if (typeof saved.y === 'number') window.scrollTo(0, saved.y);
+            };
+            restore();
+            requestAnimationFrame(restore);
+            setTimeout(restore, 80);
+          }
+        } catch(e) {}
+      }
+
+      let t = null;
+      const scheduleSave = () => { clearTimeout(t); t = setTimeout(save, 120); };
+      if (sc) sc.addEventListener('scroll', scheduleSave, { passive: true });
+      window.addEventListener('scroll', scheduleSave, { passive: true });
+      window.addEventListener('beforeunload', save);
+    })();
+  </script>
 </body>
 </html>
