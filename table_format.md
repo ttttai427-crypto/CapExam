@@ -1,168 +1,111 @@
-# 表格整理格式規範（會考複習專用）
+# 108 課綱會考複習網頁規範（CapExam 專用）
 
-以後只要整理比較表或重點表，請一律依照本檔案的格式產生，並以 **Artifact HTML 頁面** 輸出，方便直接在右側視窗預覽閱讀。
-
----
-
-## 1. 核心風格原則
-
-- **純文字、最直接**：不使用表情符號（emoji）、裝飾圖示、花俏徽章、卡片堆疊或分頁（tabs）。
-- **右側視窗可預覽**：以 Artifact `.html` 輸出（`UserFacing: true`、`RequestFeedback: false`），檔名使用英文小寫與底線，避免開啟成原始碼或路徑編碼問題。
-- **大字體、高對比**：
-  - 預設字體 **`17px`**，行高 **`1.6`**。
-  - 右上角提供極簡字體切換：**標準（`15px`）／大（`17px`）／特大（`20px`）**。
-- **配色跟隨系統主題**：一律使用注入的主題變數（`--background`、`--card`、`--content`、`--secondary`、`--border`、`--foreground`、`--muted-foreground`、`--primary`、`--primary-foreground`），不寫死深色或淺色色碼。
+以後只要新增或修改任何科目的會考複習網頁，**一律依照本規範執行**，並在**每次改完後強制跑完第 8 節的覆審清單**再回報。
 
 ---
 
-## 2. 表格視覺規範
+## 1. 語言、課綱與用詞準確原則
 
-- 外框與格線：`border: 1px solid var(--border)`、`border-collapse: collapse`、`width: 100%`。
-- 欄位寬度：使用 `<colgroup>` 分配固定比例，避免窄視窗擠壓或必須大幅左右捲動。
-- 內距與對齊：`padding: 12px 10px`、`vertical-align: top`、表頭置中加粗（底色 `--secondary`）、左側項目欄置中加粗（底色 `--secondary`）。
-- 隔行換色：奇數列 `--card`、偶數列 `--content`，提升掃讀清晰度。
-- 重點標示：表格內只用 **`<strong>` 粗體** 標出會考關鍵字，不亂加彩色標籤。
-
----
-
-## 3. 兩層次內容分級規範（所有科目通用）
-
-往後所有會考科目的重點整理，一律依下列 **兩層次（B／A++）** 區分內容深度，方便依程度循序複習：
-
-- **B（基礎必讀）**：基本定義、核心概念、課本必背重點與基本題型；目標是穩拿基本分。
-- **A++（資優進階）**：延伸比較、圖表判讀、常見陷阱、綜合推理與長題幹素養整合。
+- **100% 臺灣繁體中文**：嚴禁簡體字、簡繁混雜或中國大陸慣用語；地名統一用「臺」（如臺灣、臺南、臺中、臺北，不使用「台」）。
+- **嚴守 108 課綱**：不塞無謂的課外補充（除非能明顯幫助記憶或理解因果）。
+- **敘述務求精準、不誤導**：
+  - 例如：不可寫成「蔡倫造紙」，應寫「東漢蔡倫**改進**造紙術（西漢已有早期紙）」。
+  - 朝代過渡必寫清楚，例如 `新朝（王莽 西元 8–23）`。
+- **歷史年份一律明寫「西元前／西元」**：
+  - 不只頂部時間軸，**下方各軌標題（`row-ev`）與內文要點**都要清楚標出 `西元前`／`西元`，避免背到一半混淆。
+- **不亂加彩色裝飾或表情符號**：介面保持極簡高對比，重點靠粗體、邊框、螢光筆與可點開註解呈現。
 
 ---
 
-## 4. 建議內容順序
+## 2. 兩層次分級與 B → A++ 分流規範
 
-1. **標題列**：單元名稱＋右上角「字體：標準／大／特大」切換鈕。
-2. **主比較表**：核心特徵橫向比較，文字精簡直接；若為重點整理，依 **B／A++** 兩層次呈現。
-3. **例外補充**（選填）：單一框線段落列出常考特例。
-4. **口訣**（選填）：單一置中框線區塊，一句話記憶。
-5. **易混淆／常考陷阱對照表**（選填）：預設 3 欄（項目／正確分類或答案／關鍵原因，寬度建議 `30% / 22% / 48%`）。
+所有會考科目統一分成兩個層次：
+
+- **B（基礎必讀）**：只保留**課本必背核心與高頻會考點**，目標是快速掃讀、穩拿基礎分。
+- **A++（進階詳解）**：收納延伸比較、因果脈絡、易混淆陷阱、素養圖表判讀與**較少單獨考的過渡細節／次要人名**。
+- **分流判準（歷史與各科通用）**：
+  - 例如：**黃巾之亂、蔡倫改進造紙術、戴潮春事件、丁日昌架電報、合股開墾、天地會、大甲西社、1935 首次地方議員選舉、黃土水／陳澄波、1950 地方自治、1992 辜汪會談、雲岡／龍門石窟、長安城、玄奘／鑑真／文成公主、靖康之禍、李自成、1932 滿洲國、1964 東京奧運** 等，皆移至 **A++** 並補上簡短因果鏈，不塞滿 B 基礎。
+  - 每次從 B 刪除一項時，**務必確認 A++ 裡確實有收錄**（缺漏就補進去），絕不讓資料憑空消失。
 
 ---
 
-## 5. HTML 模板骨架
+## 3. 版面、字體與邊界感規範
 
-```html
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>標題名稱</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    body { font-size: 16px; line-height: 1.6; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 12px 10px;
-      vertical-align: top;
-      text-align: left;
-      word-break: break-word;
-    }
-    th {
-      background-color: var(--secondary);
-      color: var(--foreground);
-      font-weight: 700;
-      text-align: center;
-    }
-    tbody tr:nth-child(even) td { background-color: var(--content); }
-    tbody tr:nth-child(odd) td { background-color: var(--card); }
-    td.row-head {
-      background-color: var(--secondary) !important;
-      font-weight: 700;
-      white-space: nowrap;
-      text-align: center;
-    }
-  </style>
-</head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-5">
-  <div id="content" class="max-w-4xl mx-auto space-y-6" style="font-size: 17px;">
+- **預設大字體（跨頁 `localStorage` 同步 `capexam_fs_v2`）**：
+  - 預設 **`標準 19px`**，提供切換：**`小 17px`／`標準 19px`／`大 21px`／`特大 23px`**。
+- **清晰邊界感**：
+  - 使用明顯單色格線（深色模式內線 `#484f60`、主分隔線 `2px #757e94`；淺色模式對應清楚灰階邊框）。
+  - 清單項目 `ul.pts` 保持足夠內距（`padding-left: 18px`），避免文字貼齊邊框。
+- **空間效率**：
+  - 減少無意義的大片留白，資訊密度適中、掃讀不吃力。
 
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-      <h1 class="font-bold m-0" style="font-size: 1.35em;">標題名稱</h1>
-      <div class="flex items-center gap-1.5" style="font-size: 14px;">
-        <span class="text-[var(--muted-foreground)] mr-1">字體：</span>
-        <button type="button" data-size="15px" class="sz-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">標準</button>
-        <button type="button" data-size="17px" class="sz-btn px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-bold">大</button>
-        <button type="button" data-size="20px" class="sz-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">特大</button>
-      </div>
-    </div>
+---
 
-    <div class="w-full overflow-x-auto">
-      <table>
-        <thead>
-          <tr>
-            <th>項目</th>
-            <th>類別 A</th>
-            <th>類別 B</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="row-head">特徵一</td>
-            <td><strong>關鍵字</strong>說明</td>
-            <td><strong>關鍵字</strong>說明</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+## 4. 雙主題配色與切換規範（禁止寫死深色 hover）
 
-    <!-- 選填：例外補充 -->
-    <p class="m-0 px-3 py-2.5 border border-[var(--border)] bg-[var(--card)]" style="font-size: 0.92em;">
-      <strong>例外補充：</strong>內容說明。
-    </p>
+- **深色模式（預設）**：柔和炭灰低眩光（背景 `#141518`／卡片 `#181a1f`／文字 `#dadde4`／強調 `#f4f6fa`），**避免**純黑 `#080808` 配刺眼純白 `#ffffff`。
+- **淺色模式**：溫和紙張底（背景 `#f3f4f6`／表面 `#ffffff`），**禁止**使用高對比刺眼白。
+- **平滑漸變**：深淺色切換時必須有 **`0.42s` 平滑漸變**，不能瞬間爆亮。
+- **跨頁同步**：透過 `localStorage`（`capexam_theme`）記住並同步全站主題。
+- **CSS 變數鐵律**：
+  - **嚴禁**在 `:hover` 規則寫死深色 hex（如 `#303030`、`#2a2a2a`、`#1e1e1e`），否則淺色模式滑鼠移上去會變成黑塊蓋住黑字！
+  - 一律使用 `var(--surface-hover)` 或 `var(--strong)` + `var(--bg)`。
 
-    <!-- 選填：口訣 -->
-    <div class="px-4 py-3 border border-[var(--border)] bg-[var(--secondary)] text-center font-bold">
-      口訣：這裡放一句話記憶口訣。
-    </div>
+---
 
-    <!-- 選填：易混淆對照表 -->
-    <div class="space-y-2">
-      <h2 class="font-bold m-0" style="font-size: 1.15em;">容易搞混的項目</h2>
-      <table>
-        <colgroup>
-          <col style="width: 30%;" />
-          <col style="width: 22%;" />
-          <col style="width: 48%;" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>項目</th>
-            <th>正確分類</th>
-            <th>關鍵原因</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>名稱</strong></td>
-            <td>分類</td>
-            <td>說明原因</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+## 5. 時間軸與表格瀏覽規範
 
-  </div>
+- **橫向連續時間軸**：以水平平移延伸呈現，**不**壓縮成擁擠的直式排版。
+- **雙軌同軸對位**（如臺灣史 × 中國／東亞史）：上下軌嚴格對應同一時代區間，`colspan` 加總每列必須完全相等。
+- **禁止 `colspan` 內粘滯追逐文字**：不可在跨欄儲存格內使用 `position: sticky` 讓文字跟著畫面亂跑。
+- **禁止游標拖曳滑動表格**：表格區保留正常反白選字功能；水平移動改用頂部可拖曳進度軌、底部捲軸與鍵盤 `←`／`→` 方向鍵。
 
-  <script>
-    const content = document.getElementById('content');
-    const btns = document.querySelectorAll('.sz-btn');
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        content.style.fontSize = btn.dataset.size;
-        btns.forEach(b => {
-          b.className = 'sz-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
-        });
-        btn.className = 'sz-btn px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-bold';
-      });
-    });
-  </script>
-</body>
-</html>
-```
+---
+
+## 6. 互動功能標準配備
+
+- **頂部工具列**：黏頂毛玻璃、`← 總入口`、即時大字時鐘（`1.08em`, `tabular-nums`）、跨頁 `#era=cXX` 跳轉（B ↔ A++）。
+- **雙主題螢光筆（`#hlBtn`）**：
+  - 深色模式：**柔藍**；淺色模式：**經典暖黃**。
+  - 點擊開啟後可點選任何粗體詞自行畫線或取消，自動存入 `localStorage`。
+- **背誦遮罩（`#quizBtn`／`Space` 鍵）**：蓋住 `<strong>`（含已畫螢光筆詞）供自我抽考，並保留點擊與拖曳判定。
+- **右鍵單軌獨立標記已讀**：
+  - 右鍵點擊任一格，**只切換該單一軌區塊（標題＋內容）**的已讀底色（淺色薄荷綠／深色柔板藍），並更新頂部 `已讀 X/N` 與總入口進度。
+  - **嚴禁**把跨欄（`colspan`）格拆成逐欄翻轉，避免「負負得正」標記錯亂。
+- **捲動位置記憶**：F5 重新整理時自動恢復 `#mainScroll.scrollLeft` 與 `window.scrollY`（由 `#era=cXX` 跳入時除外）。
+- **可點開名詞註解（`▾`/`▴`）**：重要專有名詞（如百家爭鳴、新港文字、市舶司等）支援點擊展開／收合補充。
+- **地圖規格**：
+  - 一律使用真實 GeoJSON（如 `tw.geojson`／`world.geojson`）生成內嵌 SVG 海岸線與經緯度標點，**禁止手繪多邊形草圖**。
+  - 支援**點擊全螢幕放大（Lightbox）**並可按 `Esc` 關閉。
+
+---
+
+## 7. 同步、打包與分享規範
+
+- **雙端同步**：修改歷史等有 Artifact 備份的頁面後，務必同步回 `C:\CapExam\<科目>\`。
+- **分享連結**：一律使用 GitHub Pages 公開網址 `https://ttttai427-crypto.github.io/CapExam/`，**不要**把 `127.0.0.1` 當成對外分享網址。
+- **版本更新**：確認審核無誤後再 `git add`、`git commit`、`git push origin main` 讓線上網頁自動部署。
+
+---
+
+## 8. 每次修改後的強制覆審清單（改完必再審！）
+
+每次完成編輯後，**必須**執行以下檢查並向使用者回報結果：
+
+1. **技術結構檢查**：
+   - 所有相對連結 `href` 有效（`0` 個壞連結）。
+   - 無重複 HTML `id`、無未閉合的 `<script>` / `<style>` / `<table>` 標籤。
+   - 每個表格所有 `<tr>` 的 `colspan` 欄數總和完全一致。
+2. **視覺與主題檢查**：
+   - CSS `:hover` 無寫死 `#303030`／`#2a2a2a`／`#1e1e1e` 等暗色（確保淺色模式文字可讀）。
+   - 確認無新增刺眼純黑／純白或破壞 `0.42s` 漸變的樣式。
+3. **文字與史實檢查**：
+   - 無簡體字、錯別字、亂碼（`\ufffd`）、雙重標點或「台／臺」混用。
+   - 歷史頂部時間軸、下方 `row-ev` 與內文皆清楚標示 `西元前／西元`。
+   - 用詞精準無誤導（如「改進」vs「發明」）。
+4. **內容分流與題庫檢查**：
+   - 任何從 B 基礎移出的項目，確認 **A++ 確實有收錄**且附簡短因果。
+   - 若有修改選擇題，確認 `data-ans` 與選項及解析一致。
+5. **同步與部署檢查**：
+   - 已同步 Artifact 與 `C:\CapExam\` 對應檔案。
+   - 已 `git commit` + `git push origin main`，確認遠端推送成功。
