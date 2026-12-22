@@ -1105,6 +1105,64 @@
         </tbody>
       </table>
     </div>
+
+    <h2>即時快測：7–8 年級公民 A++ 進階陷阱（5 題）</h2>
+    <div class="q-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:0.9em;color:var(--muted);">
+      <span>已完成 <strong id="qDone" style="color:var(--strong);">0</strong>/5 題｜答對 <strong id="qRight" style="color:var(--strong);">0</strong> 題</span>
+      <button type="button" class="abtn" id="qReset">重做本測驗</button>
+    </div>
+    <div class="q-box">
+      <div class="q-item" data-ans="1">
+        <p class="q-stem">1. 行政院認為立法院通過的法案窒礙難行時，依我國憲政設計得採取下列哪一項機制？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 直接宣布解散立法院並提前改選</button>
+          <button type="button" class="q-opt" data-i="1">B. 經總統核可後向立法院提出覆議案</button>
+          <button type="button" class="q-opt" data-i="2">C. 對立法院提出不信任案（倒閣）</button>
+          <button type="button" class="q-opt" data-i="3">D. 移交監察院彈劾全體立法委員</button>
+        </div>
+        <div class="q-exp">解析：行政院經總統核可提「覆議」；不信任案是立法院對行政院長提出，通過後行政院長才得呈請總統解散立法院。</div>
+      </div>
+      <div class="q-item" data-ans="3">
+        <p class="q-stem">2. 某校規定「所有學生統一穿制服且一律搭低底盤無障礙公車」，但同時針對身障學生設置專屬無障礙坡道。這種差別待遇符合哪一概念？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 我族中心主義</button>
+          <button type="button" class="q-opt" data-i="1">B. 文化位差</button>
+          <button type="button" class="q-opt" data-i="2">C. 形式平等（齊頭式平等）</button>
+          <button type="button" class="q-opt" data-i="3">D. 實質平等（合理差別待遇）</button>
+        </div>
+        <div class="q-exp">解析：實質平等針對弱勢或特殊需求給予合理差別待遇，使每個人都能享有真正的平等機會。</div>
+      </div>
+      <div class="q-item" data-ans="0">
+        <p class="q-stem">3. 立法院依法通過「彈劾總統」提議與決議後，應移交哪一個機關進行審理？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 司法院憲法法庭</button>
+          <button type="button" class="q-opt" data-i="1">B. 監察院</button>
+          <button type="button" class="q-opt" data-i="2">C. 考試院</button>
+          <button type="button" class="q-opt" data-i="3">D. 行政院訴願審議委員會</button>
+        </div>
+        <div class="q-exp">解析：高頻陷阱：一般公務員彈劾由監察院負責；「總統、副總統」彈劾由立法院提出、司法院憲法法庭審理。</div>
+      </div>
+      <div class="q-item" data-ans="2">
+        <p class="q-stem">4. 下列哪一個團體同時符合「自願加入、非營利、自主運作」的志願結社特徵？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 全民強制納保的健保署</button>
+          <button type="button" class="q-opt" data-i="1">B. 以營利分紅為目的的連鎖餐飲股份有限公司</button>
+          <button type="button" class="q-opt" data-i="2">C. 社區居民自發成立的環保志工協會</button>
+          <button type="button" class="q-opt" data-i="3">D. 依法強制設置的戶政事務所</button>
+        </div>
+        <div class="q-exp">解析：志願結社必具三大條件：自願性、非營利性、自主性；營利公司與強制政府機關都不屬於志願結社。</div>
+      </div>
+      <div class="q-item" data-ans="0">
+        <p class="q-stem">5. 科技發展日新月異（如 AI 深偽換臉），但相關法律規範與社會倫理卻明顯落後跟不上，這最符合下列哪一社會現象？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 文化位差</button>
+          <button type="button" class="q-opt" data-i="1">B. 文化相對論</button>
+          <button type="button" class="q-opt" data-i="2">C. 屬人主義</button>
+          <button type="button" class="q-opt" data-i="3">D. 罪刑法定原則</button>
+        </div>
+        <div class="q-exp">解析：物質文化（科技工具）變遷快、非物質文化（法律道德觀念）變遷慢而產生的失調現象稱為「文化位差」。</div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1630,6 +1688,34 @@
       if (sc) sc.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('beforeunload', save);
+    })();
+  </script>
+  <script id="quiz-js">
+    (function(){
+      let qDone=0, qRight=0;
+      const doneEl=document.getElementById('qDone'), rightEl=document.getElementById('qRight');
+      document.querySelectorAll('.q-item').forEach(item=>{
+        const ans=Number(item.dataset.ans);
+        item.querySelectorAll('.q-opt').forEach(btn=>btn.addEventListener('click',()=>{
+          if(item.classList.contains('answered')) return;
+          item.classList.add('answered'); qDone++;
+          if(Number(btn.dataset.i)===ans){ btn.classList.add('correct'); qRight++; }
+          else { btn.classList.add('wrong'); item.querySelector(`.q-opt[data-i="${ans}"]`).classList.add('correct'); }
+          item.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+          if(doneEl) doneEl.textContent=qDone;
+          if(rightEl) rightEl.textContent=qRight;
+        }));
+      });
+      const reset=document.getElementById('qReset');
+      if(reset) reset.addEventListener('click',()=>{
+        qDone=0; qRight=0;
+        if(doneEl) doneEl.textContent='0';
+        if(rightEl) rightEl.textContent='0';
+        document.querySelectorAll('.q-item').forEach(it=>{
+          it.classList.remove('answered');
+          it.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=false; b.classList.remove('correct','wrong'); });
+        });
+      });
     })();
   </script>
 </body>

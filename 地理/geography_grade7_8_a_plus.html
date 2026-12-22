@@ -1298,6 +1298,64 @@
         </tbody>
       </table>
     </div>
+
+    <h2>即時快測：7–8 年級地理 A++ 圖表判讀（5 題）</h2>
+    <div class="q-head" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:0.9em;color:var(--muted);">
+      <span>已完成 <strong id="qDone" style="color:var(--strong);">0</strong>/5 題｜答對 <strong id="qRight" style="color:var(--strong);">0</strong> 題</span>
+      <button type="button" class="abtn" id="qReset">重做本測驗</button>
+    </div>
+    <div class="q-box">
+      <div class="q-item" data-ans="2">
+        <p class="q-stem">1. 一架飛機由西往東飛越約 180° 經線附近的國際換日線，日期應如何調整？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 加 1 天</button>
+          <button type="button" class="q-opt" data-i="1">B. 加 2 天</button>
+          <button type="button" class="q-opt" data-i="2">C. 減 1 天</button>
+          <button type="button" class="q-opt" data-i="3">D. 不用調整</button>
+        </div>
+        <div class="q-exp">解析：國際換日線口訣「向東減 1 天、向西加 1 天」（與時區東加西減剛好互補）。</div>
+      </div>
+      <div class="q-item" data-ans="0">
+        <p class="q-stem">2. 高速鐵路通車後，臺北到高雄只需約 1.5 小時，但實際公里數並沒有改變。此現象最適合用哪一個概念解釋？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 時空收斂</button>
+          <button type="button" class="q-opt" data-i="1">B. 地形雨效應</button>
+          <button type="button" class="q-opt" data-i="2">C. 內營力抬升</button>
+          <button type="button" class="q-opt" data-i="3">D. 人口金字塔倒掛</button>
+        </div>
+        <div class="q-exp">解析：交通或通訊進步使兩地「旅行時間縮短」（但實際物理距離不變）稱為時空收斂。</div>
+      </div>
+      <div class="q-item" data-ans="3">
+        <p class="q-stem">3. 新疆乾燥盆地居民利用高山融雪挖設地下暗渠「坎兒井」，其最主要的環境適應目的為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 阻擋寒潮侵襲</button>
+          <button type="button" class="q-opt" data-i="1">B. 加速泥沙淤積填海</button>
+          <button type="button" class="q-opt" data-i="2">C. 發展大型內河航運</button>
+          <button type="button" class="q-opt" data-i="3">D. 大幅減少水分蒸發以灌溉綠洲農業</button>
+        </div>
+        <div class="q-exp">解析：西北乾燥區日照強蒸發旺盛，將高山雪水引至地下暗渠可避免途中蒸發耗損。</div>
+      </div>
+      <div class="q-item" data-ans="1">
+        <p class="q-stem">4. 某地區氣候圖顯示「夏季炎熱乾燥、冬季溫和多雨」，且盛產葡萄與橄欖。該地最可能屬於哪一種氣候？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 熱帶季風氣候</button>
+          <button type="button" class="q-opt" data-i="1">B. 溫帶地中海型氣候</button>
+          <button type="button" class="q-opt" data-i="2">C. 熱帶雨林氣候</button>
+          <button type="button" class="q-opt" data-i="3">D. 溫帶大陸性氣候</button>
+        </div>
+        <div class="q-exp">解析：「夏乾冬雨」是溫帶地中海型氣候最顯著的判讀特徵（與季風氣候夏雨冬乾相反）。</div>
+      </div>
+      <div class="q-item" data-ans="2">
+        <p class="q-stem">5. 觀察某國人口金字塔，若「底部明顯縮窄、頂部明顯變寬」，該國正面臨哪一組人口轉型挑戰？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 出生率過高、人口爆發</button>
+          <button type="button" class="q-opt" data-i="1">B. 幼年扶養比急升、醫療缺乏</button>
+          <button type="button" class="q-opt" data-i="2">C. 少子化與高齡化（勞動力減少、扶老負擔加重）</button>
+          <button type="button" class="q-opt" data-i="3">D. 性別比必定嚴重失衡</button>
+        </div>
+        <div class="q-exp">解析：底部 0–14 歲縮窄＝少子化；頂部 65 歲以上變寬＝高齡化，需關注長照與勞動人口結構。</div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1848,6 +1906,34 @@
       if (sc) sc.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('scroll', scheduleSave, { passive: true });
       window.addEventListener('beforeunload', save);
+    })();
+  </script>
+  <script id="quiz-js">
+    (function(){
+      let qDone=0, qRight=0;
+      const doneEl=document.getElementById('qDone'), rightEl=document.getElementById('qRight');
+      document.querySelectorAll('.q-item').forEach(item=>{
+        const ans=Number(item.dataset.ans);
+        item.querySelectorAll('.q-opt').forEach(btn=>btn.addEventListener('click',()=>{
+          if(item.classList.contains('answered')) return;
+          item.classList.add('answered'); qDone++;
+          if(Number(btn.dataset.i)===ans){ btn.classList.add('correct'); qRight++; }
+          else { btn.classList.add('wrong'); item.querySelector(`.q-opt[data-i="${ans}"]`).classList.add('correct'); }
+          item.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+          if(doneEl) doneEl.textContent=qDone;
+          if(rightEl) rightEl.textContent=qRight;
+        }));
+      });
+      const reset=document.getElementById('qReset');
+      if(reset) reset.addEventListener('click',()=>{
+        qDone=0; qRight=0;
+        if(doneEl) doneEl.textContent='0';
+        if(rightEl) rightEl.textContent='0';
+        document.querySelectorAll('.q-item').forEach(it=>{
+          it.classList.remove('answered');
+          it.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=false; b.classList.remove('correct','wrong'); });
+        });
+      });
     })();
   </script>
 </body>
