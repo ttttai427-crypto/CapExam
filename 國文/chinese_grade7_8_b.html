@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>108 課綱・國文 7–8 年級【B 基礎必讀】橫向單元軸</title>
+  <meta name="description" content="108 課綱・國文 7–8 年級【B 基礎必讀】橫向單元軸｜108 課綱國中教育會考重點整理，支援深淺色切換、背誦遮罩、螢光筆與即時快測。" />
+  <meta property="og:title" content="108 課綱・國文 7–8 年級【B 基礎必讀】橫向單元軸" />
+  <meta property="og:description" content="108 課綱・國文 7–8 年級【B 基礎必讀】橫向單元軸｜108 課綱國中教育會考重點整理，支援深淺色切換、背誦遮罩、螢光筆與即時快測。" />
+  <meta property="og:type" content="website" />
   <style>
     :root { --bg:#080808; --surface:#080808; --surface-alt:#141414; --head:#1d1d1d; --meta:#161616; --fg:#e2e2e2; --strong:#fff; --muted:#8a8a8a; --line:#2e2e2e; --line-strong:#585858; }
     * { box-sizing:border-box; }
@@ -972,7 +976,8 @@
     quizBtn.onclick = toggleQuiz;
     let down=false, moved=false, startX=0, startScroll=0;
     document.addEventListener('click', e => { if (!document.body.classList.contains('quiz-mode') || moved) return; const st = e.target.closest('table.tl strong, table.ref strong'); if (st) st.classList.toggle('rev'); });
-    document.addEventListener('keydown', e => { if (e.ctrlKey||e.metaKey||e.altKey) return; if (e.key==='ArrowRight') { e.preventDefault(); step(1); } else if (e.key==='ArrowLeft') { e.preventDefault(); step(-1); } else if (e.code==='Space') { e.preventDefault(); toggleQuiz(); } });
+    document.addEventListener('keydown', e => { if (e.ctrlKey||e.metaKey||e.altKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.target.isContentEditable)) return; if (e.key==='ArrowRight') { e.preventDefault(); step(1); } else if (e.key==='ArrowLeft') { e.preventDefault(); step(-1); } else if (e.code==='Space') { e.preventDefault(); toggleQuiz(); } });
     sc.addEventListener('mousedown', e => { if (e.button!==0) return; down=true; moved=false; startX=e.pageX-sc.offsetLeft; startScroll=sc.scrollLeft; });
     window.addEventListener('mouseup', () => { down=false; });
     sc.addEventListener('mousemove', e => { if (!down) return; const dx=e.pageX-sc.offsetLeft-startX; if (Math.abs(dx)>4) moved=true; if (!moved) return; e.preventDefault(); sc.scrollLeft=startScroll-dx; });
@@ -1368,7 +1373,7 @@
   <script id="scroll-mem-js">
     // Remember horizontal + vertical scroll position across page refreshes (unless jumping via #era=cXX)
     (function(){
-      const KEY = 'capexam_scroll_' + decodeURIComponent(location.pathname.split('/').pop());
+      const KEY = 'capexam_scroll_' + decodeURIComponent(location.pathname);
       const sc = document.getElementById('mainScroll');
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
