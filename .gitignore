@@ -1,0 +1,3 @@
+﻿# Raw GeoJSON source files (already embedded as inline SVG) and local share zips
+assets/
+*.zip

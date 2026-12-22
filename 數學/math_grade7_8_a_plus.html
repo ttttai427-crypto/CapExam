@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・數學 7–8 年級【A++ 進階詳解】專屬頁</title>
+  <style>
+    :root { --bg:#080808; --surface:#080808; --surface-alt:#141414; --head:#1d1d1d; --meta:#161616; --fg:#e2e2e2; --strong:#fff; --muted:#8a8a8a; --line:#2e2e2e; --line-strong:#585858; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:15.5px; line-height:1.58; }
+    body { padding:14px 20px 60px; }
+    .page-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:10px 18px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+    h1 { margin:0; font-size:1.24em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; }
+    .head-note { font-size:0.8em; color:var(--muted); }
+    .head-link { font-size:0.84em; font-weight:700; color:var(--strong); text-decoration:none; border:1px solid var(--line-strong); background:var(--head); padding:4px 11px; white-space:nowrap; }
+    .head-link:hover { background:var(--strong); color:var(--bg); }
+    .ruler { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:8px 0 7px; border-bottom:1px solid var(--line); font-size:0.82em; }
+    .ruler-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .ruler-lbl { color:var(--muted); margin-right:2px; }
+    .jbtn { background:var(--head); color:var(--fg); border:1px solid var(--line); padding:3px 9px; font:inherit; font-size:0.94em; cursor:pointer; }
+    .jbtn:hover { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .nav-arrows { display:flex; gap:6px; }
+    .abtn { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); padding:3px 10px; font:inherit; font-size:0.94em; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .abtn:hover, .abtn.on { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    body.quiz-mode table.tl strong, body.quiz-mode table.ref strong { background:#3a3a3a; color:#3a3a3a; padding:0 3px; cursor:pointer; user-select:none; }
+    body.quiz-mode table.tl strong:hover, body.quiz-mode table.ref strong:hover { color:#b5b5b5; }
+    body.quiz-mode table.tl strong.rev, body.quiz-mode table.ref strong.rev { background:transparent; color:var(--strong); }
+    .track-bar { position:relative; height:11px; background:#141414; border-left:1px solid var(--line); border-right:1px solid var(--line); cursor:pointer; }
+    .track-thumb { position:absolute; top:1px; height:9px; background:#666; min-width:44px; cursor:grab; }
+    .track-thumb:hover, .track-thumb:active { background:var(--strong); cursor:grabbing; }
+    .hscroll { width:100%; overflow-x:auto; overflow-y:hidden; border:1px solid var(--line); border-top:none; cursor:grab; scrollbar-width:thin; scrollbar-color:#5a5a5a #141414; }
+    table.tl { border-collapse:separate; border-spacing:0; width:max-content; }
+    table.tl th, table.tl td { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 14px; vertical-align:top; text-align:left; width:405px; min-width:405px; word-break:break-word; }
+    table.tl tr:last-child td { border-bottom:none; }
+    table.tl th.pin, table.tl td.pin { position:sticky; left:0; z-index:5; width:98px; min-width:98px; max-width:98px; background:var(--head); color:var(--strong); font-weight:700; text-align:center; vertical-align:middle; border-right:2px solid var(--line-strong); padding:8px 6px; font-size:0.86em; line-height:1.35; }
+    table.tl thead th.pin { z-index:6; }
+    table.tl thead th { background:var(--head); color:var(--strong); font-weight:700; text-align:center; padding:10px 10px 0; border-bottom:2px solid var(--line-strong); border-right:none; position:relative; }
+    .tl-yr { display:block; font-size:0.78em; font-weight:400; color:var(--muted); margin-bottom:4px; }
+    .tl-dy { display:block; font-size:0.9em; font-weight:700; color:var(--strong); padding:0 4px 7px; line-height:1.25; white-space:nowrap; }
+    .tl-axis { position:relative; height:16px; margin:0 -10px; }
+    .tl-axis::before { content:""; position:absolute; left:-1px; right:-1px; top:7px; height:2px; background:var(--strong); }
+    table.tl thead th:nth-child(2) .tl-axis::before { left:50%; }
+    table.tl thead th:last-child .tl-axis::before { right:16px; }
+    table.tl thead th:last-child .tl-axis::after { content:""; position:absolute; right:6px; top:2px; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:10px solid var(--strong); }
+    .tl-dot { position:absolute; left:50%; top:3px; transform:translateX(-50%); width:10px; height:10px; background:var(--strong); border-radius:50%; z-index:1; }
+    .tl-tick { position:absolute; left:50%; top:10px; width:1px; height:10px; background:var(--line-strong); }
+    tr.row-ev td { background:var(--meta); color:var(--strong); font-weight:700; font-size:0.91em; text-align:center; vertical-align:middle; padding:8px 10px; border-bottom:1px solid var(--line-strong); }
+    tr.row-ap td { background:var(--surface); }
+    tr.row-trap td { background:var(--surface-alt); }
+    tr.row-ev td.pin, tr.row-ap td.pin, tr.row-trap td.pin { background:var(--head); }
+    .pts { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+    .pts li { padding-left:11px; position:relative; }
+    .pts li::before { content:"·"; position:absolute; left:0; top:0; color:var(--muted); font-weight:700; }
+    strong { color:var(--strong); font-weight:700; }
+    .below { max-width:1100px; margin:24px auto 0; }
+    .below h2 { margin:26px 0 10px; font-size:1.06em; font-weight:700; color:var(--strong); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .q-meta { font-size:0.86em; font-weight:400; color:var(--muted); }
+    .q-box { border:1px solid var(--line); }
+    .q-item { padding:14px 16px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-child(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); padding:8px 11px; font:inherit; font-size:0.93em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:8px 12px; border-left:2px solid var(--strong); background:var(--head); font-size:0.9em; color:var(--fg); }
+    .q-item.answered .q-exp { display:block; }
+  </style>
+  <style id="readability-upgrade">
+    :root {
+      --bg: #141518;
+      --surface: #181a1f;
+      --surface-alt: #1e2026;
+      --head: #24272e;
+      --meta: #20232a;
+      --fg: #d4d7de;
+      --strong: #f2f4f8;
+      --muted: #9aa2b0;
+      --line: #313540;
+      --line-strong: #505666;
+    }
+    html, body {
+      background: var(--bg) !important;
+      color: var(--fg) !important;
+      font-size: 17px !important;
+      line-height: 1.78 !important;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 15.5px !important; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 17.5px !important; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 19.5px !important; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 21.5px !important; }
+
+    strong { color: var(--strong) !important; font-weight: 700; }
+    .hscroll { scrollbar-color: #505666 #181a1f !important; }
+    .hscroll::-webkit-scrollbar-track { background: #181a1f !important; }
+    .hscroll::-webkit-scrollbar-thumb { background: #505666 !important; border-radius: 5px; }
+    .track-bar { background: #181a1f !important; }
+    .track-thumb { background: #646b7a !important; }
+
+    /* More generous breathing room for CJK strokes */
+    table.tl td {
+      padding: 15px 19px !important;
+      line-height: 1.78 !important;
+    }
+    table.tl th { padding-top: 12px !important; }
+    .pts { gap: 8px !important; }
+    .pts li { padding-left: 14px !important; }
+    .tl-yr { font-size: 0.8em !important; color: #a3abb9 !important; }
+    .tl-dy { font-size: 0.92em !important; padding-bottom: 8px !important; }
+    table.ref th, table.ref td { padding: 13px 17px !important; line-height: 1.75 !important; }
+    .q-item { padding: 17px 20px !important; }
+    .q-opt { padding: 10px 14px !important; line-height: 1.55 !important; }
+    .q-exp { line-height: 1.7 !important; }
+
+    /* Subtle font-size switcher */
+    .fs-grp {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      background: var(--head);
+      margin-left: 2px;
+    }
+    .fs-btn {
+      background: transparent;
+      color: var(--fg);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fs-btn:last-child { border-right: none; }
+    .fs-btn:hover, .fs-btn.active {
+      background: var(--strong);
+      color: var(--bg);
+    }
+    body.quiz-mode table.tl strong,
+    body.quiz-mode table.ref strong {
+      background: #424754 !important;
+      color: #424754 !important;
+    }
+    body.quiz-mode table.tl strong:hover,
+    body.quiz-mode table.ref strong:hover {
+      color: #c2c8d4 !important;
+    }
+    body.quiz-mode table.tl strong.rev,
+    body.quiz-mode table.ref strong.rev {
+      background: transparent !important;
+      color: var(--strong) !important;
+    }
+  </style>
+  <style id="layout-polish">
+    body { padding: 0 24px 72px !important; }
+    .page-head {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(20, 21, 24, 0.94);
+      backdrop-filter: blur(8px);
+      margin: 0 -24px;
+      padding: 14px 24px 12px !important;
+      border-bottom: 1px solid #2c303a !important;
+    }
+    .ruler {
+      padding: 12px 0 11px !important;
+      border-bottom: none !important;
+    }
+    .jbtn, .abtn, .head-link {
+      border-radius: 6px !important;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .fs-grp {
+      border-radius: 6px !important;
+      overflow: hidden;
+    }
+    .track-bar {
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+    }
+    .hscroll {
+      border-radius: 0 0 8px 8px;
+      border-color: #2c303a !important;
+    }
+    table.tl th, table.tl td {
+      border-color: #2c303a !important;
+    }
+    table.tl th.pin, table.tl td.pin {
+      border-right: 1px solid #4a5060 !important;
+    }
+    table.tl thead th {
+      border-bottom: 1px solid #4a5060 !important;
+    }
+    tr.row-ev td {
+      border-bottom: 1px solid #3c414f !important;
+      font-size: 0.9em !important;
+    }
+    /* Optimal reading container for reference tables & quizzes */
+    .below {
+      max-width: 1120px !important;
+      margin: 36px auto 0 !important;
+    }
+    .below h2 {
+      margin: 34px 0 12px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #2c303a;
+      font-size: 1.08em !important;
+    }
+    .note {
+      border-radius: 8px !important;
+      border-color: #2c303a !important;
+      padding: 16px 20px !important;
+    }
+    .ref-wrap, .q-box {
+      border-radius: 8px !important;
+      overflow: hidden;
+      border-color: #2c303a !important;
+    }
+    .q-opt {
+      border-radius: 6px !important;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .q-exp {
+      border-radius: 0 6px 6px 0 !important;
+    }
+  </style>
+  <style id="compact-large-fix">
+    :root {
+      --bg: #141518;
+      --surface: #181a1f;
+      --surface-alt: #1d2026;
+      --head: #24272f;
+      --meta: #20232a;
+      --fg: #dadde4;
+      --strong: #f4f6fa;
+      --muted: #a0a8b6;
+      --line: #303440;
+      --line-strong: #4e5566;
+    }
+    html, body {
+      background: var(--bg) !important;
+      color: var(--fg) !important;
+      font-size: 19px !important;
+      line-height: 1.52 !important;
+      letter-spacing: 0.015em !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 17px !important; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 19px !important; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 21px !important; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 23px !important; }
+
+    strong { color: var(--strong) !important; font-weight: 700; }
+
+    /* Compact sticky left column — never orphan-wrap 中國東 / 亞 */
+    table.tl th.pin, table.tl td.pin {
+      width: 118px !important;
+      min-width: 118px !important;
+      max-width: 118px !important;
+      padding: 8px 6px !important;
+      font-size: 0.85em !important;
+      line-height: 1.3 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Eliminate wasted empty height inside cells */
+    table.tl td {
+      padding: 10px 14px !important;
+      line-height: 1.5 !important;
+      vertical-align: top !important;
+    }
+    table.tl thead th {
+      padding: 8px 10px 0 !important;
+    }
+    .tl-yr { font-size: 0.72em !important; margin-bottom: 2px !important; color: #a0a8b6 !important; }
+    .tl-dy { font-size: 0.88em !important; padding: 0 4px 5px !important; }
+    .tl-axis { height: 14px !important; }
+    tr.row-ev td {
+      padding: 7px 10px !important;
+      font-size: 0.86em !important;
+      line-height: 1.3 !important;
+    }
+    tr.gap-row td {
+      height: 10px !important;
+      padding: 0 !important;
+    }
+    .pts {
+      gap: 4px !important;
+    }
+    .pts li {
+      padding-left: 13px !important;
+    }
+    .span-grid {
+      gap: 6px 18px !important;
+    }
+
+    /* Tighter top bar so table gets maximum vertical screen space */
+    body { padding: 0 18px 60px !important; }
+    .page-head {
+      padding: 10px 18px 9px !important;
+      margin: 0 -18px !important;
+    }
+    .page-head h1 { font-size: 1.12em !important; }
+    .ruler { padding: 7px 0 !important; font-size: 0.78em !important; }
+    .jbtn, .abtn, .head-link { padding: 3px 9px !important; }
+    .fs-btn { padding: 3px 9px !important; font-size: 0.78em !important; }
+
+    /* Compact reference tables & quizzes */
+    .below { margin: 26px auto 0 !important; }
+    .below h2 { margin: 24px 0 10px !important; }
+    table.ref th, table.ref td { padding: 10px 13px !important; line-height: 1.52 !important; }
+    .q-item { padding: 14px 16px !important; }
+    .q-opt { padding: 8px 12px !important; }
+  </style>
+  <style id="crisp-borders">
+    /* Clear, unmistakable monochrome grid boundaries (zero glare) */
+    table.tl th,
+    table.tl td {
+      border-right: 1px solid #484f60 !important;
+      border-bottom: 1px solid #484f60 !important;
+    }
+    table.tl thead th {
+      border-right: 1px solid #3c4252 !important;
+      border-bottom: 2px solid #757e94 !important;
+    }
+    table.tl thead th:last-child,
+    table.tl tbody td:last-child {
+      border-right: none !important;
+    }
+    table.tl th.pin,
+    table.tl td.pin {
+      border-right: 2px solid #757e94 !important;
+    }
+    tr.row-ev td {
+      border-bottom: 2px solid #5e667a !important;
+    }
+    tr.gap-row td {
+      background: #141518 !important;
+      border-bottom: 2px solid #5e667a !important;
+    }
+    .hscroll {
+      border: 1px solid #5e667a !important;
+      border-top: none !important;
+    }
+    .track-bar {
+      border-left: 1px solid #5e667a !important;
+      border-right: 1px solid #5e667a !important;
+      border-top: 1px solid #5e667a !important;
+    }
+    table.ref th, table.ref td {
+      border: 1px solid #484f60 !important;
+    }
+    table.ref th { border-bottom: 2px solid #757e94 !important; }
+    table.ref td.rh { border-right: 2px solid #757e94 !important; }
+    .ref-wrap, .q-box {
+      border: 1px solid #5e667a !important;
+    }
+    .q-item {
+      border-bottom: 1px solid #484f60 !important;
+    }
+    /* Crisp bullet dot spacing so it never kisses the first CJK character */
+    .pts li {
+      padding-left: 18px !important;
+    }
+    .pts li::before {
+      left: 2px !important;
+      color: #a8b0c0 !important;
+    }
+  </style>
+  <style id="highlighter-style">
+    /* Soft warm-amber dark-mode highlighter — zero glare, unmistakable emphasis */
+    strong.hl-must,
+    strong.hl-user {
+      background: rgba(96, 165, 250, 0.22) !important;
+      color: #dbeafe !important;
+      padding: 0 3px !important;
+      border-radius: 3px;
+      border-bottom: 1.5px solid rgba(96, 165, 250, 0.72);
+    }
+    body.hl-mode table.tl strong,
+    body.hl-mode table.ref strong {
+      cursor: crosshair !important;
+    }
+    body.hl-mode table.tl strong:hover,
+    body.hl-mode table.ref strong:hover {
+      outline: 1px dashed rgba(96, 165, 250, 0.85);
+    }
+    /* When quiz mask is ON, mask highlighted terms too so you can test yourself! */
+    body.quiz-mode table.tl strong.hl-must:not(.rev),
+    body.quiz-mode table.tl strong.hl-user:not(.rev),
+    body.quiz-mode table.ref strong.hl-must:not(.rev),
+    body.quiz-mode table.ref strong.hl-user:not(.rev) {
+      background: #424754 !important;
+      color: #424754 !important;
+      border-bottom-color: rgba(96, 165, 250, 0.58) !important;
+    }
+    #hlBtn.on {
+      background: rgba(96, 165, 250, 0.26) !important;
+      color: #dbeafe !important;
+      border-color: rgba(96, 165, 250, 0.8) !important;
+    }
+  </style>
+  <style id="theme-toggle-style">
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f7f8fa;
+      --surface-hover: #eef0f4;
+      --head: #e8ebf0;
+      --meta: #eff1f5;
+      --fg: #262930;
+      --strong: #111318;
+      --muted: #5c6370;
+      --line: #b8bfcc;
+      --line-strong: #6d7585;
+      background: #f3f4f6 !important;
+      color: #262930 !important;
+    }
+    html[data-theme="light"] .page-head {
+      background: rgba(243, 244, 246, 0.94) !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] strong { color: #111318 !important; }
+    html[data-theme="light"] .tl-yr { color: #5c6370 !important; }
+    html[data-theme="light"] .pts li::before { color: #6d7585 !important; }
+    html[data-theme="light"] table.tl th,
+    html[data-theme="light"] table.tl td {
+      border-right-color: #b8bfcc !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] table.tl thead th {
+      border-right-color: #c8ceda !important;
+      border-bottom-color: #6d7585 !important;
+    }
+    html[data-theme="light"] table.tl th.pin,
+    html[data-theme="light"] table.tl td.pin {
+      border-right-color: #6d7585 !important;
+    }
+    html[data-theme="light"] tr.row-ev td,
+    html[data-theme="light"] tr.gap-row td {
+      border-bottom-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] tr.gap-row td { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll,
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .ref-wrap,
+    html[data-theme="light"] .q-box {
+      border-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .hscroll {
+      scrollbar-color: #9aa2b0 #e8ebf0 !important;
+    }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-track { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-thumb { background: #9aa2b0 !important; }
+    html[data-theme="light"] .track-thumb { background: #7b8394 !important; }
+    html[data-theme="light"] table.ref th,
+    html[data-theme="light"] table.ref td { border-color: #b8bfcc !important; }
+    html[data-theme="light"] table.ref th { border-bottom-color: #6d7585 !important; }
+    html[data-theme="light"] table.ref td.rh { border-right-color: #6d7585 !important; }
+    html[data-theme="light"] .q-item { border-bottom-color: #b8bfcc !important; }
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .stats,
+    html[data-theme="light"] .tips { border-color: #b8bfcc !important; }
+    html[data-theme="light"] .stat { border-right-color: #b8bfcc !important; }
+    html[data-theme="light"] .sec-head,
+    html[data-theme="light"] header { border-bottom-color: #b8bfcc !important; }
+    /* Classic warm-yellow highlighter on light paper */
+    html[data-theme="light"] strong.hl-must,
+    html[data-theme="light"] strong.hl-user {
+      background: rgba(255, 222, 89, 0.58) !important;
+      color: #111318 !important;
+      border-bottom-color: #c99700 !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong,
+    html[data-theme="light"] body.quiz-mode table.ref strong,
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-must:not(.rev),
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-user:not(.rev) {
+      background: #cfd4de !important;
+      color: #cfd4de !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong:hover { color: #5c6370 !important; }
+    html[data-theme="light"] body.quiz-mode table.tl strong.rev {
+      background: transparent !important;
+      color: #111318 !important;
+    }
+    html[data-theme="light"] #hlBtn.on {
+      background: rgba(255, 222, 89, 0.65) !important;
+      color: #111318 !important;
+      border-color: #b58900 !important;
+    }
+    .theme-btn {
+      background: var(--head);
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font: inherit;
+      font-size: 0.78em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+  </style>
+  <style id="theme-fade-style">
+    html.theme-fade,
+    html.theme-fade *,
+    html.theme-fade *::before,
+    html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.42s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+  </style>
+  <style id="read-mark-style">
+    .col-chk {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 1px 8px;
+      font-size: 0.7em;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.4;
+    }
+    .col-chk:hover { border-color: var(--strong); color: var(--strong); }
+    th.col-done .col-chk {
+      background: rgba(96, 165, 250, 0.24);
+      border-color: rgba(96, 165, 250, 0.75);
+      color: #dbeafe;
+    }
+    html[data-theme="light"] th.col-done .col-chk {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    th.col-done {
+      background: #1f2733 !important;
+    }
+    html[data-theme="light"] th.col-done {
+      background: #e5f3ea !important;
+    }
+    .prog-pill {
+      font-size: 0.76em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .prog-pill.all-done {
+      color: var(--strong);
+      border-color: var(--line-strong);
+      font-weight: 700;
+    }
+  </style>
+  <style id="no-drag-scroll">
+    .hscroll, .hscroll:active { cursor: default !important; }
+  </style>
+  <style id="clock-style">
+    .live-clock {
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 4px 13px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  </style>
+  <style id="col-done-body-style">
+    /* Whole-column gentle tint when marked 已讀 */
+    table.tl tbody tr td.col-done {
+      background: #192230 !important;
+    }
+    table.tl tbody tr.row-ev td.col-done {
+      background: #1f2b3b !important;
+    }
+    html[data-theme="light"] table.tl tbody tr td.col-done {
+      background: #eef8f1 !important;
+    }
+    html[data-theme="light"] table.tl tbody tr.row-ev td.col-done {
+      background: #e2f3e8 !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・數學 7–8 年級【A++ 進階詳解】專屬頁</h1>
+    <div class="head-right">
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小"><button type="button" class="fs-btn" data-fs="sm">小</button><button type="button" class="fs-btn" data-fs="md">標準</button><button type="button" class="fs-btn" data-fs="lg">大</button><button type="button" class="fs-btn" data-fs="xl">特大</button></span>
+      <span class="head-note">← → 平移｜空白鍵遮罩抽考</span>
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a id="crossLink" class="head-link" href="math_grade7_8_b.html">&larr; 返回 B 基礎必讀</a>
+    </div>
+  </div>
+
+  <div class="ruler">
+    <div class="ruler-jumps">
+      <span class="ruler-lbl">快速跳到：</span>
+      <button type="button" class="jbtn" data-jump="c0">7上 數與方程</button>
+      <button type="button" class="jbtn" data-jump="c3">7下 坐標比例</button>
+      <button type="button" class="jbtn" data-jump="c6">8上 多項式二次</button>
+      <button type="button" class="jbtn" data-jump="c10">8下 數列幾何</button>
+      <button type="button" class="jbtn" onclick="document.getElementById('quickQuiz').scrollIntoView({behavior:'smooth'})">↓ 進階做題</button>
+    </div>
+    <div class="nav-arrows">
+      <span class="prog-pill" id="progPill">已讀 0</span>
+      <button type="button" class="abtn" id="hlBtn" title="點選開啟後，點任何粗體詞即可自己畫螢光筆或取消（自動存檔）">螢光筆</button>
+      <button type="button" class="abtn" id="quizBtn">背誦遮罩</button>
+      <button type="button" class="abtn" id="btnLeft">&larr; 往前</button>
+      <button type="button" class="abtn" id="btnRight">往後 &rarr;</button>
+    </div>
+  </div>
+
+  <div class="track-bar" id="trackBar"><div class="track-thumb" id="trackThumb"></div></div>
+
+  <div class="hscroll" id="mainScroll">
+    <table class="tl">
+      <thead>
+        <tr>
+          <th class="pin">冊別<br />單元</th>
+          <th id="c0"><span class="tl-yr">七上・Ch1</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">整數・數線・絕對值</span></th>
+          <th id="c1"><span class="tl-yr">七上・Ch2</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">分數・質因數・指數</span></th>
+          <th id="c2"><span class="tl-yr">七上・Ch3</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">一元一次方程式</span></th>
+          <th id="c3"><span class="tl-yr">七下・Ch1–2</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">二元聯立與直角坐標</span></th>
+          <th id="c4"><span class="tl-yr">七下・Ch3</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">比與比例式</span></th>
+          <th id="c5"><span class="tl-yr">七下・Ch4</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">一元一次不等式</span></th>
+          <th id="c6"><span class="tl-yr">八上・Ch1</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">乘法公式與多項式</span></th>
+          <th id="c7"><span class="tl-yr">八上・Ch2</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">平方根與畢氏定理</span></th>
+          <th id="c8"><span class="tl-yr">八上・Ch3</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">因式分解</span></th>
+          <th id="c9"><span class="tl-yr">八上・Ch4</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">一元二次方程式</span></th>
+          <th id="c10"><span class="tl-yr">八下・Ch1</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">數列與等差級數</span></th>
+          <th id="c11"><span class="tl-yr">八下・Ch2</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">線型函數與統計圖</span></th>
+          <th id="c12"><span class="tl-yr">八下・Ch3</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">三角形全等與尺規</span></th>
+          <th id="c13"><span class="tl-yr">八下・Ch4</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">平行線與四邊形</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-ev">
+          <td class="pin">核心公式</td>
+          <td>|a−b|・正負律</td>
+          <td>aᵐ×aⁿ=aᵐ⁺ⁿ・a×10ⁿ</td>
+          <td>等量公理・移項</td>
+          <td>代入／加減消去・象限</td>
+          <td>a:b=c:d ⇒ ad=bc</td>
+          <td>同乘負數要變號</td>
+          <td>(a±b)²・(a+b)(a−b)</td>
+          <td>a²+b²=c²・距離公式</td>
+          <td>提公因式・十字交乘</td>
+          <td>因式分解・配方法・公式解</td>
+          <td>aₙ=a₁+(n−1)d</td>
+          <td>y=ax+b・累積次數</td>
+          <td>SSS/SAS/ASA/AAS/RHS</td>
+          <td>截角相等・平行四邊形</td>
+        </tr>
+        <tr class="row-ap">
+          <td class="pin">A++<br />破題技巧</td>
+          <td>
+            <ul class="pts">
+              <li>數線對稱題：中點＝<strong>(a+b)/2</strong>；距離＝<strong>|a−b|</strong></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>負號與括號</strong>：(−2)²＝4 ≠ −2²＝−4</li>
+              <li>比較科學記號大小：<strong>先比 10 的次方 n</strong>，相同再比 a</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>解出來必檢查<strong>合理性</strong>（人數、長度必為正整數）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>兩直線交點</strong>＝聯立方程式解；無解＝平行、無限多解＝重合</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>連比題統一「<strong>中間項的最小公倍數</strong>」再合併比例</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>應用題「<strong>至少</strong>」用 ≥、「<strong>至多／不超過</strong>」用 ≤、「<strong>超過</strong>」用 ＞</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>多項式除法：<strong>被除式＝除式×商式＋餘式</strong>（餘式次數＜除式次數）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>斜邊上的高 <strong>h ＝ (兩股積) ÷ 斜邊</strong>；等腰三角形先做底邊高切兩直角</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>遇高次或四項式：嘗試<strong>分組提公因式</strong>或先變換成平方差</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong class="hl-must">韋達定理（根與係數）</strong>：兩根和＝−b/a、兩根積＝c/a（速解題神器）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>等差級數<strong>最大／最小值</strong>：找最後一個正項（或負項）停止累加</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>中位數／四分位數</strong>看累積相對次數曲線 <strong>50%／25%／75%</strong></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>中垂線性質</strong>：線上任一點到兩端點等距；<strong>角平分線</strong>：到兩邊等距</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>平行四邊形面積</strong>＝底×高；對角線切出 <strong>4 個等面積三角形</strong></li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="row-trap">
+          <td class="pin">高頻<br />排雷陷阱</td>
+          <td>絕對值算完<strong>不可能是負數</strong></td>
+          <td><strong>1 不是質數也不是合數</strong></td>
+          <td>去括號前面有「−」號，<strong>每一項都要變號</strong></td>
+          <td>(a, b) 在座標軸上<strong>不屬於任何象限</strong></td>
+          <td>y＝2x+3 <strong>不是正比</strong>（常數項≠0）</td>
+          <td>−x ≥ 4 解出 <strong>x ≤ −4</strong>，別漏反轉</td>
+          <td><strong class="hl-must">(a−b)² ≠ a²−b²</strong>（中間少 −2ab）</td>
+          <td>√(−3)² ＝ <strong>3</strong>（不是 −3）</td>
+          <td>十字交乘完必<strong>展開驗算一次項</strong></td>
+          <td>同除以 x 會<strong>漏掉 x＝0 的解</strong></td>
+          <td>n 項數常少加 1（<strong>末−首÷公差＋1</strong>）</td>
+          <td>水平線 y＝c 是函數，鉛直線 x＝c <strong>不是函數</strong></td>
+          <td>外角＝<strong>兩不相鄰內角和</strong></td>
+          <td><strong>等腰梯形對角線等長</strong>，但非垂直平分</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="below">
+    <h2 id="quickQuiz">快速自我檢測（A++ 進階・立即批改）<span class="q-meta">已作答 <span id="qDone">0</span> / 5｜答對 <span id="qRight">0</span> 題 <button type="button" class="abtn" id="qReset" style="margin-left:8px;">重置重做</button></span></h2>
+    <div class="q-box">
+      <div class="q-item" data-ans="2">
+        <p class="q-stem">1. 若方程式 x² ＝ 5x，則下列何者為其「完整」的解？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 僅 x ＝ 5</button>
+          <button type="button" class="q-opt" data-i="1">B. x ＝ ±5</button>
+          <button type="button" class="q-opt" data-i="2">C. x ＝ 0 或 x ＝ 5</button>
+          <button type="button" class="q-opt" data-i="3">D. x ＝ 0 或 x ＝ −5</button>
+        </div>
+        <div class="q-exp">解析：切勿兩邊同除以 x！應移項得 x² − 5x ＝ x(x − 5) ＝ 0，解為 x ＝ 0 或 5。</div>
+      </div>
+      <div class="q-item" data-ans="1">
+        <p class="q-stem">2. 直角三角形兩股為 6 與 8，斜邊上的高 h 為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 4.2</button>
+          <button type="button" class="q-opt" data-i="1">B. 4.8</button>
+          <button type="button" class="q-opt" data-i="2">C. 5.0</button>
+          <button type="button" class="q-opt" data-i="3">D. 6.0</button>
+        </div>
+        <div class="q-exp">解析：斜邊 ＝ 10；由面積相等 6×8 ÷ 2 ＝ 10×h ÷ 2 ⇒ h ＝ 48 ÷ 10 ＝ 4.8。</div>
+      </div>
+      <div class="q-item" data-ans="3">
+        <p class="q-stem">3. 等差數列 20, 17, 14, … 中，從第幾項開始出現負數？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 第 5 項</button>
+          <button type="button" class="q-opt" data-i="1">B. 第 6 項</button>
+          <button type="button" class="q-opt" data-i="2">C. 第 7 項</button>
+          <button type="button" class="q-opt" data-i="3">D. 第 8 項</button>
+        </div>
+        <div class="q-exp">解析：aₙ ＝ 20 + (n−1)(−3) ＜ 0 ⇒ 23 − 3n ＜ 0 ⇒ n ＞ 7.67，故第 8 項（−1）開始為負。</div>
+      </div>
+      <div class="q-item" data-ans="0">
+        <p class="q-stem">4. 計算 (−3)² ＋ (−3²) − √(−4)² 的結果為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. −4</button>
+          <button type="button" class="q-opt" data-i="1">B. 4</button>
+          <button type="button" class="q-opt" data-i="2">C. 14</button>
+          <button type="button" class="q-opt" data-i="3">D. −14</button>
+        </div>
+        <div class="q-exp">解析：(−3)² ＝ 9、(−3²) ＝ −9、√(−4)² ＝ 4；故 9 + (−9) − 4 ＝ −4。</div>
+      </div>
+      <div class="q-item" data-ans="2">
+        <p class="q-stem">5. 已知 a : b ＝ 2 : 3，b : c ＝ 4 : 5，則連比 a : b : c 為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 2 : 3 : 5</button>
+          <button type="button" class="q-opt" data-i="1">B. 6 : 12 : 15</button>
+          <button type="button" class="q-opt" data-i="2">C. 8 : 12 : 15</button>
+          <button type="button" class="q-opt" data-i="3">D. 8 : 12 : 10</button>
+        </div>
+        <div class="q-exp">解析：統一 b 為 [3,4]＝12：a:b＝8:12、b:c＝12:15 ⇒ a:b:c＝8:12:15。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sc = document.getElementById('mainScroll'), bar = document.getElementById('trackBar'), thumb = document.getElementById('trackThumb');
+    const pinEl = document.querySelector('table.tl thead th.pin'), cols = Array.from(document.querySelectorAll('table.tl thead th[id]'));
+    const crossLink = document.getElementById('crossLink'), baseHref = crossLink.getAttribute('href').split('#')[0], quizBtn = document.getElementById('quizBtn');
+    function jumpToCol(id, instant) { const th = document.getElementById(id); if (!th || !pinEl) return; const delta = th.getBoundingClientRect().left - pinEl.getBoundingClientRect().right; sc.scrollTo({ left: Math.max(0, sc.scrollLeft + delta), behavior: instant ? 'auto' : 'smooth' }); crossLink.setAttribute('href', `${baseHref}#era=${id}`); }
+    function syncThumbAndHash() { const max = sc.scrollWidth - sc.clientWidth; if (max <= 0) { thumb.style.width='100%'; thumb.style.left='0%'; } else { const wPct = Math.max(8, (sc.clientWidth / sc.scrollWidth) * 100); thumb.style.width = wPct + '%'; thumb.style.left = ((sc.scrollLeft / max) * (100 - wPct)) + '%'; } const pinRight = pinEl ? pinEl.getBoundingClientRect().right : 118; let activeId = cols[0].id; for (const th of cols) { if (th.getBoundingClientRect().left <= pinRight + 40) activeId = th.id; else break; } crossLink.setAttribute('href', `${baseHref}#era=${activeId}`); }
+    sc.addEventListener('scroll', syncThumbAndHash); window.addEventListener('resize', syncThumbAndHash);
+    const hm = location.hash.match(/^#(?:era=)?(c\d+)$/); if (hm) { jumpToCol(hm[1], true); window.scrollTo(0, 0); } syncThumbAndHash();
+    let barDrag=false, dragOffset=0;
+    thumb.addEventListener('mousedown', e => { e.stopPropagation(); if (e.button!==0) return; barDrag=true; dragOffset=e.clientX-thumb.getBoundingClientRect().left; });
+    bar.addEventListener('mousedown', e => { if (e.button!==0 || e.target===thumb) return; const r=bar.getBoundingClientRect(), tw=thumb.getBoundingClientRect().width; sc.scrollLeft = Math.min(1, Math.max(0, (e.clientX-r.left-tw/2)/Math.max(1, r.width-tw))) * (sc.scrollWidth-sc.clientWidth); barDrag=true; dragOffset=tw/2; });
+    window.addEventListener('mousemove', e => { if (!barDrag) return; e.preventDefault(); const r=bar.getBoundingClientRect(), tw=thumb.getBoundingClientRect().width; sc.scrollLeft = Math.min(1, Math.max(0, (e.clientX-r.left-dragOffset)/Math.max(1, r.width-tw))) * (sc.scrollWidth-sc.clientWidth); });
+    window.addEventListener('mouseup', () => { barDrag=false; });
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => jumpToCol(b.dataset.jump, false)));
+    function step(d) { sc.scrollBy({ left: d * Math.max(405, Math.floor(sc.clientWidth * 0.72)), behavior: 'smooth' }); }
+    document.getElementById('btnLeft').onclick = () => step(-1); document.getElementById('btnRight').onclick = () => step(1);
+    function toggleQuiz() { const on = document.body.classList.toggle('quiz-mode'); quizBtn.classList.toggle('on', on); quizBtn.textContent = on ? '顯示答案' : '背誦遮罩'; if (!on) document.querySelectorAll('strong.rev').forEach(el => el.classList.remove('rev')); }
+    quizBtn.onclick = toggleQuiz;
+    let down=false, moved=false, startX=0, startScroll=0;
+    document.addEventListener('click', e => { if (!document.body.classList.contains('quiz-mode') || moved) return; const st = e.target.closest('table.tl strong, table.ref strong'); if (st) st.classList.toggle('rev'); });
+    document.addEventListener('keydown', e => { if (e.ctrlKey||e.metaKey||e.altKey) return; if (e.key==='ArrowRight') { e.preventDefault(); step(1); } else if (e.key==='ArrowLeft') { e.preventDefault(); step(-1); } else if (e.code==='Space') { e.preventDefault(); toggleQuiz(); } });
+    sc.addEventListener('mousedown', e => { if (e.button!==0) return; down=true; moved=false; startX=e.pageX-sc.offsetLeft; startScroll=sc.scrollLeft; });
+    window.addEventListener('mouseup', () => { down=false; });
+    sc.addEventListener('mousemove', e => { if (!down) return; const dx=e.pageX-sc.offsetLeft-startX; if (Math.abs(dx)>4) moved=true; if (!moved) return; e.preventDefault(); sc.scrollLeft=startScroll-dx; });
+    let qDone=0, qRight=0;
+    document.querySelectorAll('.q-item').forEach(item => {
+      const ans = Number(item.dataset.ans);
+      item.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (item.classList.contains('answered')) return;
+          item.classList.add('answered'); qDone++;
+          if (Number(btn.dataset.i) === ans) { btn.classList.add('correct'); qRight++; }
+          else { btn.classList.add('wrong'); item.querySelector(`.q-opt[data-i="${ans}"]`).classList.add('correct'); }
+          item.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+          document.getElementById('qDone').textContent = qDone; document.getElementById('qRight').textContent = qRight;
+        });
+      });
+    });
+    document.getElementById('qReset').onclick = () => {
+      qDone=0; qRight=0;
+      document.getElementById('qDone').textContent='0'; document.getElementById('qRight').textContent='0';
+      document.querySelectorAll('.q-item').forEach(it => { it.classList.remove('answered'); it.querySelectorAll('.q-opt').forEach(b => { b.disabled=false; b.classList.remove('correct','wrong'); }); });
+    };
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const KEY = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(KEY) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          localStorage.setItem(KEY, b.dataset.fs);
+          apply(b.dataset.fs);
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    })();
+  </script>
+  <script id="highlighter-js">
+    (function(){
+      const KEY = 'capexam_hl_' + location.pathname;
+      const btn = document.getElementById('hlBtn');
+      const targets = Array.from(document.querySelectorAll('table.tl strong, table.ref strong'));
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+      targets.forEach((el, idx) => {
+        el.dataset.hlIdx = idx;
+        if (saved[idx] === 1) el.classList.add('hl-user');
+        else if (saved[idx] === 0) el.classList.remove('hl-must');
+      });
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const on = document.body.classList.toggle('hl-mode');
+          btn.classList.toggle('on', on);
+          btn.textContent = on ? '完成畫線' : '螢光筆';
+        });
+      }
+      document.addEventListener('click', e => {
+        if (!document.body.classList.contains('hl-mode')) return;
+        const st = e.target.closest('table.tl strong, table.ref strong');
+        if (!st) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = st.dataset.hlIdx;
+        if (st.classList.contains('hl-must') || st.classList.contains('hl-user')) {
+          st.classList.remove('hl-must', 'hl-user');
+          saved[idx] = 0;
+        } else {
+          st.classList.add('hl-user');
+          saved[idx] = 1;
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(err) {}
+      }, true);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const KEY = 'capexam_theme';
+      const btn = document.getElementById('themeBtn');
+      const apply = t => {
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      };
+      apply(localStorage.getItem(KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          document.documentElement.classList.add('theme-fade');
+          const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(KEY, next);
+          apply(next);
+          clearTimeout(window.__tfT);
+          window.__tfT = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        });
+      }
+    })();
+  </script>
+  <script id="read-mark-js">
+    (function(){
+      const pageName = decodeURIComponent(location.pathname.split('/').pop());
+      const KEY_TH = 'capexam_done_' + pageName;
+      const KEY_CELL = 'capexam_cells_' + pageName;
+      const tbl = document.querySelector('table.tl');
+      if (!tbl) return;
+      const ths = Array.from(tbl.querySelectorAll('thead th[id]'));
+      const bodyRows = Array.from(tbl.querySelectorAll('tbody tr'));
+      if (!ths.length) return;
+
+      let doneTh = {};
+      let doneCell = {};
+      try { doneTh = JSON.parse(localStorage.getItem(KEY_TH) || '{}'); } catch(e) {}
+      try { doneCell = JSON.parse(localStorage.getItem(KEY_CELL) || '{}'); } catch(e) {}
+
+      const pill = document.getElementById('progPill');
+      const uiMap = {};
+
+      // Group consecutive rows belonging to the same track (separated by .gap-row)
+      const tracks = [];
+      let curTrack = [];
+      bodyRows.forEach(tr => {
+        if (tr.classList.contains('gap-row')) {
+          if (curTrack.length) { tracks.push(curTrack); curTrack = []; }
+        } else {
+          curTrack.push(tr);
+        }
+      });
+      if (curTrack.length) tracks.push(curTrack);
+
+      // Assign stable cell keys: t<track>_c<col>_s<span>
+      const trackCellMap = tracks.map((rows, tIdx) => {
+        const byKey = {};
+        rows.forEach(row => {
+          let col = 0;
+          Array.from(row.children).forEach(td => {
+            if (td.classList.contains('pin')) return;
+            const span = td.colSpan || 1;
+            const k = `t${tIdx}_c${col}_s${span}`;
+            td.dataset.cellKey = k;
+            td.dataset.trackIdx = tIdx;
+            td.dataset.colStart = col;
+            td.dataset.colSpan = span;
+            if (!byKey[k]) byKey[k] = [];
+            byKey[k].push(td);
+            col += span;
+          });
+        });
+        return byKey;
+      });
+
+      function applyCellUI(key) {
+        const isD = !!doneCell[key];
+        trackCellMap.forEach(m => {
+          if (m[key]) m[key].forEach(td => td.classList.toggle('col-done', isD));
+        });
+      }
+
+      // Apply saved individual cell states
+      Object.keys(doneCell).forEach(k => applyCellUI(k));
+
+      function renderCount() {
+        // Count total unique unit cells across all tracks (using content row keys)
+        const allKeys = new Set();
+        trackCellMap.forEach(m => Object.keys(m).forEach(k => allKeys.add(k)));
+        const doneCount = Array.from(allKeys).filter(k => doneCell[k]).length;
+        const total = allKeys.size;
+        if (pill) {
+          pill.textContent = doneCount === total ? `✓ 已讀完 ${doneCount}/${total}` : `已讀 ${doneCount}/${total}`;
+          pill.classList.toggle('all-done', doneCount === total);
+        }
+        try {
+          const idxKey = 'capexam_summary';
+          const sum = JSON.parse(localStorage.getItem(idxKey) || '{}');
+          sum[pageName] = { d: doneCount, t: total };
+          localStorage.setItem(idxKey, JSON.stringify(sum));
+        } catch(e) {}
+      }
+
+      // Top header buttons still toggle just that header column indicator independently
+      ths.forEach((th, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'col-chk';
+        btn.title = '點此標記頂部年代欄（下方上／下軌各格可直接右鍵分別標記）';
+        const setUI = () => {
+          const isD = !!doneTh[th.id];
+          th.classList.toggle('col-done', isD);
+          btn.textContent = isD ? '✓ 已讀' : '○ 未讀';
+        };
+        uiMap[th.id] = setUI;
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          doneTh[th.id] = doneTh[th.id] ? 0 : 1;
+          try { localStorage.setItem(KEY_TH, JSON.stringify(doneTh)); } catch(err) {}
+          setUI();
+        });
+        th.insertBefore(btn, th.firstChild);
+        setUI();
+      });
+
+      // Right-click ANY cell inside a track to toggle ONLY that track's block (theme + body together)!
+      tbl.addEventListener('contextmenu', e => {
+        const cell = e.target.closest('th, td');
+        if (!cell || cell.classList.contains('pin')) return;
+        e.preventDefault();
+        if (cell.tagName === 'TH' && cell.id && uiMap[cell.id]) {
+          doneTh[cell.id] = doneTh[cell.id] ? 0 : 1;
+          try { localStorage.setItem(KEY_TH, JSON.stringify(doneTh)); } catch(err) {}
+          uiMap[cell.id]();
+          return;
+        }
+        const k = cell.dataset.cellKey;
+        if (!k) return;
+        doneCell[k] = doneCell[k] ? 0 : 1;
+        try { localStorage.setItem(KEY_CELL, JSON.stringify(doneCell)); } catch(err) {}
+        applyCellUI(k);
+        renderCount();
+      });
+
+      renderCount();
+    })();
+  </script>
+  <script id="no-drag-scroll-js">
+    // Block mouse-drag panning on table cells so cursor can select text naturally
+    (function(){
+      const sc = document.getElementById('mainScroll');
+      if (!sc) return;
+      sc.addEventListener('mousedown', e => {
+        if (e.button === 0) e.stopPropagation();
+      }, true);
+    })();
+  </script>
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const p = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const d = new Date();
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

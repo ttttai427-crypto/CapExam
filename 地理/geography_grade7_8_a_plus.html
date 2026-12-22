@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・地理 7–8 年級【A++ 進階詳解】專屬頁</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #080808;
+      --surface-alt: #141414;
+      --head: #1d1d1d;
+      --meta: #161616;
+      --fg: #e2e2e2;
+      --strong: #ffffff;
+      --muted: #8a8a8a;
+      --line: #2e2e2e;
+      --line-strong: #585858;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.58;
+    }
+    body { padding: 14px 20px 60px; }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0; font-size: 1.24em; font-weight: 700; color: var(--strong); letter-spacing: 0.02em; }
+    .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .head-note { font-size: 0.8em; color: var(--muted); }
+    .head-link {
+      font-size: 0.84em;
+      font-weight: 700;
+      color: var(--strong);
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      background: var(--head);
+      padding: 4px 11px;
+      white-space: nowrap;
+    }
+    .head-link:hover { background: var(--strong); color: var(--bg); }
+
+    .ruler {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 0 7px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82em;
+    }
+    .ruler-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ruler-lbl { color: var(--muted); margin-right: 2px; }
+    .jbtn {
+      background: var(--head);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.94em;
+      cursor: pointer;
+    }
+    .jbtn:hover { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+    .nav-arrows { display: flex; gap: 6px; }
+    .abtn {
+      background: var(--head);
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      padding: 3px 10px;
+      font: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .abtn:hover, .abtn.on { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+
+    body.quiz-mode table.tl strong,
+    body.quiz-mode table.ref strong {
+      background: #3a3a3a;
+      color: #3a3a3a;
+      padding: 0 3px;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.quiz-mode table.tl strong:hover,
+    body.quiz-mode table.ref strong:hover { color: #b5b5b5; }
+    body.quiz-mode table.tl strong.rev,
+    body.quiz-mode table.ref strong.rev {
+      background: transparent;
+      color: var(--strong);
+    }
+
+    .track-bar {
+      position: relative;
+      height: 11px;
+      background: #141414;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .track-thumb {
+      position: absolute;
+      top: 1px;
+      height: 9px;
+      background: #666666;
+      min-width: 44px;
+      cursor: grab;
+    }
+    .track-thumb:hover, .track-thumb:active { background: var(--strong); cursor: grabbing; }
+
+    .hscroll {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--line);
+      border-top: none;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: #5a5a5a #141414;
+    }
+    .hscroll:active { cursor: grabbing; }
+    .hscroll::-webkit-scrollbar { height: 10px; }
+    .hscroll::-webkit-scrollbar-track { background: #141414; }
+    .hscroll::-webkit-scrollbar-thumb { background: #4f4f4f; }
+    .hscroll::-webkit-scrollbar-thumb:hover { background: #757575; }
+
+    table.tl { border-collapse: separate; border-spacing: 0; width: max-content; }
+    table.tl th,
+    table.tl td {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      vertical-align: top;
+      text-align: left;
+      width: 405px;
+      min-width: 405px;
+      word-break: break-word;
+    }
+    table.tl tr:last-child td { border-bottom: none; }
+
+    table.tl th.pin,
+    table.tl td.pin {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      width: 98px;
+      min-width: 98px;
+      max-width: 98px;
+      background: var(--head);
+      color: var(--strong);
+      font-weight: 700;
+      text-align: center;
+      vertical-align: middle;
+      border-right: 2px solid var(--line-strong);
+      padding: 8px 6px;
+      font-size: 0.86em;
+      line-height: 1.35;
+    }
+    table.tl thead th.pin { z-index: 6; }
+
+    table.tl thead th {
+      background: var(--head);
+      color: var(--strong);
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 10px 0;
+      border-bottom: 2px solid var(--line-strong);
+      border-right: none;
+      position: relative;
+    }
+    .tl-yr {
+      display: block;
+      font-size: 0.78em;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .tl-dy {
+      display: block;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--strong);
+      letter-spacing: 0.03em;
+      padding: 0 4px 7px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .tl-axis { position: relative; height: 16px; margin: 0 -10px; }
+    .tl-axis::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      top: 7px;
+      height: 2px;
+      background: var(--strong);
+    }
+    table.tl thead th:nth-child(2) .tl-axis::before { left: 50%; }
+    table.tl thead th:last-child .tl-axis::before { right: 16px; }
+    table.tl thead th:last-child .tl-axis::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 10px solid var(--strong);
+    }
+    .tl-dot {
+      position: absolute;
+      left: 50%;
+      top: 3px;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: var(--strong);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .tl-tick {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 1px;
+      height: 10px;
+      background: var(--line-strong);
+    }
+
+    tr.row-ev td {
+      background: var(--meta);
+      color: var(--strong);
+      font-weight: 700;
+      font-size: 0.91em;
+      text-align: center;
+      vertical-align: middle;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    tr.row-ap td { background: var(--surface); }
+    tr.row-trap td { background: var(--surface-alt); }
+    tr.row-ev td.pin, tr.row-ap td.pin, tr.row-trap td.pin { background: var(--head); }
+
+    .pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .pts li { padding-left: 11px; position: relative; }
+    .pts li::before { content: "·"; position: absolute; left: 0; top: 0; color: var(--muted); font-weight: 700; }
+    strong { color: var(--strong); font-weight: 700; }
+
+    .below { max-width: 1100px; margin: 24px auto 0; }
+    .below h2 { margin: 26px 0 10px; font-size: 1.06em; font-weight: 700; color: var(--strong); }
+    .ref-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); }
+    table.ref { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; }
+    table.ref th, table.ref td {
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      vertical-align: top;
+      text-align: left;
+      word-break: break-word;
+    }
+    table.ref th:first-child, table.ref td:first-child { border-left: none; }
+    table.ref th:last-child, table.ref td:last-child { border-right: none; }
+    table.ref tr:first-child th { border-top: none; }
+    table.ref tr:last-child td { border-bottom: none; }
+    table.ref th {
+      background: var(--head);
+      color: var(--strong);
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 2px solid var(--line-strong);
+    }
+    table.ref tbody tr:nth-child(odd) td { background: var(--surface); }
+    table.ref tbody tr:nth-child(even) td { background: var(--surface-alt); }
+    table.ref td.rh {
+      background: var(--meta) !important;
+      color: var(--strong);
+      font-weight: 700;
+      text-align: center;
+      vertical-align: middle;
+      border-right: 2px solid var(--line-strong);
+    }
+  </style>
+  <style id="readability-upgrade">
+    :root {
+      --bg: #141518;
+      --surface: #181a1f;
+      --surface-alt: #1e2026;
+      --head: #24272e;
+      --meta: #20232a;
+      --fg: #d4d7de;
+      --strong: #f2f4f8;
+      --muted: #9aa2b0;
+      --line: #313540;
+      --line-strong: #505666;
+    }
+    html, body {
+      background: var(--bg) !important;
+      color: var(--fg) !important;
+      font-size: 17px !important;
+      line-height: 1.78 !important;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 15.5px !important; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 17.5px !important; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 19.5px !important; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 21.5px !important; }
+
+    strong { color: var(--strong) !important; font-weight: 700; }
+    .hscroll { scrollbar-color: #505666 #181a1f !important; }
+    .hscroll::-webkit-scrollbar-track { background: #181a1f !important; }
+    .hscroll::-webkit-scrollbar-thumb { background: #505666 !important; border-radius: 5px; }
+    .track-bar { background: #181a1f !important; }
+    .track-thumb { background: #646b7a !important; }
+
+    /* More generous breathing room for CJK strokes */
+    table.tl td {
+      padding: 15px 19px !important;
+      line-height: 1.78 !important;
+    }
+    table.tl th { padding-top: 12px !important; }
+    .pts { gap: 8px !important; }
+    .pts li { padding-left: 14px !important; }
+    .tl-yr { font-size: 0.8em !important; color: #a3abb9 !important; }
+    .tl-dy { font-size: 0.92em !important; padding-bottom: 8px !important; }
+    table.ref th, table.ref td { padding: 13px 17px !important; line-height: 1.75 !important; }
+    .q-item { padding: 17px 20px !important; }
+    .q-opt { padding: 10px 14px !important; line-height: 1.55 !important; }
+    .q-exp { line-height: 1.7 !important; }
+
+    /* Subtle font-size switcher */
+    .fs-grp {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      background: var(--head);
+      margin-left: 2px;
+    }
+    .fs-btn {
+      background: transparent;
+      color: var(--fg);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fs-btn:last-child { border-right: none; }
+    .fs-btn:hover, .fs-btn.active {
+      background: var(--strong);
+      color: var(--bg);
+    }
+    body.quiz-mode table.tl strong,
+    body.quiz-mode table.ref strong {
+      background: #424754 !important;
+      color: #424754 !important;
+    }
+    body.quiz-mode table.tl strong:hover,
+    body.quiz-mode table.ref strong:hover {
+      color: #c2c8d4 !important;
+    }
+    body.quiz-mode table.tl strong.rev,
+    body.quiz-mode table.ref strong.rev {
+      background: transparent !important;
+      color: var(--strong) !important;
+    }
+  </style>
+  <style id="layout-polish">
+    body { padding: 0 24px 72px !important; }
+    .page-head {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(20, 21, 24, 0.94);
+      backdrop-filter: blur(8px);
+      margin: 0 -24px;
+      padding: 14px 24px 12px !important;
+      border-bottom: 1px solid #2c303a !important;
+    }
+    .ruler {
+      padding: 12px 0 11px !important;
+      border-bottom: none !important;
+    }
+    .jbtn, .abtn, .head-link {
+      border-radius: 6px !important;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .fs-grp {
+      border-radius: 6px !important;
+      overflow: hidden;
+    }
+    .track-bar {
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+    }
+    .hscroll {
+      border-radius: 0 0 8px 8px;
+      border-color: #2c303a !important;
+    }
+    table.tl th, table.tl td {
+      border-color: #2c303a !important;
+    }
+    table.tl th.pin, table.tl td.pin {
+      border-right: 1px solid #4a5060 !important;
+    }
+    table.tl thead th {
+      border-bottom: 1px solid #4a5060 !important;
+    }
+    tr.row-ev td {
+      border-bottom: 1px solid #3c414f !important;
+      font-size: 0.9em !important;
+    }
+    /* Optimal reading container for reference tables & quizzes */
+    .below {
+      max-width: 1120px !important;
+      margin: 36px auto 0 !important;
+    }
+    .below h2 {
+      margin: 34px 0 12px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #2c303a;
+      font-size: 1.08em !important;
+    }
+    .note {
+      border-radius: 8px !important;
+      border-color: #2c303a !important;
+      padding: 16px 20px !important;
+    }
+    .ref-wrap, .q-box {
+      border-radius: 8px !important;
+      overflow: hidden;
+      border-color: #2c303a !important;
+    }
+    .q-opt {
+      border-radius: 6px !important;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .q-exp {
+      border-radius: 0 6px 6px 0 !important;
+    }
+  </style>
+  <style id="compact-large-fix">
+    :root {
+      --bg: #141518;
+      --surface: #181a1f;
+      --surface-alt: #1d2026;
+      --head: #24272f;
+      --meta: #20232a;
+      --fg: #dadde4;
+      --strong: #f4f6fa;
+      --muted: #a0a8b6;
+      --line: #303440;
+      --line-strong: #4e5566;
+    }
+    html, body {
+      background: var(--bg) !important;
+      color: var(--fg) !important;
+      font-size: 19px !important;
+      line-height: 1.52 !important;
+      letter-spacing: 0.015em !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 17px !important; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 19px !important; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 21px !important; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 23px !important; }
+
+    strong { color: var(--strong) !important; font-weight: 700; }
+
+    /* Compact sticky left column — never orphan-wrap 中國東 / 亞 */
+    table.tl th.pin, table.tl td.pin {
+      width: 118px !important;
+      min-width: 118px !important;
+      max-width: 118px !important;
+      padding: 8px 6px !important;
+      font-size: 0.85em !important;
+      line-height: 1.3 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Eliminate wasted empty height inside cells */
+    table.tl td {
+      padding: 10px 14px !important;
+      line-height: 1.5 !important;
+      vertical-align: top !important;
+    }
+    table.tl thead th {
+      padding: 8px 10px 0 !important;
+    }
+    .tl-yr { font-size: 0.72em !important; margin-bottom: 2px !important; color: #a0a8b6 !important; }
+    .tl-dy { font-size: 0.88em !important; padding: 0 4px 5px !important; }
+    .tl-axis { height: 14px !important; }
+    tr.row-ev td {
+      padding: 7px 10px !important;
+      font-size: 0.86em !important;
+      line-height: 1.3 !important;
+    }
+    tr.gap-row td {
+      height: 10px !important;
+      padding: 0 !important;
+    }
+    .pts {
+      gap: 4px !important;
+    }
+    .pts li {
+      padding-left: 13px !important;
+    }
+    .span-grid {
+      gap: 6px 18px !important;
+    }
+
+    /* Tighter top bar so table gets maximum vertical screen space */
+    body { padding: 0 18px 60px !important; }
+    .page-head {
+      padding: 10px 18px 9px !important;
+      margin: 0 -18px !important;
+    }
+    .page-head h1 { font-size: 1.12em !important; }
+    .ruler { padding: 7px 0 !important; font-size: 0.78em !important; }
+    .jbtn, .abtn, .head-link { padding: 3px 9px !important; }
+    .fs-btn { padding: 3px 9px !important; font-size: 0.78em !important; }
+
+    /* Compact reference tables & quizzes */
+    .below { margin: 26px auto 0 !important; }
+    .below h2 { margin: 24px 0 10px !important; }
+    table.ref th, table.ref td { padding: 10px 13px !important; line-height: 1.52 !important; }
+    .q-item { padding: 14px 16px !important; }
+    .q-opt { padding: 8px 12px !important; }
+  </style>
+  <style id="crisp-borders">
+    /* Clear, unmistakable monochrome grid boundaries (zero glare) */
+    table.tl th,
+    table.tl td {
+      border-right: 1px solid #484f60 !important;
+      border-bottom: 1px solid #484f60 !important;
+    }
+    table.tl thead th {
+      border-right: 1px solid #3c4252 !important;
+      border-bottom: 2px solid #757e94 !important;
+    }
+    table.tl thead th:last-child,
+    table.tl tbody td:last-child {
+      border-right: none !important;
+    }
+    table.tl th.pin,
+    table.tl td.pin {
+      border-right: 2px solid #757e94 !important;
+    }
+    tr.row-ev td {
+      border-bottom: 2px solid #5e667a !important;
+    }
+    tr.gap-row td {
+      background: #141518 !important;
+      border-bottom: 2px solid #5e667a !important;
+    }
+    .hscroll {
+      border: 1px solid #5e667a !important;
+      border-top: none !important;
+    }
+    .track-bar {
+      border-left: 1px solid #5e667a !important;
+      border-right: 1px solid #5e667a !important;
+      border-top: 1px solid #5e667a !important;
+    }
+    table.ref th, table.ref td {
+      border: 1px solid #484f60 !important;
+    }
+    table.ref th { border-bottom: 2px solid #757e94 !important; }
+    table.ref td.rh { border-right: 2px solid #757e94 !important; }
+    .ref-wrap, .q-box {
+      border: 1px solid #5e667a !important;
+    }
+    .q-item {
+      border-bottom: 1px solid #484f60 !important;
+    }
+    /* Crisp bullet dot spacing so it never kisses the first CJK character */
+    .pts li {
+      padding-left: 18px !important;
+    }
+    .pts li::before {
+      left: 2px !important;
+      color: #a8b0c0 !important;
+    }
+  </style>
+  <style id="highlighter-style">
+    /* Soft warm-amber dark-mode highlighter — zero glare, unmistakable emphasis */
+    strong.hl-must,
+    strong.hl-user {
+      background: rgba(96, 165, 250, 0.22) !important;
+      color: #dbeafe !important;
+      padding: 0 3px !important;
+      border-radius: 3px;
+      border-bottom: 1.5px solid rgba(96, 165, 250, 0.72);
+    }
+    body.hl-mode table.tl strong,
+    body.hl-mode table.ref strong {
+      cursor: crosshair !important;
+    }
+    body.hl-mode table.tl strong:hover,
+    body.hl-mode table.ref strong:hover {
+      outline: 1px dashed rgba(96, 165, 250, 0.85);
+    }
+    /* When quiz mask is ON, mask highlighted terms too so you can test yourself! */
+    body.quiz-mode table.tl strong.hl-must:not(.rev),
+    body.quiz-mode table.tl strong.hl-user:not(.rev),
+    body.quiz-mode table.ref strong.hl-must:not(.rev),
+    body.quiz-mode table.ref strong.hl-user:not(.rev) {
+      background: #424754 !important;
+      color: #424754 !important;
+      border-bottom-color: rgba(96, 165, 250, 0.58) !important;
+    }
+    #hlBtn.on {
+      background: rgba(96, 165, 250, 0.26) !important;
+      color: #dbeafe !important;
+      border-color: rgba(96, 165, 250, 0.8) !important;
+    }
+  </style>
+  <style id="theme-toggle-style">
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f7f8fa;
+      --surface-hover: #eef0f4;
+      --head: #e8ebf0;
+      --meta: #eff1f5;
+      --fg: #262930;
+      --strong: #111318;
+      --muted: #5c6370;
+      --line: #b8bfcc;
+      --line-strong: #6d7585;
+      background: #f3f4f6 !important;
+      color: #262930 !important;
+    }
+    html[data-theme="light"] .page-head {
+      background: rgba(243, 244, 246, 0.94) !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] strong { color: #111318 !important; }
+    html[data-theme="light"] .tl-yr { color: #5c6370 !important; }
+    html[data-theme="light"] .pts li::before { color: #6d7585 !important; }
+    html[data-theme="light"] table.tl th,
+    html[data-theme="light"] table.tl td {
+      border-right-color: #b8bfcc !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] table.tl thead th {
+      border-right-color: #c8ceda !important;
+      border-bottom-color: #6d7585 !important;
+    }
+    html[data-theme="light"] table.tl th.pin,
+    html[data-theme="light"] table.tl td.pin {
+      border-right-color: #6d7585 !important;
+    }
+    html[data-theme="light"] tr.row-ev td,
+    html[data-theme="light"] tr.gap-row td {
+      border-bottom-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] tr.gap-row td { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll,
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .ref-wrap,
+    html[data-theme="light"] .q-box {
+      border-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .hscroll {
+      scrollbar-color: #9aa2b0 #e8ebf0 !important;
+    }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-track { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-thumb { background: #9aa2b0 !important; }
+    html[data-theme="light"] .track-thumb { background: #7b8394 !important; }
+    html[data-theme="light"] table.ref th,
+    html[data-theme="light"] table.ref td { border-color: #b8bfcc !important; }
+    html[data-theme="light"] table.ref th { border-bottom-color: #6d7585 !important; }
+    html[data-theme="light"] table.ref td.rh { border-right-color: #6d7585 !important; }
+    html[data-theme="light"] .q-item { border-bottom-color: #b8bfcc !important; }
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .stats,
+    html[data-theme="light"] .tips { border-color: #b8bfcc !important; }
+    html[data-theme="light"] .stat { border-right-color: #b8bfcc !important; }
+    html[data-theme="light"] .sec-head,
+    html[data-theme="light"] header { border-bottom-color: #b8bfcc !important; }
+    /* Classic warm-yellow highlighter on light paper */
+    html[data-theme="light"] strong.hl-must,
+    html[data-theme="light"] strong.hl-user {
+      background: rgba(255, 222, 89, 0.58) !important;
+      color: #111318 !important;
+      border-bottom-color: #c99700 !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong,
+    html[data-theme="light"] body.quiz-mode table.ref strong,
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-must:not(.rev),
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-user:not(.rev) {
+      background: #cfd4de !important;
+      color: #cfd4de !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong:hover { color: #5c6370 !important; }
+    html[data-theme="light"] body.quiz-mode table.tl strong.rev {
+      background: transparent !important;
+      color: #111318 !important;
+    }
+    html[data-theme="light"] #hlBtn.on {
+      background: rgba(255, 222, 89, 0.65) !important;
+      color: #111318 !important;
+      border-color: #b58900 !important;
+    }
+    .theme-btn {
+      background: var(--head);
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font: inherit;
+      font-size: 0.78em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+  </style>
+  <style id="theme-fade-style">
+    html.theme-fade,
+    html.theme-fade *,
+    html.theme-fade *::before,
+    html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.42s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+  </style>
+  <style id="read-mark-style">
+    .col-chk {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 1px 8px;
+      font-size: 0.7em;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.4;
+    }
+    .col-chk:hover { border-color: var(--strong); color: var(--strong); }
+    th.col-done .col-chk {
+      background: rgba(96, 165, 250, 0.24);
+      border-color: rgba(96, 165, 250, 0.75);
+      color: #dbeafe;
+    }
+    html[data-theme="light"] th.col-done .col-chk {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    th.col-done {
+      background: #1f2733 !important;
+    }
+    html[data-theme="light"] th.col-done {
+      background: #e5f3ea !important;
+    }
+    .prog-pill {
+      font-size: 0.76em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .prog-pill.all-done {
+      color: var(--strong);
+      border-color: var(--line-strong);
+      font-weight: 700;
+    }
+  </style>
+  <style id="no-drag-scroll">
+    .hscroll, .hscroll:active { cursor: default !important; }
+  </style>
+  <style id="clock-style">
+    .live-clock {
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 4px 13px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  </style>
+  <style id="geo-map-style">
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .map-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 14px 16px 12px;
+    }
+    .map-title {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--strong);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .geo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .geo-svg text {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      fill: var(--fg);
+      font-size: 13px;
+    }
+    .geo-svg .t-strong { fill: var(--strong); font-weight: 700; font-size: 13.5px; }
+    .geo-svg .t-muted { fill: var(--muted); font-size: 11.5px; }
+    .geo-svg .land { fill: var(--head); stroke: var(--strong); stroke-width: 1.8; }
+    .geo-svg .line-dash { stroke: var(--strong); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+    .geo-svg .river { stroke: #60a5fa; stroke-width: 2; fill: none; }
+    html[data-theme="light"] .geo-svg .river { stroke: #2563eb; }
+    .geo-svg .accent-dot { fill: #60a5fa; stroke: var(--bg); stroke-width: 1.2; }
+    html[data-theme="light"] .geo-svg .accent-dot { fill: #ca8a04; }
+    .geo-svg .tier { fill: var(--surface-alt); stroke: var(--line-strong); stroke-width: 1.4; }
+    .map-note {
+      margin-top: 8px;
+      font-size: 0.8em;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+  <style id="map-lightbox-style">
+    .map-card { cursor: zoom-in !important; position: relative; transition: border-color 0.15s ease; }
+    .map-card:hover { border-color: var(--strong) !important; }
+    .map-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .map-title::after {
+      content: "點圖放大";
+      font-size: 0.72em;
+      font-weight: 400;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .map-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    html[data-theme="light"] .map-lightbox { background: rgba(20, 24, 32, 0.72); }
+    .map-lightbox.open { display: flex; }
+    .map-lb-inner {
+      width: min(96vw, 1380px);
+      max-height: 94vh;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+    .map-lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--strong);
+      font-weight: 700;
+      font-size: 1.05em;
+    }
+    .map-lb-close {
+      background: var(--head);
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font: inherit;
+      font-size: 0.85em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .map-lb-close:hover { background: var(--strong); color: var(--bg); }
+    .map-lb-body svg {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      display: block;
+    }
+  </style>
+  <style id="col-done-body-style">
+    /* Whole-column gentle tint when marked 已讀 */
+    table.tl tbody tr td.col-done {
+      background: #192230 !important;
+    }
+    table.tl tbody tr.row-ev td.col-done {
+      background: #1f2b3b !important;
+    }
+    html[data-theme="light"] table.tl tbody tr td.col-done {
+      background: #eef8f1 !important;
+    }
+    html[data-theme="light"] table.tl tbody tr.row-ev td.col-done {
+      background: #e2f3e8 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-head">
+    <h1>108 課綱・地理 7–8 年級【A++ 進階詳解】專屬頁</h1>
+    <div class="head-right">
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小"><button type="button" class="fs-btn" data-fs="sm">小</button><button type="button" class="fs-btn" data-fs="md">標準</button><button type="button" class="fs-btn" data-fs="lg">大</button><button type="button" class="fs-btn" data-fs="xl">特大</button></span>
+      <span class="head-note">← → 平移｜空白鍵遮罩抽考</span>
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a id="crossLink" class="head-link" href="geography_grade7_8_b.html">&larr; 返回 B 基礎必讀</a>
+    </div>
+  </div>
+
+  <div class="ruler">
+    <div class="ruler-jumps">
+      <span class="ruler-lbl">快速跳到：</span>
+      <button type="button" class="jbtn" data-jump="c0">7上 自然環境</button>
+      <button type="button" class="jbtn" data-jump="c6">7下 人文區域</button>
+      <button type="button" class="jbtn" data-jump="c12">8上 中國通論</button>
+      <button type="button" class="jbtn" data-jump="c18">8下 分區・亞洲</button>
+    </div>
+    <div class="nav-arrows">
+      <span class="prog-pill" id="progPill">已讀 0</span>
+      <button type="button" class="abtn" id="hlBtn" title="點選開啟後，點任何粗體詞即可自己畫螢光筆或取消（自動存檔）">螢光筆</button>
+      <button type="button" class="abtn" id="quizBtn" title="快捷鍵 空白鍵：蓋住粗體詞抽考自己">背誦遮罩</button>
+      <button type="button" class="abtn" id="btnLeft">&larr; 往前</button>
+      <button type="button" class="abtn" id="btnRight">往後 &rarr;</button>
+    </div>
+  </div>
+
+  <div class="track-bar" id="trackBar"><div class="track-thumb" id="trackThumb"></div></div>
+
+  <div class="hscroll" id="mainScroll">
+    <table class="tl">
+      <thead>
+        <tr>
+          <th class="pin">冊別<br />章節</th>
+          <th id="c0"><span class="tl-yr">七上・第 1 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">位置與地圖</span></th>
+          <th id="c1"><span class="tl-yr">七上・第 2 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">世界中的臺灣</span></th>
+          <th id="c2"><span class="tl-yr">七上・第 3 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">臺灣的地形</span></th>
+          <th id="c3"><span class="tl-yr">七上・第 4 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">海岸與島嶼</span></th>
+          <th id="c4"><span class="tl-yr">七上・第 5 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">臺灣的氣候</span></th>
+          <th id="c5"><span class="tl-yr">七上・第 6 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">臺灣的水文</span></th>
+          <th id="c6"><span class="tl-yr">七下・第 1 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">臺灣的人口</span></th>
+          <th id="c7"><span class="tl-yr">七下・第 2 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">臺灣的交通</span></th>
+          <th id="c8"><span class="tl-yr">七下・第 3 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">一級產業（農漁牧）</span></th>
+          <th id="c9"><span class="tl-yr">七下・第 4 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">工業與服務業</span></th>
+          <th id="c10"><span class="tl-yr">七下・第 5 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">鄉村與都市</span></th>
+          <th id="c11"><span class="tl-yr">七下・第 6 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">區域發展</span></th>
+          <th id="c12"><span class="tl-yr">八上・第 1 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國位置疆域</span></th>
+          <th id="c13"><span class="tl-yr">八上・第 2 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國的地形</span></th>
+          <th id="c14"><span class="tl-yr">八上・第 3 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國氣候與水文</span></th>
+          <th id="c15"><span class="tl-yr">八上・第 4 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國人口與民族</span></th>
+          <th id="c16"><span class="tl-yr">八上・第 5 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國的產業</span></th>
+          <th id="c17"><span class="tl-yr">八上・第 6 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國資源與環境</span></th>
+          <th id="c18"><span class="tl-yr">八下・第 1–2 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國南部與北部</span></th>
+          <th id="c19"><span class="tl-yr">八下・第 3 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">中國西部地區</span></th>
+          <th id="c20"><span class="tl-yr">八下・第 4–5 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">世界概說與東北亞</span></th>
+          <th id="c21"><span class="tl-yr">八下・第 6 章</span><div class="tl-axis"><span class="tl-dot"></span><span class="tl-tick"></span></div><span class="tl-dy">東南亞與南亞</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-ev">
+          <td class="pin">核心主題</td>
+          <td>座標・比例尺・時區</td>
+          <td>經緯・海陸・戰略</td>
+          <td>五大地形・營力</td>
+          <td>四大海岸・離島成因</td>
+          <td>季風・降雨・災害</td>
+          <td>河川・水資源</td>
+          <td>自然／社會增加</td>
+          <td>陸海空・時空收斂</td>
+          <td>農林漁牧・區位</td>
+          <td>工業區位・轉型</td>
+          <td>聚落・都市化階層</td>
+          <td>區域劃分與均衡</td>
+          <td>疆域・行政區</td>
+          <td>三大階梯・地形區</td>
+          <td>氣候類型・長江黃河</td>
+          <td>人口政策・黑河騰衝</td>
+          <td>南稻北麥・經濟特區</td>
+          <td>資源分布・環境挑戰</td>
+          <td>秦嶺—淮河分界</td>
+          <td>西北乾旱・青藏高寒</td>
+          <td>文化圈・日韓經濟</td>
+          <td>季風・宗教・栽培業</td>
+        </tr>
+        <tr class="row-ap">
+          <td class="pin">A++<br />讀圖與因果</td>
+          <td>
+            <ul class="pts">
+              <li><strong class="hl-must">比例尺縮放</strong>：1/25,000 &gt; 1/100,000（分母小＝比例尺大＝涵蓋範圍小、建築細節多）</li>
+              <li><strong class="hl-must">跨國際換日線</strong>：向東減 1 天、向西加 1 天；題目先算時差再調整日期</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>臺灣處<strong>北半球、東半球</strong>，屬西太平洋第一島鏈與候鳥遷徙、海洋生態交會帶</li>
+              <li><strong>經濟海域</strong>可進行漁業與能源開發，引發周邊島嶼主權與漁權爭議</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong class="hl-must">等高線判讀關鍵</strong>：V 字形尖端<strong>指向高處＝河谷</strong>（集水線，水流往尖端反方向）；<strong>指向低處＝山脊</strong>（分水線）</li>
+              <li><strong>剖面圖</strong>與坡度：適合設水庫壩址＝<strong>谷口狹窄</strong>且上游腹地寬闊處</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>離島成因判讀法</strong>：澎湖（玄武岩方山）、蘭嶼綠島（海底火山）皆屬<strong>火山島</strong>；金門馬祖花崗岩屬<strong>大陸島</strong></li>
+              <li>西部沙洲潟湖若築防波堤或水庫攔沙，會造成<strong>海岸線後退侵蝕</strong></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>氣候圖與洋流</strong>：最冷月均溫判帶別；5–6 月<strong>滯留鋒（梅雨）</strong>；<strong class="hl-must">黑潮（暖）</strong>帶來漁獲與暖溼、冬<strong class="hl-must">中國沿岸流（冷）</strong>致西部較冷</li>
+              <li><strong>焚風</strong>發生於背風坡下沉增溫（如西南氣流翻中央山脈使臺東乾燥高溫）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>水文歷線圖</strong>：洪峰急升急降＝坡陡雨急、集水區小；<strong>枯水期水位低</strong>促成興建水庫與開發地下水</li>
+              <li><strong>超抽地下水</strong>造成西南沿海養殖區地層下陷、海水倒灌</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>人口遷移推拉理論</strong>：推力（就業少、收入低）vs. 拉力（都會工作多、教育醫療佳）</li>
+              <li><strong>金字塔判讀</strong>：移入大於移出看 20–39 歲青壯年凸出；<strong>人口紅利</strong>隨少子高齡化消失</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>運費—距離曲線</strong>：短程<strong>公路</strong>最彈性、中長程<strong>鐵路／高鐵</strong>、跨國大宗<strong>海運</strong>最省、高價生鮮時效選<strong>空運</strong></li>
+              <li>時空收斂使區域間產業分工擴大，但也可能強化<strong>磁吸效應</strong>拉大城鄉差距</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>自然條件對應作物</strong>：高山溫涼＝高冷蔬菜水果；日照充足＝芒果蓮霧；雲霧坡地＝茶園</li>
+              <li><strong>集約農業</strong>（小面積高投入，臺灣水稻）vs. <strong>粗放農業</strong>（大面積低投入）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>工業區位判定</strong>：易腐易碎／體積減重選<strong>原料</strong>（水泥、製糖）；易碎不便運選<strong>市場</strong>（玻璃、飲料）；高耗能選<strong>動力</strong>（煉鋁）；精密電子選<strong>技術／人才</strong></li>
+              <li>傳統製造外移東南亞或中國，臺灣轉向高附加價值產業</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>集村 vs. 散村</strong>：看「取水難度」與「安全防禦」——水源集中／多械鬥盜匪＝集村；水網密布／治安穩定＝散村</li>
+              <li><strong>商品圈＞門檻</strong>才獲利；高階服務（國際機場、醫學中心）僅見於高等級都市</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>區域均衡對策</strong>：交通建設（國五、花東鐵路電氣化）、地方創生、產業園區分散</li>
+              <li>檢視統計圖時需注意<strong>總量 vs. 比例／人均</strong>，避免錯判各區實際發展落差</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li>中國同時橫跨多種氣候與地形帶；東西時差達 4 小時卻<strong>統一採用北京時間（120°E）</strong>，導致新疆日落特別晚</li>
+              <li>與鄰國接壤多，易產生邊界、水資源與地緣政治互動</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>階梯交界＝水力發電精華區</strong>（地勢落差大＋水量豐，如三峽大壩位於二三級階梯交界）</li>
+              <li><strong>盆地特色</strong>：塔里木（內流、塔克拉瑪干）、四川（肥沃紫色土、農業發達）</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>季風／非季風區界線</strong>：大興安嶺—陰山—賀蘭山—巴顏喀拉山—岡底斯山；愈往西北距海愈遠呈<strong>森林 &rarr; 草原 &rarr; 沙漠</strong></li>
+              <li><strong>黃河泥沙問題</strong>：流經黃土高原水土流失，下游淤積成「地上懸河」易潰堤</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>少數民族政策與分布</strong>：西南雲貴山地民族種類最多（地形崎嶇阻隔形成多元文化）</li>
+              <li>從性別比與人口金字塔，分析<strong>一胎化</strong>造成的勞動力缺口與「未富先老」挑戰</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong class="hl-must">經濟重心與政策軸線</strong>：早期沿海開放（經濟特區）&rarr; 後期推「<strong>西部大開發</strong>」與一帶一路平衡內陸</li>
+              <li>隨工資與環保成本上升，低階製造業從中國沿海轉移至<strong>東南亞／南亞</strong></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>跨區調配工程原因</strong>：東部人口密集、工農業缺水缺電；西部能源豐富但人口少</li>
+              <li><strong>環境治理</strong>：退耕還林還草防沙塵暴、發展再生能源減少燃煤霧霾</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong class="hl-must">秦嶺—淮河綜合對照</strong>：1 月 0°C、年雨量 800mm、溼潤 vs. 半溼潤、常綠 vs. 落葉林、稻米 vs. 小麥</li>
+              <li><strong>黃土高原</strong>傳統建築「窯洞」（冬暖夏涼、乾燥少雨）體現人地互動</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>西北綠洲農業</strong>：依靠高山融雪，挖<strong class="hl-must">坎兒井</strong>地下暗渠減少蒸發；瓜果甜＝<strong>日夜溫差大</strong></li>
+              <li><strong>青藏高寒農業</strong>集中河谷地帶（海拔較低較暖、取水便利），主作物為青稞</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>日本工業帶</strong>集中太平洋沿岸與瀨戶內海（資源缺乏、<strong>海運進口原料＋外銷</strong>）</li>
+              <li><strong>人口老化</strong>成為日韓共同挑戰；從產業鏈分工看臺、日、韓科技競合</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="pts">
+              <li><strong>東南亞</strong>：<strong>中南半島</strong>山河相間、<strong>南洋群島</strong>火山地震；<strong class="hl-must">馬六甲海峽</strong>掌控印太航道</li>
+              <li><strong>南亞三大地形</strong>（喜馬拉雅山／印度恆河平原／德干高原）；喜山阻冷空氣，西南季風異常致旱澇</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="row-trap">
+          <td class="pin">高頻<br />排雷陷阱</td>
+          <td>經度差愈大≠實際距離愈遠（高緯度緯圈較短）</td>
+          <td>北回歸線以南才是<strong>熱帶</strong>，以北為副熱帶</td>
+          <td>看到「海拔高但頂部平坦」選<strong>台地／高原</strong>，非平原</td>
+          <td>澎湖不是珊瑚礁島，而是<strong>玄武岩火山島</strong></td>
+          <td>基隆冬季雨多＝<strong class="hl-must">東北季風＋迎風地形</strong>，非西南季風</td>
+          <td>臺灣河川短急不利航運，但利於<strong>發電</strong></td>
+          <td>人口「負成長」＝自然增加為負，不等於總人口必減（看移入）</td>
+          <td>時空收斂縮短的是<strong>時間距離</strong>，不是物理距離</td>
+          <td>茶葉適合<strong>排水良好山坡</strong>（非低窪積水平原）</td>
+          <td>製糖、水泥必綁<strong>原料</strong>；飲料、報紙多綁<strong>市場</strong></td>
+          <td>郊區化≠鄉村化（人口仍屬都會生活圈）</td>
+          <td>「東部交通不便」是地形＋開發較晚的綜合結果</td>
+          <td>新疆 21:00 天黑是因為統一用<strong>北京時間</strong></td>
+          <td>三級階梯是<strong>西高東低</strong>，不是北高南低</td>
+          <td>黃河易泛濫主因在<strong>黃土高原泥沙</strong>，非水量最大</td>
+          <td>黑河—騰衝線是<strong>人口界線</strong>，不是氣候分界線</td>
+          <td>東北平原屬<strong>一年一穫</strong>（緯度高積溫不足）</td>
+          <td>「南水北調」解決的是<strong>空間分配不均</strong></td>
+          <td>「南船北馬」對應秦嶺—淮河兩側水陸條件差異</td>
+          <td>青藏高原夏季涼爽主因是<strong class="hl-must">海拔高</strong>（每升 100m 降 0.6°C）</td>
+          <td>日本地震多因位於<strong>環太平洋火山地震帶</strong></td>
+          <td>東南亞「華人」聚集與歷史海貿與下南洋移民有關</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+    <div class="below" id="geoMaps">
+    <h2>核心空間地圖（真實海岸線與經緯度座標）</h2>
+    <div class="map-grid">
+      <div class="map-card">
+        <div class="map-title">圖一：臺灣四大海岸・離島・北回歸線與開港位置</div>
+        <svg class="geo-svg" viewBox="0 0 600 490" role="img" aria-label="臺灣四大海岸與離島真實地圖">
+      <line class="line-dash" x1="20" y1="260.1" x2="580" y2="260.1"/>
+      <text x="24" y="254.1" class="t-muted">北回歸線 23.5°N</text>
+      <path class="land" d="M350.4,355.8 L348.1,356.0 L347.3,354.2 L346.2,352.8 L348.2,352.3 L350.6,352.2 L351.4,353.9 L350.5,355.6 L350.4,355.8 Z M344.3,263.2 L346.4,263.6 L348.0,264.5 L348.9,266.1 L348.3,268.1 L347.4,269.8 L347.2,272.2 L346.8,274.3 L346.5,276.6 L345.8,278.4 L344.0,279.2 L342.9,280.7 L342.1,282.5 L341.4,284.6 L340.9,286.7 L340.8,289.1 L339.3,290.1 L338.6,292.0 L339.2,293.9 L339.8,295.9 L338.9,297.8 L339.5,299.9 L338.5,301.4 L337.4,302.9 L335.6,303.6 L334.2,304.8 L333.4,306.6 L332.9,308.7 L332.2,310.6 L331.6,312.6 L330.6,314.1 L330.0,316.1 L329.1,317.7 L327.8,319.2 L326.3,320.2 L325.4,322.0 L324.7,323.8 L323.6,325.3 L322.7,327.0 L321.7,328.5 L320.4,329.8 L318.5,330.4 L316.6,331.0 L315.3,332.3 L315.4,334.8 L316.2,336.5 L316.0,338.9 L314.4,339.9 L314.0,342.1 L312.8,343.5 L311.2,344.5 L309.8,345.8 L308.5,347.1 L306.9,348.1 L305.3,349.0 L303.3,349.7 L301.9,350.8 L300.6,352.0 L298.6,352.9 L297.2,354.2 L296.3,355.8 L295.6,357.7 L295.2,359.9 L295.0,362.2 L293.7,363.8 L292.2,364.8 L291.3,366.5 L290.6,368.8 L289.9,370.7 L289.2,372.6 L288.7,374.7 L288.1,376.7 L287.4,378.9 L286.7,380.7 L285.8,382.5 L285.1,384.3 L284.3,386.1 L283.8,388.2 L282.9,389.9 L282.2,391.7 L281.7,394.0 L281.6,396.5 L281.7,399.0 L282.1,401.2 L281.1,402.8 L279.6,403.8 L277.9,403.0 L275.7,402.6 L274.4,401.3 L272.7,400.5 L270.9,399.8 L272.1,398.5 L270.4,397.6 L269.0,396.5 L270.0,394.9 L270.4,392.6 L269.6,390.9 L267.5,390.5 L266.3,389.1 L265.6,387.3 L265.9,385.1 L267.1,383.7 L269.2,383.2 L269.4,380.9 L268.5,379.3 L266.7,377.8 L266.1,375.8 L267.0,374.1 L266.6,371.9 L265.8,370.0 L265.2,368.1 L264.5,366.2 L265.4,364.6 L265.5,362.0 L266.0,359.9 L266.9,358.2 L268.0,356.5 L269.1,355.0 L269.8,353.0 L269.8,350.5 L272.1,350.9 L273.8,350.1 L275.7,349.3 L276.7,347.8 L279.1,347.7 L281.1,347.2 L281.9,345.3 L282.0,342.8 L282.9,341.1 L282.9,338.5 L281.9,336.9 L279.8,336.3 L278.5,335.0 L278.7,332.6 L278.0,330.7 L277.2,328.9 L275.7,327.9 L274.9,326.2 L274.6,323.9 L273.8,322.1 L273.7,319.5 L274.6,317.7 L276.0,316.6 L277.0,315.0 L278.1,313.7 L278.2,311.2 L280.3,310.7 L279.7,308.7 L279.9,306.3 L280.9,304.5 L281.3,302.3 L281.0,300.0 L280.6,297.8 L281.6,296.3 L282.4,294.5 L283.9,293.2 L283.3,291.2 L283.9,289.1 L284.4,287.1 L286.3,286.5 L287.8,285.4 L289.0,284.1 L290.1,282.5 L292.3,282.2 L294.0,281.3 L295.9,280.7 L297.7,279.9 L299.6,280.7 L300.8,282.0 L301.1,284.2 L301.9,286.1 L302.8,287.7 L304.9,288.1 L307.1,288.6 L308.8,289.5 L309.6,291.3 L311.9,291.0 L314.1,290.5 L315.5,291.7 L316.3,293.4 L317.1,295.3 L317.7,297.2 L319.2,298.4 L320.7,299.6 L322.8,300.0 L324.0,301.4 L324.6,303.4 L326.2,302.3 L328.2,301.8 L330.1,301.2 L330.0,298.7 L330.2,296.3 L330.4,294.0 L332.0,293.0 L332.7,291.1 L333.5,289.2 L334.1,287.3 L334.7,285.3 L335.8,283.9 L336.4,281.9 L336.7,279.6 L337.8,278.1 L339.0,276.8 L339.8,275.0 L341.1,273.8 L340.0,272.4 L339.2,270.6 L339.9,268.8 L340.9,267.1 L341.7,265.5 L343.3,264.4 L344.3,263.2 Z M351.4,422.9 L350.3,421.5 L352.8,421.5 L355.1,421.3 L357.6,421.3 L358.2,423.3 L357.7,425.4 L358.8,426.9 L360.6,427.7 L361.2,429.6 L359.9,430.8 L358.2,430.0 L357.0,428.6 L355.0,428.0 L353.5,427.0 L352.2,425.8 L351.2,424.3 L351.4,422.9 Z M402.7,101.2 L400.3,101.2 L401.3,99.6 L402.6,100.9 L402.7,101.2 Z M389.3,123.6 L390.1,125.4 L391.0,127.0 L392.6,127.9 L390.8,128.7 L392.0,130.3 L392.2,132.7 L392.4,135.0 L392.0,137.1 L390.1,137.7 L388.6,138.8 L389.2,140.8 L390.6,142.3 L388.9,143.2 L387.4,144.3 L386.2,146.1 L385.0,147.4 L383.8,149.1 L383.1,151.1 L382.9,153.6 L382.4,155.7 L381.7,157.5 L380.9,159.4 L381.2,161.8 L378.9,161.6 L376.9,161.0 L374.7,160.6 L372.9,159.9 L371.3,158.9 L369.3,158.4 L367.6,157.5 L366.0,156.6 L364.4,155.7 L364.9,157.9 L363.5,159.0 L362.2,160.3 L361.1,161.8 L358.9,161.4 L357.0,160.8 L355.8,159.5 L353.5,159.1 L351.3,158.8 L349.1,158.4 L347.3,157.5 L345.6,156.6 L344.4,155.3 L343.2,153.9 L341.1,154.4 L338.7,154.6 L337.2,155.6 L335.4,154.8 L334.6,153.1 L332.1,153.2 L330.6,152.0 L330.7,149.5 L330.2,147.4 L330.6,145.2 L331.8,143.9 L332.8,142.3 L334.7,141.5 L335.9,140.2 L337.3,139.0 L338.4,137.5 L338.8,135.1 L339.2,132.9 L340.3,131.5 L339.4,129.8 L340.5,128.4 L342.3,127.7 L343.0,125.8 L344.1,124.4 L344.4,122.0 L345.5,120.5 L347.7,120.2 L350.0,120.0 L351.6,119.0 L353.7,118.6 L354.9,116.9 L356.6,116.0 L358.9,115.7 L360.4,114.6 L361.1,112.8 L360.4,110.8 L361.3,108.8 L361.9,106.8 L364.0,106.4 L364.8,104.6 L366.9,104.2 L369.0,103.8 L371.3,103.5 L372.4,102.1 L373.9,101.0 L375.3,99.9 L377.0,99.1 L379.4,99.0 L381.1,98.0 L382.5,96.9 L382.9,94.7 L384.5,93.8 L386.7,93.4 L388.5,92.7 L389.7,91.4 L389.2,89.4 L389.3,87.0 L391.5,86.7 L393.8,86.4 L395.5,85.6 L397.1,84.7 L399.4,84.3 L401.2,83.7 L400.2,85.2 L398.3,86.0 L397.5,87.7 L395.9,88.8 L394.3,89.6 L393.7,91.7 L392.6,93.0 L391.2,94.3 L389.8,95.5 L388.7,97.0 L388.0,98.8 L387.3,100.8 L386.8,102.8 L386.4,105.0 L386.3,107.4 L386.3,109.9 L386.7,112.1 L387.4,114.0 L388.3,115.7 L388.4,118.2 L388.6,120.6 L389.0,122.7 L389.3,123.6 Z M357.0,57.9 L358.2,59.3 L359.8,60.2 L359.3,62.3 L360.5,63.6 L361.2,65.5 L362.1,67.1 L361.3,68.9 L362.8,70.1 L364.4,71.0 L364.2,73.4 L364.0,75.7 L364.4,77.9 L366.2,78.6 L368.7,78.8 L366.9,79.8 L364.7,80.0 L362.2,80.1 L361.2,81.6 L361.8,83.4 L362.5,85.3 L361.5,86.8 L359.5,86.3 L357.1,86.2 L356.3,84.5 L354.6,83.7 L354.0,81.5 L352.7,80.2 L350.6,80.6 L349.0,79.6 L349.5,77.4 L350.9,76.1 L351.0,73.6 L349.7,71.6 L348.2,70.6 L346.0,70.3 L345.7,68.0 L346.8,66.6 L348.1,65.3 L349.3,64.0 L350.5,62.6 L352.7,62.3 L354.0,61.0 L355.3,59.7 L356.5,58.3 L357.0,57.9 Z M193.2,252.0 L193.9,250.1 L195.5,249.2 L194.5,250.7 L193.2,252.0 Z M187.7,257.8 L186.4,259.0 L184.0,259.2 L183.6,261.3 L183.0,263.3 L181.5,261.2 L182.0,259.2 L183.4,258.1 L185.0,257.1 L186.6,256.0 L188.1,255.0 L189.7,254.0 L191.7,254.8 L189.9,255.6 L188.5,256.8 L187.7,257.8 Z M253.7,237.1 L252.8,238.7 L252.1,240.7 L252.7,242.7 L253.9,241.4 L254.8,243.2 L256.8,243.9 L258.4,243.0 L260.8,242.8 L262.1,241.5 L263.5,242.9 L263.7,245.3 L263.8,247.8 L262.1,248.6 L260.2,247.8 L258.1,248.2 L256.2,247.6 L253.9,247.8 L253.2,245.9 L251.2,246.4 L249.1,246.9 L246.8,247.0 L244.9,246.4 L243.1,245.7 L241.1,245.2 L239.6,243.9 L238.5,242.5 L237.5,240.9 L235.3,241.2 L233.1,241.6 L230.8,241.9 L229.2,242.8 L227.3,242.1 L225.1,242.4 L223.9,243.8 L222.3,244.7 L220.8,245.8 L218.6,246.2 L217.9,248.0 L215.6,248.2 L214.0,249.2 L213.3,251.1 L211.9,252.3 L210.1,251.5 L208.4,252.3 L208.9,254.7 L207.3,255.9 L205.0,255.6 L202.9,255.2 L200.4,254.9 L198.3,254.5 L197.7,252.3 L196.7,250.8 L197.1,248.6 L196.9,246.2 L197.0,243.6 L196.9,241.1 L197.4,239.0 L198.4,237.4 L199.2,235.7 L200.4,234.2 L202.1,233.3 L200.2,232.7 L199.4,230.5 L200.6,229.1 L201.2,227.1 L203.3,226.8 L203.7,224.5 L202.6,226.0 L200.3,226.6 L199.4,224.9 L201.1,223.3 L198.7,223.6 L200.0,222.1 L201.4,220.9 L203.0,219.9 L205.1,219.4 L206.1,217.7 L208.0,217.1 L209.8,217.8 L212.3,218.5 L214.5,219.1 L216.7,219.4 L219.3,219.2 L221.6,219.1 L223.8,218.4 L226.2,218.6 L228.6,218.4 L230.8,218.8 L232.4,219.8 L234.4,220.6 L236.4,221.2 L238.3,221.7 L240.7,221.9 L242.9,221.6 L245.0,222.1 L247.1,222.6 L249.7,222.8 L252.1,222.9 L253.6,224.1 L254.5,225.8 L254.9,228.1 L253.6,229.4 L253.3,231.6 L253.8,233.7 L254.0,236.1 L253.7,237.1 Z M315.3,71.4 L316.8,70.2 L318.7,69.5 L320.7,69.0 L322.6,68.3 L325.0,68.6 L326.2,69.9 L327.9,70.8 L329.7,71.5 L331.5,72.2 L333.4,72.8 L334.3,74.8 L336.8,74.7 L337.9,76.2 L338.8,77.8 L339.7,79.6 L338.2,80.6 L339.2,82.1 L337.3,82.8 L336.4,84.5 L334.3,84.9 L332.1,84.5 L330.4,85.4 L330.9,87.6 L329.8,89.2 L331.2,90.5 L329.7,92.0 L330.3,94.1 L332.2,94.7 L333.1,96.4 L333.5,98.7 L332.2,99.9 L334.0,100.6 L335.7,101.4 L337.6,100.7 L340.0,100.8 L340.9,102.5 L342.3,103.7 L343.3,105.3 L344.5,106.6 L343.5,108.1 L342.0,109.2 L342.3,111.6 L343.0,113.4 L344.0,115.1 L345.0,116.6 L346.8,117.6 L347.6,119.4 L345.9,120.3 L344.6,121.6 L344.2,123.7 L343.3,125.3 L342.5,127.2 L341.3,128.6 L339.6,129.4 L338.0,130.4 L336.1,129.6 L335.0,128.1 L335.1,125.5 L334.1,124.0 L333.7,121.8 L332.2,120.8 L331.6,118.8 L330.1,117.7 L327.7,117.6 L328.5,115.6 L327.8,113.7 L328.4,111.7 L327.6,109.8 L325.9,109.0 L324.4,108.0 L323.3,106.5 L321.7,105.5 L319.4,105.4 L317.9,104.3 L316.1,103.6 L314.5,102.6 L313.0,101.5 L311.4,100.6 L312.0,98.7 L311.6,96.5 L309.6,96.0 L307.2,96.1 L306.3,94.5 L303.9,94.4 L301.9,93.8 L300.4,92.7 L300.5,90.1 L299.1,89.0 L296.8,89.2 L294.8,88.6 L293.1,89.5 L293.8,87.6 L294.7,86.0 L295.1,83.8 L296.1,82.2 L297.1,80.6 L298.2,79.1 L299.4,77.7 L301.3,77.0 L303.0,76.2 L304.4,75.0 L306.1,74.2 L307.9,73.5 L310.0,73.1 L312.1,72.7 L314.1,71.7 L315.3,71.4 Z M221.5,393.6 L222.0,391.5 L223.0,389.9 L225.0,390.5 L223.7,391.8 L222.4,393.1 L221.5,393.6 Z M259.2,429.8 L258.4,428.0 L259.3,426.3 L260.0,424.4 L260.6,422.5 L261.2,420.5 L261.6,418.4 L261.1,416.5 L260.1,414.9 L259.6,412.8 L259.3,410.5 L258.5,408.7 L258.2,406.4 L257.3,404.8 L256.3,403.2 L255.0,401.9 L254.6,399.7 L253.8,397.8 L253.4,395.5 L252.2,393.9 L250.6,392.4 L249.3,391.1 L248.4,389.4 L247.3,388.0 L245.8,386.8 L244.1,385.7 L242.6,384.7 L240.9,383.9 L238.9,382.6 L237.2,381.8 L235.4,381.0 L233.8,380.0 L232.2,379.0 L230.9,377.7 L229.9,376.1 L228.9,374.1 L228.7,371.6 L229.1,369.1 L230.1,367.4 L230.9,365.7 L231.4,363.2 L231.0,360.8 L229.9,359.2 L230.1,356.5 L230.2,354.0 L230.7,351.9 L231.8,350.3 L232.3,348.0 L232.4,345.5 L232.2,343.1 L232.4,340.6 L233.1,338.6 L233.5,336.5 L234.0,334.3 L236.1,333.8 L238.0,334.4 L240.5,334.2 L242.7,334.6 L244.6,333.9 L245.8,332.4 L248.0,330.7 L249.4,329.5 L251.6,328.9 L253.6,328.2 L255.3,329.0 L255.8,331.1 L258.0,330.6 L259.7,329.5 L261.3,328.5 L263.4,329.0 L265.2,329.9 L266.7,330.9 L267.7,332.7 L269.0,333.9 L270.4,332.8 L271.9,331.7 L273.5,330.7 L275.9,330.9 L277.7,331.6 L278.5,333.3 L278.8,335.7 L280.7,336.4 L282.4,337.3 L282.8,339.5 L282.4,341.6 L282.0,343.8 L281.6,346.2 L280.5,347.7 L278.0,347.9 L276.1,348.5 L275.0,350.0 L273.0,350.5 L270.6,350.6 L270.0,352.6 L269.4,354.5 L268.3,356.1 L267.1,357.6 L266.2,359.2 L265.9,361.5 L265.6,363.8 L264.5,365.4 L264.9,367.7 L265.7,369.5 L266.2,371.6 L267.2,373.2 L266.4,375.0 L265.8,377.0 L267.2,378.2 L268.6,379.6 L269.6,381.1 L269.1,383.4 L266.9,383.7 L265.9,385.3 L265.5,387.5 L266.4,389.1 L267.6,390.5 L269.7,391.1 L270.5,392.9 L269.9,395.0 L270.3,397.2 L272.0,398.1 L270.9,399.6 L272.2,400.8 L274.3,401.2 L275.5,402.5 L277.6,402.9 L278.8,404.2 L280.5,403.4 L282.2,402.3 L282.0,404.8 L282.2,407.2 L281.7,409.3 L281.6,411.8 L282.0,414.1 L280.9,415.6 L281.5,417.6 L282.8,418.8 L282.0,420.6 L281.8,423.0 L281.9,425.4 L281.6,427.7 L280.6,429.3 L279.7,431.0 L278.1,431.9 L276.4,432.7 L276.1,435.0 L276.3,437.4 L277.2,439.1 L278.3,440.7 L278.0,442.9 L276.6,441.8 L275.3,440.5 L274.1,439.1 L272.2,438.4 L270.5,437.4 L268.7,436.8 L267.2,435.7 L265.5,436.6 L265.2,438.9 L264.1,440.4 L262.3,439.6 L261.2,438.2 L261.4,435.8 L261.7,433.5 L260.8,431.9 L259.5,430.6 L259.2,429.8 Z M235.4,171.0 L236.3,169.0 L237.4,167.4 L238.3,165.6 L236.6,164.0 L238.6,164.5 L239.9,163.3 L242.2,162.9 L242.8,160.9 L243.6,159.2 L244.2,157.1 L245.3,155.6 L246.5,154.3 L247.4,152.6 L248.2,150.9 L249.6,149.5 L250.7,148.0 L252.8,148.6 L253.7,150.3 L255.3,151.3 L256.5,152.6 L257.8,154.1 L259.0,155.4 L260.5,156.5 L262.3,157.2 L264.0,158.1 L265.4,159.4 L266.9,160.5 L268.7,161.2 L270.8,161.7 L272.7,162.4 L273.9,163.8 L275.4,164.9 L277.9,164.9 L279.7,164.2 L282.4,164.5 L284.4,163.9 L284.9,161.8 L284.4,159.6 L286.2,158.8 L288.4,159.1 L290.3,159.8 L292.7,160.1 L294.8,160.5 L295.8,162.1 L297.2,163.2 L298.9,164.2 L300.0,162.8 L301.7,161.8 L303.8,161.5 L305.5,160.6 L307.6,160.1 L308.5,158.5 L309.6,156.9 L311.7,156.6 L313.4,155.7 L314.5,154.2 L315.9,153.1 L317.9,153.8 L320.1,153.3 L320.9,151.6 L321.5,149.4 L323.4,148.7 L325.7,148.5 L328.0,148.2 L329.6,147.2 L330.8,148.6 L330.6,151.0 L331.5,152.6 L333.9,152.8 L335.4,153.8 L336.2,155.6 L337.9,154.8 L340.1,154.4 L342.2,154.0 L343.7,155.0 L343.4,157.3 L342.8,159.3 L342.4,161.4 L341.1,162.6 L339.4,163.7 L338.0,164.8 L337.0,166.3 L337.4,168.5 L335.5,169.1 L333.8,170.1 L333.1,171.8 L330.9,171.5 L328.6,171.2 L326.7,171.7 L324.8,171.1 L323.4,169.9 L322.0,171.2 L320.9,172.8 L318.9,172.0 L317.0,172.6 L315.2,173.4 L313.4,172.8 L311.5,173.5 L310.0,174.5 L308.5,175.6 L306.1,175.4 L304.5,176.3 L303.5,177.9 L301.8,178.8 L300.3,180.0 L298.0,180.3 L295.5,180.4 L294.7,182.1 L293.7,183.8 L292.0,184.7 L289.6,184.5 L287.2,184.6 L285.5,185.6 L283.2,185.3 L281.7,186.4 L280.7,188.0 L280.2,185.8 L278.5,185.1 L277.0,184.0 L275.4,185.0 L275.0,187.1 L274.5,189.3 L273.2,190.6 L271.8,191.7 L271.0,193.4 L269.9,195.0 L268.7,196.3 L267.4,197.6 L265.6,198.3 L263.8,197.6 L261.2,197.7 L258.7,197.4 L256.7,196.3 L255.3,195.2 L252.9,195.1 L251.7,193.7 L251.6,191.2 L250.6,189.3 L250.2,187.1 L248.2,186.3 L246.1,185.8 L244.0,185.4 L242.2,184.4 L240.7,183.2 L240.2,181.0 L239.4,179.2 L238.4,176.9 L235.8,175.6 L236.7,173.7 L234.6,174.1 L235.1,171.6 L235.4,171.0 Z M246.3,289.8 L247.3,288.3 L249.6,288.6 L251.8,288.1 L254.1,288.4 L254.5,290.5 L253.3,291.8 L252.9,294.1 L251.5,295.3 L250.1,296.4 L249.1,297.9 L248.1,299.5 L247.4,301.4 L246.3,302.9 L245.4,304.7 L244.1,305.9 L242.7,307.1 L241.2,308.1 L240.0,309.4 L238.6,310.6 L237.3,311.8 L235.7,312.7 L234.7,314.4 L232.9,315.1 L232.3,317.1 L230.7,318.2 L229.9,319.8 L229.2,321.7 L228.4,323.5 L227.2,324.8 L225.7,323.7 L223.6,324.2 L222.6,325.8 L221.3,327.0 L219.4,327.6 L217.9,326.5 L215.3,326.3 L213.2,325.8 L211.4,326.7 L209.0,326.6 L207.4,325.7 L205.3,325.2 L203.4,324.3 L201.2,324.7 L200.8,322.5 L200.2,320.4 L199.0,319.0 L198.4,316.9 L197.0,315.5 L195.6,314.3 L194.2,313.2 L192.3,311.9 L190.7,310.9 L189.0,310.0 L187.1,309.2 L185.9,307.3 L184.5,306.2 L184.9,303.8 L185.5,301.9 L186.5,300.2 L187.5,298.6 L188.1,296.4 L188.7,294.0 L189.5,292.2 L190.2,290.4 L190.1,288.0 L190.9,286.2 L191.4,284.2 L191.7,281.9 L192.8,280.4 L193.6,278.3 L194.0,276.1 L196.2,276.5 L197.7,277.6 L199.2,278.7 L200.5,279.8 L201.9,281.0 L204.3,280.9 L206.1,280.0 L207.0,278.3 L208.0,276.7 L210.0,276.2 L211.2,274.7 L213.2,274.1 L213.5,271.8 L215.3,271.0 L216.5,269.7 L219.0,269.4 L220.3,268.1 L222.7,267.9 L225.0,267.6 L226.9,266.9 L228.9,267.5 L230.6,266.7 L232.3,267.5 L234.0,268.3 L235.4,269.5 L235.6,271.8 L238.0,271.9 L237.9,274.5 L239.8,275.1 L241.5,275.9 L240.9,277.9 L240.1,279.6 L240.0,282.0 L240.5,284.1 L240.3,286.5 L241.2,288.1 L243.0,288.9 L245.1,289.2 L246.3,289.8 Z M376.7,63.8 L379.0,63.5 L381.3,63.8 L382.7,65.0 L385.0,65.2 L384.7,67.4 L383.7,69.1 L381.7,68.6 L379.8,69.2 L379.5,71.6 L380.6,73.2 L380.2,75.4 L378.3,76.0 L376.0,75.8 L374.6,74.6 L372.5,74.2 L370.8,73.3 L369.3,72.3 L367.9,71.2 L367.1,69.4 L366.5,67.5 L364.8,66.6 L366.1,65.4 L368.0,64.8 L370.1,64.2 L371.6,63.2 L373.1,62.2 L374.8,63.1 L376.8,63.6 L376.7,63.8 Z M320.7,172.9 L321.9,171.5 L323.0,170.0 L324.6,171.0 L326.3,171.8 L328.4,171.3 L330.9,171.5 L332.5,172.4 L333.2,174.3 L331.5,175.4 L329.9,176.4 L328.5,177.6 L326.2,177.9 L326.1,180.2 L325.7,182.5 L327.6,183.4 L329.0,184.5 L330.9,185.2 L330.2,187.0 L329.8,189.2 L328.4,190.4 L326.8,191.4 L326.1,193.2 L325.4,195.2 L324.6,197.0 L323.7,198.7 L323.7,201.3 L325.2,202.4 L324.6,204.4 L324.8,206.9 L324.6,209.3 L323.8,211.1 L323.5,213.3 L322.2,214.6 L321.4,216.5 L320.7,218.5 L320.1,220.5 L319.4,222.5 L318.5,224.1 L317.1,225.3 L318.2,226.7 L320.0,227.5 L319.8,229.9 L320.9,231.5 L320.9,234.1 L320.2,235.9 L320.0,238.5 L319.3,240.3 L318.9,242.5 L318.1,244.3 L316.6,245.4 L314.6,245.8 L312.8,246.5 L311.0,247.3 L312.0,248.9 L310.6,250.1 L310.5,252.6 L309.5,254.2 L307.1,254.1 L304.7,254.2 L302.6,254.7 L301.3,255.9 L299.9,257.3 L299.0,258.9 L299.7,260.8 L298.9,262.6 L297.1,263.4 L295.0,263.0 L294.4,260.9 L292.1,260.5 L290.2,259.9 L288.2,260.4 L286.0,260.0 L283.9,259.4 L281.4,259.4 L279.8,260.3 L277.7,259.7 L275.2,259.7 L274.2,258.0 L273.9,255.6 L273.2,253.6 L272.2,251.9 L272.9,250.0 L273.6,248.1 L273.3,245.7 L271.2,245.3 L269.0,244.8 L267.3,243.6 L264.8,243.5 L263.1,242.7 L261.5,241.7 L260.2,243.0 L258.3,243.6 L255.9,243.7 L254.6,242.4 L252.5,242.7 L252.3,240.3 L252.9,238.4 L253.8,236.7 L254.0,234.3 L253.3,232.4 L253.2,229.9 L255.0,229.1 L254.7,226.3 L254.0,224.5 L254.9,222.9 L256.7,222.1 L257.5,220.3 L255.1,220.2 L253.3,219.4 L252.2,218.0 L250.6,217.1 L251.6,215.6 L251.6,213.0 L252.4,211.2 L252.1,208.9 L251.8,206.5 L251.9,204.0 L253.6,203.0 L254.2,201.0 L253.0,199.3 L253.7,197.5 L256.2,197.6 L258.3,197.2 L260.5,197.9 L262.6,197.4 L264.9,198.3 L267.0,197.8 L268.3,196.6 L269.6,195.3 L270.8,193.9 L271.7,192.3 L272.7,190.7 L274.6,190.1 L274.5,187.7 L275.2,185.9 L276.1,184.3 L277.9,185.0 L279.9,185.6 L280.0,188.1 L281.6,187.2 L282.0,185.0 L283.7,185.8 L285.9,185.5 L287.4,184.4 L289.8,184.6 L292.2,184.5 L293.8,183.6 L294.7,181.9 L295.6,180.3 L297.4,181.1 L298.8,179.9 L301.0,179.4 L302.5,178.4 L304.0,177.3 L305.1,175.9 L307.3,175.5 L309.7,175.3 L310.6,173.7 L312.4,172.9 L314.2,173.7 L315.9,172.7 L318.0,172.3 L320.3,172.7 L320.7,172.9 Z M115.5,291.0 L114.3,289.7 L116.4,289.2 L118.1,290.0 L117.1,291.5 L115.5,291.0 Z M123.7,270.4 L125.0,269.2 L125.7,271.0 L125.8,273.5 L123.5,273.7 L123.9,271.5 L123.7,270.4 Z M133.7,237.8 L131.9,238.6 L129.8,239.3 L129.0,241.1 L126.8,241.4 L126.9,244.0 L126.1,245.8 L126.1,248.3 L124.0,248.7 L122.1,249.4 L123.7,248.5 L124.9,247.1 L123.7,245.7 L124.9,244.3 L124.8,241.8 L125.6,240.1 L126.7,238.6 L127.6,240.3 L129.5,239.6 L130.6,238.1 L131.7,236.8 L133.6,236.1 L135.8,236.4 L136.6,238.2 L135.9,240.1 L136.4,242.2 L137.1,244.1 L139.3,244.4 L138.6,246.3 L140.0,245.2 L141.5,244.1 L142.8,245.4 L144.6,246.2 L145.1,248.3 L146.3,249.6 L144.8,250.6 L143.5,249.4 L141.1,249.6 L139.7,250.7 L138.2,251.7 L136.9,252.9 L136.7,255.3 L134.3,255.4 L132.8,254.3 L130.8,253.8 L130.0,252.1 L131.1,253.5 L132.9,254.3 L134.0,252.9 L135.8,252.1 L134.9,250.5 L133.0,251.1 L131.6,250.0 L133.4,249.3 L131.1,249.6 L132.1,248.0 L133.2,246.5 L134.2,248.1 L135.7,247.1 L136.6,245.4 L135.9,243.5 L134.5,242.4 L135.2,240.5 L134.1,239.1 L133.7,237.8 Z M316.8,139.0 L318.8,139.5 L319.7,141.3 L320.9,142.7 L321.9,144.3 L323.3,145.5 L323.1,147.9 L321.9,149.3 L321.3,151.2 L320.3,152.9 L318.9,154.1 L317.6,152.8 L315.7,153.5 L314.2,154.5 L313.1,156.0 L311.3,156.8 L309.3,157.4 L308.2,158.8 L307.0,160.2 L305.1,160.9 L302.8,161.0 L301.1,161.9 L299.8,163.1 L298.3,164.1 L296.8,162.9 L295.5,161.5 L294.4,160.0 L292.1,159.7 L289.6,159.6 L287.7,159.0 L285.4,159.2 L284.9,161.3 L284.6,163.7 L282.9,164.6 L280.7,164.3 L278.5,164.6 L276.3,165.0 L274.5,164.2 L273.3,162.8 L271.7,161.8 L269.5,161.5 L267.7,160.8 L266.1,159.9 L264.7,158.7 L263.3,157.6 L261.3,157.0 L259.7,156.1 L258.5,154.7 L257.3,153.4 L256.1,152.0 L254.5,151.1 L253.6,149.5 L252.3,148.2 L252.8,146.0 L254.1,144.9 L255.2,143.4 L256.3,142.0 L257.0,140.1 L258.2,138.3 L259.0,136.5 L259.6,134.6 L260.5,132.9 L261.2,131.0 L262.0,129.1 L263.2,127.8 L265.4,127.5 L266.3,125.8 L267.1,124.1 L268.2,122.6 L269.7,121.5 L271.8,121.2 L273.9,120.8 L275.1,119.4 L276.6,118.3 L277.8,116.9 L278.5,115.0 L279.7,113.6 L282.0,113.4 L284.1,113.8 L285.1,115.4 L286.9,116.1 L289.2,116.4 L290.9,117.2 L290.0,118.9 L291.3,120.2 L292.6,121.5 L294.4,122.2 L295.3,123.9 L297.0,124.7 L298.6,125.6 L299.8,127.0 L302.1,127.2 L303.1,128.8 L302.4,131.0 L301.8,133.0 L302.4,135.1 L302.0,137.3 L301.6,139.5 L303.4,140.3 L306.1,140.3 L307.6,139.4 L310.1,139.1 L311.9,139.9 L314.2,139.5 L316.4,139.2 L316.8,139.0 Z M229.4,255.6 L230.9,254.5 L232.6,255.4 L233.7,256.8 L235.5,256.0 L236.5,257.7 L237.8,258.8 L237.5,261.1 L235.4,261.5 L233.1,261.8 L231.9,263.2 L230.1,262.5 L228.9,261.1 L226.6,260.9 L225.9,258.9 L224.9,257.3 L226.4,256.3 L228.5,255.9 L229.4,255.6 Z M288.1,96.1 L289.0,94.4 L289.8,92.7 L290.6,90.9 L291.7,89.4 L294.1,89.3 L296.5,89.1 L298.7,88.8 L300.3,89.6 L300.6,91.9 L301.5,93.6 L303.4,94.1 L305.7,94.3 L306.7,95.9 L308.9,96.3 L311.3,96.2 L312.0,98.1 L311.2,99.9 L312.4,101.3 L313.8,102.4 L315.6,103.2 L316.9,104.5 L318.7,105.1 L321.0,104.9 L322.2,106.2 L323.3,107.7 L325.0,108.7 L326.9,109.3 L328.2,110.5 L327.8,112.6 L328.4,114.5 L328.0,116.6 L329.8,117.4 L331.3,118.4 L332.2,120.1 L333.8,121.0 L333.7,123.4 L334.8,125.0 L334.5,127.2 L335.3,128.9 L336.9,129.9 L339.2,129.8 L340.3,131.4 L339.2,132.9 L338.8,135.1 L338.6,137.5 L337.4,138.8 L336.0,139.9 L334.8,141.4 L333.0,142.2 L331.8,143.6 L330.7,145.1 L329.8,146.8 L328.5,148.1 L326.3,148.4 L324.1,148.8 L323.0,147.4 L323.0,144.8 L321.5,143.8 L320.4,142.3 L319.1,141.1 L318.4,139.1 L316.2,139.4 L313.9,139.5 L311.4,139.6 L308.9,139.6 L306.5,139.8 L305.0,140.8 L302.8,140.5 L301.6,139.0 L302.4,137.2 L302.2,134.7 L300.6,133.8 L302.0,132.5 L302.8,130.6 L302.5,128.4 L301.4,126.9 L299.3,126.5 L297.9,125.2 L296.6,124.0 L294.9,123.2 L293.4,122.1 L292.0,121.0 L291.2,119.2 L290.8,117.0 L288.6,116.7 L286.8,115.9 L287.3,113.8 L288.0,111.9 L289.6,111.0 L290.9,109.7 L292.2,108.4 L294.6,108.5 L296.0,109.9 L297.2,108.4 L296.4,106.7 L295.8,104.6 L294.5,103.4 L292.7,102.7 L290.7,102.0 L288.7,101.5 L287.5,100.1 L286.3,98.5 L287.6,97.0 L288.1,96.1 Z M383.5,94.0 L382.1,95.1 L381.6,97.3 L380.2,98.5 L378.3,99.2 L376.0,99.4 L374.6,100.5 L373.1,101.5 L371.5,102.6 L370.3,103.9 L368.2,104.3 L365.8,104.4 L364.4,105.6 L362.6,106.4 L360.7,107.0 L361.1,109.1 L360.5,111.1 L361.0,113.3 L360.0,114.8 L358.6,116.0 L356.2,116.4 L354.6,117.3 L353.4,118.7 L351.3,119.1 L349.8,120.1 L347.7,119.7 L347.2,117.6 L345.4,116.8 L344.1,115.4 L343.2,113.8 L342.4,112.0 L341.9,110.0 L343.0,108.7 L344.4,107.5 L343.3,106.0 L342.7,104.0 L341.5,102.6 L340.4,101.2 L338.5,100.4 L336.9,101.3 L334.5,101.1 L332.8,100.2 L332.9,97.7 L332.6,95.4 L331.4,93.9 L330.3,92.5 L331.5,91.0 L330.0,90.0 L331.3,88.7 L330.9,86.4 L331.8,84.6 L334.1,84.9 L336.2,84.5 L337.2,82.9 L339.2,82.4 L338.1,81.0 L339.9,80.2 L338.8,78.8 L338.4,76.6 L337.5,75.0 L335.0,74.7 L333.1,74.2 L332.1,72.6 L330.6,71.6 L328.6,71.1 L326.8,70.4 L325.9,68.7 L327.4,67.7 L329.7,68.0 L332.1,67.6 L333.9,66.9 L335.8,66.2 L337.4,65.3 L338.5,63.8 L340.3,62.9 L339.8,60.9 L341.1,59.6 L342.2,58.1 L343.5,56.8 L344.2,54.9 L345.0,53.1 L347.2,52.8 L348.1,51.1 L349.7,50.1 L351.4,49.3 L353.6,49.0 L354.5,47.4 L356.1,48.4 L358.0,47.7 L360.1,48.3 L362.0,49.1 L363.6,50.0 L364.8,51.3 L365.6,53.1 L366.2,55.3 L367.4,56.7 L368.6,58.1 L370.4,58.7 L372.2,57.9 L371.5,59.7 L372.5,61.2 L371.8,63.1 L370.4,64.2 L368.3,64.6 L366.5,65.4 L364.6,66.1 L366.1,67.2 L366.8,69.0 L367.5,70.9 L368.9,72.0 L370.7,72.8 L372.0,74.1 L374.2,74.4 L375.8,75.5 L377.7,76.1 L379.5,75.4 L381.2,74.5 L380.0,73.2 L379.6,71.0 L380.4,69.2 L382.4,68.7 L384.1,67.8 L385.6,66.8 L386.7,68.2 L388.4,67.4 L390.5,67.8 L392.8,68.0 L395.0,68.2 L397.2,67.8 L398.1,69.5 L397.4,71.3 L397.7,73.6 L399.0,74.9 L398.7,77.2 L399.5,79.0 L401.0,80.0 L403.1,79.5 L405.3,79.8 L407.0,80.7 L406.1,82.3 L404.6,83.3 L403.1,84.3 L401.2,83.7 L399.4,84.3 L397.2,84.7 L395.5,85.6 L393.8,86.4 L391.5,86.7 L389.3,87.0 L388.7,89.0 L389.8,90.4 L389.0,92.1 L387.7,93.3 L385.3,93.5 L383.5,94.0 Z M336.5,281.8 L335.8,283.7 L334.7,285.2 L334.2,287.2 L333.6,289.1 L332.7,290.9 L332.0,292.8 L330.6,293.9 L329.7,295.6 L330.8,297.1 L330.1,299.0 L330.0,301.4 L327.9,301.9 L325.9,302.4 L324.1,301.8 L323.0,300.3 L321.0,299.8 L319.7,298.5 L317.8,297.9 L317.2,295.8 L316.4,294.1 L315.7,292.2 L314.5,290.8 L312.0,290.8 L310.3,291.5 L309.1,290.2 L308.0,288.6 L305.6,288.4 L303.9,287.6 L302.3,286.5 L301.4,284.9 L300.7,283.0 L300.2,281.0 L298.5,280.1 L299.3,278.3 L298.4,276.5 L296.9,275.5 L295.4,274.5 L294.0,273.3 L292.4,272.3 L293.5,270.8 L294.2,268.8 L296.0,268.1 L297.0,266.4 L296.0,264.7 L297.2,263.4 L299.0,262.5 L300.4,261.3 L299.0,260.1 L299.6,258.2 L300.7,256.8 L301.6,255.0 L304.0,254.9 L305.9,254.4 L308.2,254.6 L310.0,253.8 L310.7,251.9 L311.0,249.6 L311.0,247.1 L313.0,246.6 L314.8,245.8 L317.1,245.5 L318.3,244.0 L319.1,242.3 L319.5,239.9 L320.3,238.0 L320.5,235.4 L321.0,233.1 L320.8,230.7 L319.7,229.3 L319.1,227.3 L317.4,226.2 L318.2,224.3 L319.7,223.3 L319.5,220.9 L320.6,219.4 L320.9,217.1 L321.9,215.6 L322.8,213.7 L323.8,212.2 L323.4,210.0 L325.0,209.0 L324.9,206.5 L324.9,204.0 L324.8,201.4 L323.4,200.2 L324.0,198.2 L324.9,196.5 L325.7,194.8 L325.8,192.4 L327.2,191.1 L328.7,190.0 L330.1,188.9 L330.6,186.6 L329.6,185.0 L328.0,183.9 L326.4,182.9 L326.0,180.7 L326.4,178.5 L328.4,177.6 L329.9,176.5 L331.5,175.5 L333.3,174.8 L332.7,172.9 L333.6,171.2 L335.0,169.7 L336.8,169.0 L337.0,166.5 L337.9,164.9 L339.4,163.7 L340.7,162.6 L342.2,161.5 L342.7,159.4 L343.3,157.4 L344.6,156.1 L346.3,157.1 L348.1,157.8 L349.6,158.9 L352.1,158.8 L354.0,159.3 L356.2,159.8 L357.6,161.1 L359.6,161.6 L361.8,162.0 L361.1,160.0 L363.4,159.8 L365.3,159.1 L364.6,157.3 L366.8,157.6 L368.9,158.0 L370.2,159.3 L372.6,159.7 L374.3,160.5 L376.5,160.8 L378.6,161.4 L380.6,162.1 L379.5,164.5 L378.3,166.0 L377.9,168.1 L376.5,169.5 L374.8,170.3 L373.7,172.1 L372.2,173.1 L370.6,174.1 L369.3,175.4 L368.4,177.1 L368.4,179.6 L369.0,181.6 L368.3,183.5 L367.0,185.0 L365.4,186.0 L364.2,187.6 L363.4,189.5 L363.6,192.0 L364.4,194.0 L365.6,195.6 L366.8,196.9 L366.1,198.8 L365.5,200.8 L366.1,198.8 L364.9,200.4 L363.4,201.6 L362.4,203.3 L362.8,205.5 L362.4,207.8 L362.2,210.1 L361.8,212.4 L361.4,214.5 L360.8,216.7 L359.9,218.4 L359.1,220.2 L358.4,222.1 L358.2,224.5 L358.3,227.0 L357.6,228.8 L356.7,230.5 L355.8,232.2 L355.8,234.7 L355.4,236.9 L354.8,238.9 L354.1,240.7 L353.7,242.9 L353.6,245.5 L353.2,247.7 L352.3,249.3 L351.4,251.1 L350.9,253.1 L350.8,255.6 L351.3,257.6 L351.1,259.9 L350.2,261.6 L349.9,263.9 L348.2,264.7 L346.6,263.6 L344.5,263.2 L343.1,264.4 L341.7,265.5 L340.8,267.3 L339.9,268.9 L339.4,271.0 L340.5,272.5 L340.1,274.6 L339.1,276.3 L337.9,277.7 L337.0,279.3 L336.5,281.3 L336.5,281.8 Z M232.3,341.3 L232.3,343.8 L232.5,346.3 L232.1,348.8 L231.6,350.8 L230.7,352.5 L230.2,354.6 L230.1,357.3 L230.1,359.8 L231.3,361.3 L231.2,364.0 L230.8,366.1 L229.7,367.6 L229.0,369.5 L228.8,371.9 L228.9,374.6 L227.3,375.6 L225.6,374.8 L224.0,373.7 L222.6,372.7 L221.1,371.5 L219.7,370.4 L217.9,369.5 L216.7,367.6 L215.4,366.4 L214.6,364.6 L213.4,363.1 L212.3,361.7 L211.2,360.2 L209.8,359.0 L209.7,356.5 L209.3,354.4 L210.4,353.0 L210.1,350.7 L211.5,351.9 L211.6,349.5 L210.1,348.4 L209.2,346.8 L208.5,344.8 L207.7,343.0 L206.9,341.2 L206.0,339.4 L205.2,337.6 L202.8,337.1 L204.5,336.3 L203.9,334.1 L202.4,333.1 L202.8,331.0 L202.2,329.0 L201.5,327.2 L200.7,325.0 L202.2,324.0 L204.1,324.6 L206.5,324.5 L207.9,325.8 L209.4,326.9 L211.9,326.9 L213.4,325.9 L215.7,326.3 L217.9,326.6 L219.5,327.6 L221.4,326.9 L222.6,325.7 L223.7,324.2 L225.7,323.7 L227.1,324.9 L228.4,323.7 L229.1,321.8 L229.8,320.0 L230.7,318.2 L232.2,317.2 L232.8,315.3 L234.5,314.4 L235.5,312.8 L237.1,311.9 L238.4,310.7 L239.8,309.4 L241.0,308.1 L242.7,307.2 L244.0,306.0 L245.4,304.8 L246.3,303.0 L247.3,301.5 L248.0,299.6 L248.9,298.0 L250.0,296.6 L251.5,295.5 L252.8,294.3 L253.2,292.0 L254.2,290.5 L254.3,288.1 L254.1,285.7 L253.3,283.9 L253.6,281.6 L255.1,280.5 L257.2,281.0 L259.1,281.6 L260.3,280.2 L261.7,278.9 L263.6,278.3 L265.3,277.4 L266.5,276.0 L267.9,274.8 L270.0,274.3 L271.1,272.8 L272.6,271.8 L274.5,271.2 L275.3,269.4 L276.2,267.8 L276.9,265.9 L278.8,265.3 L280.5,264.4 L281.6,263.0 L283.2,262.1 L285.2,261.5 L287.1,260.9 L289.1,260.3 L291.5,260.2 L293.4,260.9 L295.2,261.6 L295.5,263.9 L296.6,265.4 L297.0,267.7 L295.4,268.7 L294.3,270.2 L293.0,271.4 L293.7,273.3 L295.0,274.5 L296.8,275.4 L298.3,276.4 L299.3,277.9 L298.0,279.4 L296.6,280.5 L294.4,281.0 L292.7,281.8 L290.5,282.2 L289.2,283.5 L288.1,285.0 L286.8,286.3 L284.8,286.7 L284.0,288.6 L283.5,290.7 L284.0,293.0 L282.6,294.1 L281.8,296.2 L280.0,297.1 L281.1,298.6 L280.9,300.9 L281.4,303.0 L280.7,304.9 L279.8,306.7 L280.1,309.0 L279.3,310.8 L278.3,312.3 L277.6,314.2 L276.5,315.6 L275.3,316.9 L274.3,318.5 L273.9,320.7 L274.2,323.0 L275.0,324.8 L275.2,327.1 L276.3,328.6 L278.3,329.2 L279.1,331.2 L276.8,331.8 L275.5,330.5 L273.2,330.7 L271.7,331.8 L270.5,333.2 L268.1,333.1 L267.1,331.5 L265.6,330.4 L264.0,329.3 L262.3,328.4 L260.2,329.0 L259.0,330.4 L257.3,331.3 L255.4,330.7 L255.0,328.5 L252.6,328.6 L250.5,329.0 L248.7,330.0 L247.2,331.4 L245.7,332.5 L244.5,334.0 L242.5,334.5 L240.2,334.3 L237.7,334.3 L235.7,333.8 L233.9,335.0 L233.5,337.1 L232.9,339.1 L232.3,341.1 L232.3,341.3 Z M251.9,206.5 L252.6,208.4 L252.5,210.9 L251.6,212.7 L251.8,215.1 L250.8,216.6 L252.1,217.7 L253.2,219.2 L254.7,220.3 L256.6,219.7 L257.7,221.1 L256.4,222.4 L254.2,223.2 L251.9,222.9 L249.4,222.8 L246.9,222.6 L244.9,222.1 L242.7,221.6 L240.3,221.8 L238.0,221.6 L236.0,221.1 L234.0,220.4 L232.1,219.8 L230.6,218.7 L228.2,218.6 L225.7,218.6 L223.0,218.4 L220.9,219.1 L218.1,219.2 L215.8,219.4 L213.8,218.9 L211.8,218.3 L209.8,217.8 L210.2,214.7 L211.8,213.8 L213.4,212.8 L214.3,211.2 L215.3,209.4 L216.1,207.7 L217.0,206.0 L216.0,204.4 L217.2,202.5 L218.1,200.2 L220.2,199.7 L220.9,197.4 L221.9,195.6 L222.9,193.9 L224.6,193.1 L226.5,192.3 L224.5,191.7 L223.6,190.0 L225.2,189.0 L227.6,188.5 L229.9,188.2 L230.1,185.7 L228.1,184.4 L227.5,186.5 L224.8,187.0 L225.5,185.2 L226.8,183.9 L228.2,182.7 L229.4,181.4 L230.6,180.0 L233.0,179.9 L233.8,178.1 L235.0,176.8 L237.1,176.0 L238.7,177.5 L239.5,179.4 L240.3,181.2 L240.8,183.3 L242.4,184.8 L244.3,185.5 L246.6,185.8 L248.7,186.3 L250.2,187.3 L250.7,189.6 L251.6,191.3 L251.7,193.7 L252.9,195.2 L255.3,195.3 L257.1,196.6 L255.1,197.5 L253.0,198.0 L253.8,199.7 L254.0,202.1 L253.1,203.8 L252.6,205.9 L251.9,206.5 Z M254.6,280.9 L253.4,282.4 L253.5,284.9 L254.3,286.6 L253.6,288.5 L251.2,288.4 L248.8,288.3 L246.9,288.9 L244.5,289.2 L242.6,288.5 L240.8,287.7 L241.0,285.3 L240.1,283.6 L239.9,281.1 L240.0,278.6 L241.2,277.3 L240.6,275.4 L238.7,274.7 L238.5,272.3 L236.6,271.6 L237.3,269.7 L235.0,269.5 L233.8,268.1 L232.0,267.3 L229.8,267.0 L227.4,267.1 L225.3,267.5 L223.1,267.9 L220.8,268.1 L219.2,269.2 L217.6,270.1 L216.1,271.1 L213.8,271.4 L213.0,273.1 L211.1,273.7 L210.1,276.1 L208.2,276.7 L207.0,278.2 L206.2,280.0 L204.5,280.9 L202.6,279.8 L200.8,280.6 L199.9,279.0 L198.0,278.3 L196.8,276.9 L194.6,275.5 L195.1,273.1 L196.3,271.8 L198.2,271.1 L196.8,270.1 L198.8,270.6 L199.7,269.0 L198.4,267.8 L197.8,265.6 L198.4,262.7 L196.3,262.3 L197.5,260.9 L198.0,258.9 L199.4,257.6 L196.7,257.8 L194.6,257.4 L194.4,254.9 L197.1,254.6 L199.4,254.8 L201.3,255.4 L203.5,255.1 L205.3,255.8 L207.9,255.8 L208.7,253.9 L208.3,251.7 L210.4,252.3 L212.2,251.5 L213.8,250.5 L215.0,249.2 L216.3,248.0 L218.5,247.5 L219.6,246.0 L221.6,245.4 L222.7,244.0 L224.3,243.0 L226.1,242.0 L228.5,242.1 L230.8,241.9 L233.1,241.6 L235.2,241.2 L237.4,240.9 L238.5,242.5 L239.6,243.9 L241.0,245.1 L242.9,245.7 L244.9,246.3 L246.7,247.0 L249.1,246.9 L251.2,246.5 L253.1,245.9 L253.7,247.9 L256.1,247.6 L257.9,248.3 L259.9,247.8 L261.8,248.4 L264.0,248.1 L263.5,246.0 L264.1,243.9 L266.0,243.3 L267.8,244.0 L269.5,244.9 L271.6,245.4 L273.5,246.1 L273.8,248.4 L272.9,250.1 L272.2,252.0 L273.2,253.7 L273.9,255.8 L274.3,258.2 L275.3,259.8 L277.8,259.8 L279.9,260.4 L281.6,259.4 L284.1,259.5 L286.1,260.0 L288.2,260.4 L286.5,261.1 L284.3,261.5 L282.5,262.3 L281.3,263.7 L279.7,264.7 L277.9,265.4 L276.8,266.9 L275.7,268.4 L274.7,269.9 L273.8,271.6 L271.8,272.1 L270.4,273.2 L269.5,274.8 L267.0,274.8 L265.9,276.3 L264.6,277.5 L263.5,279.0 L261.1,279.2 L260.4,281.0 L258.2,281.4 L256.3,280.6 L254.6,280.9 Z M283.8,102.4 L284.8,100.8 L286.5,100.0 L288.3,101.2 L290.2,101.8 L292.3,102.3 L294.0,103.1 L295.4,104.4 L296.7,105.6 L296.9,108.0 L297.6,109.9 L295.6,109.2 L293.9,108.1 L292.4,109.2 L290.4,109.7 L289.4,111.3 L287.6,112.0 L286.9,114.0 L285.8,115.4 L284.2,114.5 L283.6,112.6 L281.9,113.4 L280.8,112.0 L282.1,110.7 L281.6,108.6 L281.9,106.3 L282.7,104.5 L283.6,102.7 L283.8,102.4 Z"/>
+      <line x1="377.4" y1="67.2" x2="419" y2="57" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="377.4" cy="67.2" r="4.5"/><text x="425" y="60" class="t-strong" text-anchor="start">北部：岬灣海岸</text><text x="425" y="75" class="t-muted" text-anchor="start">基隆（雞籠）・良港</text><line x1="343.5" y1="62.5" x2="161" y2="55" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="343.5" cy="62.5" r="4.5"/><text x="155" y="58" class="t-strong" text-anchor="end">淡水</text><text x="155" y="73" class="t-muted" text-anchor="end">開港通商北港</text><line x1="194.5" y1="262.4" x2="151" y2="253" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="194.5" cy="262.4" r="4.5"/><text x="145" y="256" class="t-strong" text-anchor="end">西部：沙岸</text><text x="145" y="271" class="t-muted" text-anchor="end">沙洲潟湖・養殖曬鹽</text><line x1="199.0" y1="314.7" x2="151" y2="313" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="199.0" cy="314.7" r="4.5"/><text x="145" y="316" class="t-strong" text-anchor="end">安平</text><text x="145" y="331" class="t-muted" text-anchor="end">開港南港</text><line x1="212.6" y1="358.9" x2="151" y2="367" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="212.6" cy="358.9" r="4.5"/><text x="145" y="370" class="t-strong" text-anchor="end">打狗（高雄）</text><text x="145" y="385" class="t-muted" text-anchor="end">最大商港</text><line x1="368.4" y1="177.6" x2="419" y2="177" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="368.4" cy="177.6" r="4.5"/><text x="425" y="180" class="t-strong" text-anchor="start">東部：斷層海岸</text><text x="425" y="195" class="t-muted" text-anchor="start">清水斷崖・陡峭</text><line x1="271.3" y1="436.8" x2="349" y2="441" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="271.3" cy="436.8" r="4.5"/><text x="355" y="444" class="t-strong" text-anchor="start">南部：珊瑚礁海岸</text><text x="355" y="459" class="t-muted" text-anchor="start">墾丁</text><line x1="132.4" y1="249.6" x2="136" y2="183" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="132.4" cy="249.6" r="4.5"/><text x="130" y="186" class="t-strong" text-anchor="end">澎湖群島</text><text x="130" y="201" class="t-muted" text-anchor="end">玄武岩火山島</text><line x1="348.1" y1="354.2" x2="419" y2="341" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="348.1" cy="354.2" r="4.5"/><text x="425" y="344" class="t-strong" text-anchor="start">綠島</text><text x="425" y="359" class="t-muted" text-anchor="start">海底火山島</text><line x1="356.0" y1="426.3" x2="419" y2="395" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="356.0" cy="426.3" r="4.5"/><text x="425" y="398" class="t-strong" text-anchor="start">蘭嶼</text><text x="425" y="413" class="t-muted" text-anchor="start">海底火山島</text><line x1="222.7" y1="391.4" x2="151" y2="419" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="222.7" cy="391.4" r="4.5"/><text x="145" y="422" class="t-strong" text-anchor="end">小琉球</text><text x="145" y="437" class="t-muted" text-anchor="end">珊瑚礁島</text>
+      <text x="16" y="472" class="t-muted">※ 金門、馬祖位於臺灣西側大陸沿岸，屬「大陸島」</text>
+    </svg>
+        <div class="map-note">對照口訣：<strong>北岬灣、西沙岸、東斷層、南珊瑚</strong>；澎湖／綠島／蘭嶼為<strong>火山島</strong>。</div>
+      </div>
+      <div class="map-card">
+        <div class="map-title">圖二：中國三大階梯・秦嶺—淮河・黑河—騰衝線</div>
+        <svg class="geo-svg" viewBox="0 0 650 455" role="img" aria-label="中國真實輪廓、三大階梯與兩條必背界線圖">
+      <path class="land" d="M365.7,416.8 L357.8,422.2 L350.3,418.7 L350.1,409.1 L354.6,404.1 L364.6,400.9 L369.8,401.2 L371.9,405.5 L367.8,410.4 L365.7,416.8 Z M524.2,69.4 L540.2,73.0 L551.0,80.9 L554.7,91.4 L568.6,91.4 L576.5,87.0 L591.7,83.7 L586.9,93.8 L583.3,97.9 L580.2,110.1 L574.0,121.0 L562.9,119.0 L555.0,123.0 L557.5,132.5 L556.1,145.7 L551.5,146.0 L551.5,151.7 L545.6,145.1 L542.0,151.4 L527.8,156.2 L529.3,162.1 L521.4,161.7 L517.0,158.2 L510.7,166.1 L500.6,172.1 L493.2,179.3 L480.4,182.5 L473.7,187.8 L463.8,190.8 L468.7,185.6 L466.7,181.3 L474.0,173.8 L469.2,167.9 L461.2,171.9 L450.8,179.6 L445.2,186.9 L436.2,187.4 L431.6,192.6 L436.4,200.2 L443.9,202.0 L444.2,207.0 L451.4,210.3 L461.7,202.3 L469.8,206.6 L475.7,206.9 L477.2,212.8 L464.2,215.9 L460.0,222.0 L451.1,227.6 L446.4,235.4 L456.2,241.5 L459.8,252.5 L465.4,262.8 L471.6,271.4 L471.5,279.7 L465.7,282.7 L467.9,288.7 L473.3,292.1 L471.9,301.3 L469.6,310.1 L464.4,311.1 L457.8,323.2 L450.4,337.9 L441.9,351.2 L429.3,361.5 L416.5,370.9 L406.2,372.2 L400.6,377.2 L397.5,373.6 L392.3,379.1 L379.5,384.7 L369.8,386.4 L366.7,398.2 L361.6,398.9 L359.2,390.8 L361.4,386.5 L349.1,382.9 L344.8,384.7 L335.6,381.8 L331.2,377.3 L332.7,370.8 L324.3,368.8 L319.9,364.6 L312.1,370.5 L303.2,371.8 L295.9,371.8 L291.0,374.5 L286.2,376.1 L287.6,388.9 L282.7,388.6 L281.9,386.0 L281.6,381.4 L274.9,384.6 L271.0,382.6 L264.2,378.4 L266.8,369.1 L261.0,366.9 L258.8,356.6 L249.2,358.5 L250.3,345.2 L258.9,335.9 L259.3,326.7 L259.0,318.1 L255.1,315.5 L252.0,308.9 L246.6,309.7 L236.8,308.0 L239.9,303.3 L235.6,296.4 L229.0,301.1 L221.4,298.4 L210.8,305.5 L202.5,313.8 L195.1,315.2 L191.1,312.2 L186.3,311.9 L179.7,309.3 L174.8,312.2 L168.7,320.5 L168.0,311.7 L162.4,314.0 L151.7,312.9 L141.4,310.4 L133.9,305.4 L126.8,303.2 L123.7,297.9 L118.6,296.3 L109.4,289.0 L102.0,285.5 L98.2,288.2 L85.5,280.4 L76.5,273.3 L74.0,261.0 L80.5,262.5 L80.8,256.8 L77.2,251.1 L78.1,242.0 L68.3,228.9 L53.2,224.3 L50.5,215.8 L43.8,210.5 L42.1,207.3 L40.7,201.0 L41.1,196.6 L35.5,194.1 L32.5,195.2 L30.2,184.9 L32.8,182.3 L31.5,179.7 L40.3,174.4 L46.6,172.2 L56.3,173.7 L59.7,166.6 L71.5,165.2 L74.7,160.8 L89.2,154.8 L90.4,152.2 L89.7,145.9 L96.0,142.9 L87.8,123.5 L105.9,119.1 L110.6,116.6 L117.2,96.6 L135.3,100.2 L140.4,95.2 L140.9,84.0 L148.5,82.9 L155.4,75.5 L159.0,74.6 L161.4,82.4 L169.1,88.3 L182.2,92.5 L188.5,101.5 L184.9,114.6 L188.2,119.4 L199.1,121.3 L211.4,122.9 L222.5,129.8 L228.2,131.1 L232.3,141.4 L237.7,148.0 L247.8,147.8 L266.7,150.3 L278.8,148.7 L287.9,150.4 L301.4,157.2 L312.5,157.2 L316.5,160.6 L327.2,154.6 L342.0,150.8 L355.7,150.3 L366.4,146.4 L373.0,140.4 L379.4,136.7 L377.9,133.0 L375.0,128.7 L379.8,121.5 L384.9,122.5 L394.3,124.7 L403.4,118.8 L417.4,114.5 L424.1,107.1 L430.5,103.9 L443.8,102.4 L451.1,103.7 L452.1,99.7 L443.8,91.9 L436.4,88.3 L429.4,92.4 L420.4,90.7 L415.2,92.1 L412.8,87.6 L419.3,76.4 L423.7,68.0 L434.7,72.2 L447.6,65.1 L447.5,60.2 L455.8,48.3 L460.9,44.8 L460.8,38.6 L455.8,35.9 L463.3,30.4 L474.7,28.4 L486.8,28.0 L500.5,31.4 L508.6,35.5 L514.2,46.8 L517.7,51.6 L520.8,58.4 L524.2,69.4 Z M470.4,352.9 L464.9,370.9 L461.0,380.0 L456.2,370.6 L455.1,362.3 L460.5,351.3 L467.8,342.9 L472.0,346.2 L470.4,352.9 Z"/>
+      <path class="river" d="M234.5,236.6 L275.7,227.7 L305.9,222.1 L327.8,196.4 L348.9,170.7 L371.8,176.3 L367.2,212.0 L365.4,238.9 L395.6,235.5 L413.9,226.6 L444.1,203.1"/>
+      <path class="river" d="M202.5,251.2 L248.2,267.9 L271.1,323.8 L312.3,304.8 L330.6,295.9 L374.5,282.4 L402.0,283.6 L426.7,284.7 L443.2,266.8 L468.8,275.7"/>
+      <line class="line-dash" x1="522.8" y1="64.5" x2="257.4" y2="346.2"/>
+      <text x="528.8" y="76.5" class="t-strong">黑河</text>
+      <text x="251.4" y="364.2" class="t-strong" text-anchor="end">騰衝</text>
+      <line class="line-dash" x1="326.0" y1="245.6" x2="452.3" y2="250.0"/>
+      <text x="460.3" y="254.0" class="t-strong">秦嶺—淮河</text>
+      <text x="460.3" y="269.0" class="t-muted">0°C / 800mm / 稻麥</text>
+      <text x="170.4" y="262.3" class="t-strong" text-anchor="middle">一級階梯</text>
+      <text x="170.4" y="278.3" class="t-muted" text-anchor="middle">青藏高原 4000m+</text>
+      <text x="344.3" y="184.1" class="t-strong" text-anchor="middle">二級階梯</text>
+      <text x="344.3" y="200.1" class="t-muted" text-anchor="middle">1000–2000m</text>
+      <text x="445.0" y="217.6" class="t-strong" text-anchor="middle">三級</text>
+      <text x="445.0" y="233.6" class="t-muted" text-anchor="middle">平原丘陵</text>
+      <text x="20" y="440" class="t-muted">真實邊界：黑河—騰衝線以東約 43% 面積住逾 90% 人口</text>
+    </svg>
+        <div class="map-note">階梯方向：<strong>西高東低</strong>，故長江、黃河皆自西向東流入太平洋。</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="below">
+    <h2>A++ 專區一：空間資訊科技（GPS／GIS／RS）情境秒判</h2>
+    <div class="ref-wrap">
+      <table class="ref">
+        <colgroup>
+          <col style="width: 18%;" /><col style="width: 28%;" /><col style="width: 54%;" />
+        </colgroup>
+        <thead><tr><th>科技名稱</th><th>核心功能</th><th>會考高頻情境舉例</th></tr></thead>
+        <tbody>
+          <tr><td class="rh">GPS<br />衛星定位</td><td>接收衛星訊號，取得精確<strong>經緯度與海拔</strong></td><td>外送員導航、記錄登山軌跡、地震後測量地殼移動距離</td></tr>
+          <tr><td class="rh">RS<br />遙測</td><td>從衛星／航空器<strong>遠距拍攝影像</strong></td><td>比對颱風前後淹水面積、追蹤森林火災／違法砍伐範圍</td></tr>
+          <tr><td class="rh">GIS<br />地理資訊系統</td><td>將多層圖資<strong>疊圖分析與查詢</strong></td><td>將「人口分布＋斷層線＋醫院位置」疊圖評估避難所選址</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>A++ 專區二：等高線與氣候圖判讀三步驟</h2>
+    <div class="ref-wrap">
+      <table class="ref">
+        <colgroup>
+          <col style="width: 22%;" /><col style="width: 36%;" /><col style="width: 42%;" />
+        </colgroup>
+        <thead><tr><th>圖表類型</th><th>判斷步驟</th><th>高分秒判技巧</th></tr></thead>
+        <tbody>
+          <tr><td class="rh">等高線地形圖</td><td>① 看等高線數值定高低 → ② 看疏密定坡度 → ③ 看彎曲方向</td><td>尖端<strong>指向高處＝河谷</strong>（集水線，有溪流）；尖端<strong>指向低處＝山脊</strong>（分水線）。</td></tr>
+          <tr><td class="rh">氣候統計圖</td><td>① 最冷月均溫判帶別 → ② 年雨量判乾溼 → ③ 雨季月份判成因</td><td>全年高溫多雨＝熱帶雨林；夏乾冬雨＝地中海；<strong>夏雨冬乾＋明顯溫差＝季風氣候</strong>。</td></tr>
+          <tr><td class="rh">人口金字塔</td><td>① 看底部（0–14 歲） → ② 看中段（15–64 歲） → ③ 看頂部（65 歲+）</td><td>底部縮＝少子化；頂部胖＝高齡化；中段某性別異常凸出＝移入或特定產業聚集。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const sc = document.getElementById('mainScroll');
+    const bar = document.getElementById('trackBar');
+    const thumb = document.getElementById('trackThumb');
+    const pinEl = document.querySelector('table.tl thead th.pin');
+    const cols = Array.from(document.querySelectorAll('table.tl thead th[id]'));
+    const crossLink = document.getElementById('crossLink');
+    const baseHref = crossLink.getAttribute('href').split('#')[0];
+    const quizBtn = document.getElementById('quizBtn');
+
+    function jumpToCol(id, instant) {
+      const th = document.getElementById(id);
+      if (!th || !pinEl) return;
+      const delta = th.getBoundingClientRect().left - pinEl.getBoundingClientRect().right;
+      const target = Math.max(0, sc.scrollLeft + delta);
+      sc.scrollTo({ left: target, behavior: instant ? 'auto' : 'smooth' });
+      crossLink.setAttribute('href', `${baseHref}#era=${id}`);
+    }
+
+    function syncThumbAndHash() {
+      const max = sc.scrollWidth - sc.clientWidth;
+      if (max <= 0) {
+        thumb.style.width = '100%';
+        thumb.style.left = '0%';
+      } else {
+        const wPct = Math.max(8, (sc.clientWidth / sc.scrollWidth) * 100);
+        thumb.style.width = wPct + '%';
+        thumb.style.left = ((sc.scrollLeft / max) * (100 - wPct)) + '%';
+      }
+      const pinRight = pinEl ? pinEl.getBoundingClientRect().right : 118;
+      let activeId = cols[0].id;
+      for (const th of cols) {
+        if (th.getBoundingClientRect().left <= pinRight + 40) activeId = th.id;
+        else break;
+      }
+      crossLink.setAttribute('href', `${baseHref}#era=${activeId}`);
+    }
+
+    sc.addEventListener('scroll', syncThumbAndHash);
+    window.addEventListener('resize', syncThumbAndHash);
+
+    const hashMatch = location.hash.match(/^#(?:era=)?(c\d+)$/);
+    if (hashMatch) {
+      jumpToCol(hashMatch[1], true);
+      window.scrollTo(0, 0);
+    }
+    syncThumbAndHash();
+
+    let barDrag = false, dragOffset = 0;
+    thumb.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      if (e.button !== 0) return;
+      barDrag = true;
+      dragOffset = e.clientX - thumb.getBoundingClientRect().left;
+    });
+    bar.addEventListener('mousedown', e => {
+      if (e.button !== 0 || e.target === thumb) return;
+      const rect = bar.getBoundingClientRect();
+      const thumbW = thumb.getBoundingClientRect().width;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left - thumbW / 2) / Math.max(1, rect.width - thumbW)));
+      sc.scrollLeft = ratio * (sc.scrollWidth - sc.clientWidth);
+      barDrag = true;
+      dragOffset = thumbW / 2;
+    });
+    window.addEventListener('mousemove', e => {
+      if (!barDrag) return;
+      e.preventDefault();
+      const rect = bar.getBoundingClientRect();
+      const thumbW = thumb.getBoundingClientRect().width;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left - dragOffset) / Math.max(1, rect.width - thumbW)));
+      sc.scrollLeft = ratio * (sc.scrollWidth - sc.clientWidth);
+    });
+    window.addEventListener('mouseup', () => { barDrag = false; });
+
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => jumpToCol(btn.dataset.jump, false));
+    });
+
+    function step(dir) { sc.scrollBy({ left: dir * Math.max(405, Math.floor(sc.clientWidth * 0.72)), behavior: 'smooth' }); }
+    document.getElementById('btnLeft').onclick = () => step(-1);
+    document.getElementById('btnRight').onclick = () => step(1);
+
+    function toggleQuiz() {
+      const on = document.body.classList.toggle('quiz-mode');
+      quizBtn.classList.toggle('on', on);
+      quizBtn.textContent = on ? '顯示答案' : '背誦遮罩';
+      if (!on) document.querySelectorAll('strong.rev').forEach(el => el.classList.remove('rev'));
+    }
+    quizBtn.onclick = toggleQuiz;
+
+    let down = false, moved = false, startX = 0, startScroll = 0;
+    document.addEventListener('click', e => {
+      if (!document.body.classList.contains('quiz-mode') || moved) return;
+      const st = e.target.closest('table.tl strong, table.ref strong');
+      if (st) st.classList.toggle('rev');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.code === 'Space') { e.preventDefault(); toggleQuiz(); }
+    });
+
+    sc.addEventListener('mousedown', e => {
+      if (e.button !== 0) return;
+      down = true; moved = false;
+      startX = e.pageX - sc.offsetLeft;
+      startScroll = sc.scrollLeft;
+    });
+    window.addEventListener('mouseup', () => { down = false; });
+    sc.addEventListener('mousemove', e => {
+      if (!down) return;
+      const dx = e.pageX - sc.offsetLeft - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      if (!moved) return;
+      e.preventDefault();
+      sc.scrollLeft = startScroll - dx;
+    });
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const KEY = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(KEY) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          localStorage.setItem(KEY, b.dataset.fs);
+          apply(b.dataset.fs);
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    })();
+  </script>
+  <script id="highlighter-js">
+    (function(){
+      const KEY = 'capexam_hl_' + location.pathname;
+      const btn = document.getElementById('hlBtn');
+      const targets = Array.from(document.querySelectorAll('table.tl strong, table.ref strong'));
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+      targets.forEach((el, idx) => {
+        el.dataset.hlIdx = idx;
+        if (saved[idx] === 1) el.classList.add('hl-user');
+        else if (saved[idx] === 0) el.classList.remove('hl-must');
+      });
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const on = document.body.classList.toggle('hl-mode');
+          btn.classList.toggle('on', on);
+          btn.textContent = on ? '完成畫線' : '螢光筆';
+        });
+      }
+      document.addEventListener('click', e => {
+        if (!document.body.classList.contains('hl-mode')) return;
+        const st = e.target.closest('table.tl strong, table.ref strong');
+        if (!st) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = st.dataset.hlIdx;
+        if (st.classList.contains('hl-must') || st.classList.contains('hl-user')) {
+          st.classList.remove('hl-must', 'hl-user');
+          saved[idx] = 0;
+        } else {
+          st.classList.add('hl-user');
+          saved[idx] = 1;
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(err) {}
+      }, true);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const KEY = 'capexam_theme';
+      const btn = document.getElementById('themeBtn');
+      const apply = t => {
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      };
+      apply(localStorage.getItem(KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          document.documentElement.classList.add('theme-fade');
+          const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(KEY, next);
+          apply(next);
+          clearTimeout(window.__tfT);
+          window.__tfT = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        });
+      }
+    })();
+  </script>
+  <script id="read-mark-js">
+    (function(){
+      const pageName = decodeURIComponent(location.pathname.split('/').pop());
+      const KEY_TH = 'capexam_done_' + pageName;
+      const KEY_CELL = 'capexam_cells_' + pageName;
+      const tbl = document.querySelector('table.tl');
+      if (!tbl) return;
+      const ths = Array.from(tbl.querySelectorAll('thead th[id]'));
+      const bodyRows = Array.from(tbl.querySelectorAll('tbody tr'));
+      if (!ths.length) return;
+
+      let doneTh = {};
+      let doneCell = {};
+      try { doneTh = JSON.parse(localStorage.getItem(KEY_TH) || '{}'); } catch(e) {}
+      try { doneCell = JSON.parse(localStorage.getItem(KEY_CELL) || '{}'); } catch(e) {}
+
+      const pill = document.getElementById('progPill');
+      const uiMap = {};
+
+      // Group consecutive rows belonging to the same track (separated by .gap-row)
+      const tracks = [];
+      let curTrack = [];
+      bodyRows.forEach(tr => {
+        if (tr.classList.contains('gap-row')) {
+          if (curTrack.length) { tracks.push(curTrack); curTrack = []; }
+        } else {
+          curTrack.push(tr);
+        }
+      });
+      if (curTrack.length) tracks.push(curTrack);
+
+      // Assign stable cell keys: t<track>_c<col>_s<span>
+      const trackCellMap = tracks.map((rows, tIdx) => {
+        const byKey = {};
+        rows.forEach(row => {
+          let col = 0;
+          Array.from(row.children).forEach(td => {
+            if (td.classList.contains('pin')) return;
+            const span = td.colSpan || 1;
+            const k = `t${tIdx}_c${col}_s${span}`;
+            td.dataset.cellKey = k;
+            td.dataset.trackIdx = tIdx;
+            td.dataset.colStart = col;
+            td.dataset.colSpan = span;
+            if (!byKey[k]) byKey[k] = [];
+            byKey[k].push(td);
+            col += span;
+          });
+        });
+        return byKey;
+      });
+
+      function applyCellUI(key) {
+        const isD = !!doneCell[key];
+        trackCellMap.forEach(m => {
+          if (m[key]) m[key].forEach(td => td.classList.toggle('col-done', isD));
+        });
+      }
+
+      // Apply saved individual cell states
+      Object.keys(doneCell).forEach(k => applyCellUI(k));
+
+      function renderCount() {
+        // Count total unique unit cells across all tracks (using content row keys)
+        const allKeys = new Set();
+        trackCellMap.forEach(m => Object.keys(m).forEach(k => allKeys.add(k)));
+        const doneCount = Array.from(allKeys).filter(k => doneCell[k]).length;
+        const total = allKeys.size;
+        if (pill) {
+          pill.textContent = doneCount === total ? `✓ 已讀完 ${doneCount}/${total}` : `已讀 ${doneCount}/${total}`;
+          pill.classList.toggle('all-done', doneCount === total);
+        }
+        try {
+          const idxKey = 'capexam_summary';
+          const sum = JSON.parse(localStorage.getItem(idxKey) || '{}');
+          sum[pageName] = { d: doneCount, t: total };
+          localStorage.setItem(idxKey, JSON.stringify(sum));
+        } catch(e) {}
+      }
+
+      // Top header buttons still toggle just that header column indicator independently
+      ths.forEach((th, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'col-chk';
+        btn.title = '點此標記頂部年代欄（下方上／下軌各格可直接右鍵分別標記）';
+        const setUI = () => {
+          const isD = !!doneTh[th.id];
+          th.classList.toggle('col-done', isD);
+          btn.textContent = isD ? '✓ 已讀' : '○ 未讀';
+        };
+        uiMap[th.id] = setUI;
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          doneTh[th.id] = doneTh[th.id] ? 0 : 1;
+          try { localStorage.setItem(KEY_TH, JSON.stringify(doneTh)); } catch(err) {}
+          setUI();
+        });
+        th.insertBefore(btn, th.firstChild);
+        setUI();
+      });
+
+      // Right-click ANY cell inside a track to toggle ONLY that track's block (theme + body together)!
+      tbl.addEventListener('contextmenu', e => {
+        const cell = e.target.closest('th, td');
+        if (!cell || cell.classList.contains('pin')) return;
+        e.preventDefault();
+        if (cell.tagName === 'TH' && cell.id && uiMap[cell.id]) {
+          doneTh[cell.id] = doneTh[cell.id] ? 0 : 1;
+          try { localStorage.setItem(KEY_TH, JSON.stringify(doneTh)); } catch(err) {}
+          uiMap[cell.id]();
+          return;
+        }
+        const k = cell.dataset.cellKey;
+        if (!k) return;
+        doneCell[k] = doneCell[k] ? 0 : 1;
+        try { localStorage.setItem(KEY_CELL, JSON.stringify(doneCell)); } catch(err) {}
+        applyCellUI(k);
+        renderCount();
+      });
+
+      renderCount();
+    })();
+  </script>
+  <script id="no-drag-scroll-js">
+    // Block mouse-drag panning on table cells so cursor can select text naturally
+    (function(){
+      const sc = document.getElementById('mainScroll');
+      if (!sc) return;
+      sc.addEventListener('mousedown', e => {
+        if (e.button === 0) e.stopPropagation();
+      }, true);
+    })();
+  </script>
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const p = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const d = new Date();
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="map-lightbox-js">
+    (function(){
+      const lb = document.createElement('div');
+      lb.className = 'map-lightbox';
+      lb.innerHTML = '<div class="map-lb-inner"><div class="map-lb-head"><span id="lbTitle"></span><button type="button" class="map-lb-close" id="lbClose">× 關閉 (Esc)</button></div><div class="map-lb-body" id="lbBody"></div></div>';
+      document.body.appendChild(lb);
+      const lbTitle = lb.querySelector('#lbTitle');
+      const lbBody = lb.querySelector('#lbBody');
+      const close = () => lb.classList.remove('open');
+      lb.querySelector('#lbClose').addEventListener('click', close);
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+      document.querySelectorAll('.map-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const svg = card.querySelector('svg');
+          const title = card.querySelector('.map-title');
+          if (!svg) return;
+          lbTitle.textContent = title ? title.textContent.trim() : '地圖檢視';
+          lbBody.innerHTML = '';
+          lbBody.appendChild(svg.cloneNode(true));
+          lb.classList.add('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

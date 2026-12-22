@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・國中教育會考 7–8 年級全科總入口</title>
+  <style>
+    :root {
+      --bg: #141518;
+      --surface: #181a1f;
+      --surface-hover: #1e2128;
+      --head: #23262e;
+      --fg: #d4d7de;
+      --strong: #f2f4f8;
+      --muted: #98a0ad;
+      --line: #2c303a;
+      --line-strong: #4a5060;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 15.5px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 17px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 19px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 21px; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.78em;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6em;
+      font-weight: 700;
+      color: var(--strong);
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+
+    .fs-grp {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      background: var(--head);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .fs-btn {
+      background: transparent;
+      color: var(--fg);
+      border: none;
+      border-right: 1px solid var(--line);
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fs-btn:last-child { border-right: none; }
+    .fs-btn:hover, .fs-btn.active {
+      background: var(--strong);
+      color: var(--bg);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-top: 24px;
+      overflow: hidden;
+    }
+    .stat {
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 1.35em;
+      font-weight: 700;
+      color: var(--strong);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 0.82em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--strong);
+      letter-spacing: 0.03em;
+    }
+    .sec-note {
+      font-size: 0.8em;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px 22px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+    }
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 1.18em;
+      font-weight: 700;
+      color: var(--strong);
+    }
+    .card-meta {
+      font-size: 0.78em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .card-desc {
+      margin: 0 0 18px;
+      font-size: 0.88em;
+      color: var(--fg);
+      line-height: 1.68;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .card-actions.single {
+      grid-template-columns: 1fr;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--head);
+      color: var(--strong);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86em;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .btn:hover {
+      background: var(--strong);
+      color: var(--bg);
+      border-color: var(--strong);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--fg);
+    }
+    .btn-ghost:hover {
+      background: var(--strong);
+      color: var(--bg);
+      border-color: var(--strong);
+    }
+
+    .tips {
+      margin-top: 34px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.86em;
+      color: var(--fg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 24px;
+    }
+    .tips strong { color: var(--strong); }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+  <style id="compact-large-fix">
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size: 16.5px !important; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size: 18.5px !important; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size: 20.5px !important; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size: 22.5px !important; }
+    .wrap { padding: 28px 24px 56px !important; }
+  </style>
+  <style id="crisp-borders">
+    .card, .stats, .tips { border-color: #484f60 !important; }
+    .stat { border-right-color: #484f60 !important; }
+    .card:hover { border-color: #828ca3 !important; }
+    .sec-head, header { border-bottom-color: #484f60 !important; }
+  </style>
+  <style id="theme-toggle-style">
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f7f8fa;
+      --surface-hover: #eef0f4;
+      --head: #e8ebf0;
+      --meta: #eff1f5;
+      --fg: #262930;
+      --strong: #111318;
+      --muted: #5c6370;
+      --line: #b8bfcc;
+      --line-strong: #6d7585;
+      background: #f3f4f6 !important;
+      color: #262930 !important;
+    }
+    html[data-theme="light"] .page-head {
+      background: rgba(243, 244, 246, 0.94) !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] strong { color: #111318 !important; }
+    html[data-theme="light"] .tl-yr { color: #5c6370 !important; }
+    html[data-theme="light"] .pts li::before { color: #6d7585 !important; }
+    html[data-theme="light"] table.tl th,
+    html[data-theme="light"] table.tl td {
+      border-right-color: #b8bfcc !important;
+      border-bottom-color: #b8bfcc !important;
+    }
+    html[data-theme="light"] table.tl thead th {
+      border-right-color: #c8ceda !important;
+      border-bottom-color: #6d7585 !important;
+    }
+    html[data-theme="light"] table.tl th.pin,
+    html[data-theme="light"] table.tl td.pin {
+      border-right-color: #6d7585 !important;
+    }
+    html[data-theme="light"] tr.row-ev td,
+    html[data-theme="light"] tr.gap-row td {
+      border-bottom-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] tr.gap-row td { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll,
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .ref-wrap,
+    html[data-theme="light"] .q-box {
+      border-color: #8c94a5 !important;
+    }
+    html[data-theme="light"] .track-bar,
+    html[data-theme="light"] .hscroll {
+      scrollbar-color: #9aa2b0 #e8ebf0 !important;
+    }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-track { background: #e8ebf0 !important; }
+    html[data-theme="light"] .hscroll::-webkit-scrollbar-thumb { background: #9aa2b0 !important; }
+    html[data-theme="light"] .track-thumb { background: #7b8394 !important; }
+    html[data-theme="light"] table.ref th,
+    html[data-theme="light"] table.ref td { border-color: #b8bfcc !important; }
+    html[data-theme="light"] table.ref th { border-bottom-color: #6d7585 !important; }
+    html[data-theme="light"] table.ref td.rh { border-right-color: #6d7585 !important; }
+    html[data-theme="light"] .q-item { border-bottom-color: #b8bfcc !important; }
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .stats,
+    html[data-theme="light"] .tips { border-color: #b8bfcc !important; }
+    html[data-theme="light"] .stat { border-right-color: #b8bfcc !important; }
+    html[data-theme="light"] .sec-head,
+    html[data-theme="light"] header { border-bottom-color: #b8bfcc !important; }
+    /* Classic warm-yellow highlighter on light paper */
+    html[data-theme="light"] strong.hl-must,
+    html[data-theme="light"] strong.hl-user {
+      background: rgba(255, 222, 89, 0.58) !important;
+      color: #111318 !important;
+      border-bottom-color: #c99700 !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong,
+    html[data-theme="light"] body.quiz-mode table.ref strong,
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-must:not(.rev),
+    html[data-theme="light"] body.quiz-mode table.tl strong.hl-user:not(.rev) {
+      background: #cfd4de !important;
+      color: #cfd4de !important;
+    }
+    html[data-theme="light"] body.quiz-mode table.tl strong:hover { color: #5c6370 !important; }
+    html[data-theme="light"] body.quiz-mode table.tl strong.rev {
+      background: transparent !important;
+      color: #111318 !important;
+    }
+    html[data-theme="light"] #hlBtn.on {
+      background: rgba(255, 222, 89, 0.65) !important;
+      color: #111318 !important;
+      border-color: #b58900 !important;
+    }
+    .theme-btn {
+      background: var(--head);
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font: inherit;
+      font-size: 0.78em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+  </style>
+  <style id="theme-fade-style">
+    html.theme-fade,
+    html.theme-fade *,
+    html.theme-fade *::before,
+    html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  color 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.42s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+  </style>
+  <style id="hub-prog-css">
+    .btn-prog {
+      display: block;
+      font-size: 0.72em;
+      font-weight: 400;
+      opacity: 0.78;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn.is-done {
+      border-color: #60a5fa !important;
+      background: rgba(96, 165, 250, 0.16) !important;
+    }
+    html[data-theme="light"] .btn.is-done {
+      border-color: #16a34a !important;
+      background: rgba(34, 197, 94, 0.14) !important;
+    }
+  </style>
+  <style id="clock-style">
+    .live-clock {
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--strong);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 4px 13px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">108 課綱・國中教育會考複習工作台</div>
+        <h1>7–9 年級全科總入口</h1>
+        <p class="subtitle">柔和炭灰低眩光閱讀模式・B 基礎必讀與 A++ 進階詳解同步・九年級專區獨立收錄</p>
+      </div>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">7–9 年級</div>
+        <div class="stat-lbl">國・英・數・自・歷・地・公全收錄</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">159 個單元</div>
+        <div class="stat-lbl">對齊 108 課綱七上至九下課本</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">82 題快測</div>
+        <div class="stat-lbl">即時批改與解析・含跨科題組</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>主科與自然領域</h2>
+      <span class="sec-note">頁尾皆附即時批改選擇題</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">國文</span>
+            <span class="card-meta">12 單元・10 題</span>
+          </div>
+          <p class="card-desc">六書字音形、詞性成語、標點修辭、四大句型、文言虛實詞、韻散文演變、閱讀素養與應用文。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="國文/chinese_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="國文/chinese_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">英文</span>
+            <span class="card-meta">11 單元・10 題</span>
+          </div>
+          <p class="card-desc">Be 與一般動詞、代名詞、祈使與存在句、現在／過去／未來時態、不定詞動名詞、連綴使役感官與比較級。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="英文/english_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="英文/english_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">數學</span>
+            <span class="card-meta">14 單元・10 題</span>
+          </div>
+          <p class="card-desc">整數指數、一元／二元聯立、坐標比例不等式、乘法公式、平方根畢氏、因式分解、一元二次、數列與幾何。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="數學/math_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="數學/math_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">自然（生物＋理化）</span>
+            <span class="card-meta">15 單元・10 題</span>
+          </div>
+          <p class="card-desc">七年級生物（細胞、營養、恆定、遺傳、生態）與八年級理化（密度、波光熱、原子、酸鹼、力運動電與磁）。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="自然/science_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="自然/science_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>九年級（國三）專區</h2>
+      <span class="sec-note">世界史・世界各洲・經濟全球・幾何函數・地科・進階文法（各附 5 題快測）</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・歷史</span><span class="card-meta">10 單元・5 題</span></div>
+          <p class="card-desc">世界史：古文明、希臘羅馬、中古歐洲伊斯蘭、文藝復興大航海、啟蒙工業、民主革命、一戰二戰與冷戰。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/history_grade9.html">開啟九年級歷史 &rarr;</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・地理</span><span class="card-meta">8 單元・5 題</span></div>
+          <p class="card-desc">世界各洲：西亞北非、歐洲與歐盟、俄羅斯、北美洲、中南美洲、非洲、大洋洲兩極與全球氣候議題。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/geography_grade9.html">開啟九年級地理 &rarr;</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・公民</span><span class="card-meta">7 單元・5 題</span></div>
+          <p class="card-desc">經濟與全球篇：機會成本、生產要素、供需貨幣、貿易比較利益、外部效果 CSR、全球化與 NGO。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/civics_grade9.html">開啟九年級公民 &rarr;</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・數學</span><span class="card-meta">6 單元・5 題</span></div>
+          <p class="card-desc">相似形與三角比、圓心圓周角、幾何證明與外內重心、二次函數極值、四分位數盒狀圖機率、立體圖形。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/math_grade9.html">開啟九年級數學 &rarr;</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・自然</span><span class="card-meta">6 單元・5 題</span></div>
+          <p class="card-desc">地球科學（水圈岩石、板塊地震、化石地史、四季月相潮汐）＋理化進階（電化學有機物、壓力浮力槓桿）。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/science_grade9.html">開啟九年級自然 &rarr;</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-top"><span class="card-title">九年級・英文</span><span class="card-meta">6 單元・5 題</span></div>
+          <p class="card-desc">進階必考文法：現在完成式、被動語態、關係代名詞、間接問句、附加問句、too…to / enough…to。</p>
+        </div>
+        <div class="card-actions single"><a class="btn" href="九年級/english_grade9.html">開啟九年級英文 &rarr;</a></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>社會領域（7–8 年級）</h2>
+      <span class="sec-note">橫向連續軸・課本全單元完整收錄</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">歷史</span>
+            <span class="card-meta">25 朝代時期</span>
+          </div>
+          <p class="card-desc">臺灣史（史前至戰後當代）與中國東亞史（史前至改革開放）雙軌精準並置，軸線直接標示朝代。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="歷史/history_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="歷史/history_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">地理</span>
+            <span class="card-meta">22 章節單元</span>
+          </div>
+          <p class="card-desc">七上臺灣自然、七下臺灣人文區域、八上中國通論、八下中國分區與東北亞／東南亞／南亞。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="地理/geography_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="地理/geography_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">公民與社會</span>
+            <span class="card-meta">18 章節單元</span>
+          </div>
+          <p class="card-desc">七上個人家庭校園、七下文化規範團體傳媒、八上國家憲政選舉、八下民刑行政法與救濟。</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="公民/civics_grade7_8_b.html">B 基礎必讀</a>
+          <a class="btn" href="公民/civics_grade7_8_a_plus.html">A++ 進階詳解</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">社會跨科整合快測</span>
+            <span class="card-meta">6 題組・12 題</span>
+          </div>
+          <p class="card-desc">仿 111–115 年會考跨科考法：歷史 × 地理 × 公民合併情境題組（拓墾聚落、開港茶樟、兩河流域、航道供需）。</p>
+        </div>
+        <div class="card-actions single">
+          <a class="btn" href="社會跨科/social_cross_quiz.html">開始跨科練習 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-title">生物專題補充</span>
+            <span class="card-meta">單頁總比較</span>
+          </div>
+          <p class="card-desc">脊椎動物五大類總比較（魚類、兩生類、爬蟲類、鳥類、哺乳類），涵蓋體表、呼吸、生殖與體溫。</p>
+        </div>
+        <div class="card-actions single">
+          <a class="btn btn-ghost" href="生物/脊椎動物五大類總比較.html">開啟比較表 &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <div><strong>橫向平移：</strong>方向鍵 <strong>←／→</strong> 或拖曳頂部細條</div>
+      <div><strong>自我抽考：</strong>按 <strong>空白鍵</strong> 開關粗體關鍵詞遮罩</div>
+      <div><strong>跨頁連動：</strong>右上角切換 B／A++ 會保留目前位置</div>
+    </div>
+  </div>
+  <script id="fs-ctrl">
+    (function(){
+      const KEY = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(KEY) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          localStorage.setItem(KEY, b.dataset.fs);
+          apply(b.dataset.fs);
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const KEY = 'capexam_theme';
+      const btn = document.getElementById('themeBtn');
+      const apply = t => {
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      };
+      apply(localStorage.getItem(KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          document.documentElement.classList.add('theme-fade');
+          const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(KEY, next);
+          apply(next);
+          clearTimeout(window.__tfT);
+          window.__tfT = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        });
+      }
+    })();
+  </script>
+  <script id="hub-prog-js">
+    (function(){
+      let sum = {};
+      try { sum = JSON.parse(localStorage.getItem('capexam_summary') || '{}'); } catch(e) {}
+      document.querySelectorAll('.card a.btn[href]').forEach(a => {
+        const file = decodeURIComponent(a.getAttribute('href').split('/').pop());
+        const st = sum[file];
+        if (!st || !st.t) return;
+        const old = a.querySelector('.btn-prog');
+        if (old) old.remove();
+        const tag = document.createElement('span');
+        tag.className = 'btn-prog';
+        if (st.d >= st.t) {
+          tag.textContent = `✓ 已讀完 (${st.d}/${st.t})`;
+          a.classList.add('is-done');
+        } else if (st.d > 0) {
+          tag.textContent = `已讀 ${st.d}/${st.t}`;
+        } else {
+          return;
+        }
+        a.appendChild(tag);
+      });
+    })();
+  </script>
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const p = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const d = new Date();
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
