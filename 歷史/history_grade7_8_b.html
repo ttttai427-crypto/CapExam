@@ -1117,6 +1117,37 @@
       border-left-color: #ca8a04;
       background: #f8fafc;
     }
+    .ann-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.92em;
+      line-height: 1.35;
+    }
+    .ann-flow .nf {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--strong);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ann-flow .na {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95em;
+    }
+    html[data-theme="light"] .ann-flow .nf {
+      background: #ffffff;
+      border-color: #8c94a5;
+      color: #111318;
+    }
     .ann-box.open { display: block; }
     .ann-box b { color: var(--strong); }
   </style>
@@ -1492,11 +1523,117 @@
       <path class="river" d="M234.5,236.6 L275.7,227.7 L305.9,222.1 L327.8,196.4 L348.9,170.7 L371.8,176.3 L367.2,212.0 L365.4,238.9 L395.6,235.5 L413.9,226.6 L444.1,203.1"/>
       <path class="river" d="M202.5,251.2 L248.2,267.9 L271.1,323.8 L312.3,304.8 L330.6,295.9 L374.5,282.4 L402.0,283.6 L426.7,284.7 L443.2,266.8 L468.8,275.7"/>
       <text x="278" y="136" class="t-muted">黃河（粟・旱作）</text>
-      <text x="272" y="294" class="t-muted">長江（稻・水田）</text>
-      <line x1="421.2" y1="179.6" x2="492" y2="125" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="421.2" cy="179.6" r="4.8"/><text x="498" y="128" class="t-strong" text-anchor="start">北京</text><text x="498" y="143" class="t-muted" text-anchor="start">元・明・清古都</text><line x1="402.0" y1="222.1" x2="492" y2="181" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="402.0" cy="222.1" r="4.8"/><text x="498" y="184" class="t-strong" text-anchor="start">殷墟（安陽）</text><text x="498" y="199" class="t-muted" text-anchor="start">商朝・甲骨文</text><line x1="387.3" y1="237.7" x2="492" y2="229" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="387.3" cy="237.7" r="4.8"/><text x="498" y="232" class="t-strong" text-anchor="start">二里頭・洛陽</text><text x="498" y="247" class="t-muted" text-anchor="start">夏傳說・東周仰韶</text><line x1="352.6" y1="242.2" x2="190" y2="237" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="352.6" cy="242.2" r="4.8"/><text x="184" y="240" class="t-strong" text-anchor="end">鎬京・長安</text><text x="184" y="255" class="t-muted" text-anchor="end">西周・秦・漢・唐</text><line x1="402.0" y1="283.6" x2="204" y2="301" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="402.0" cy="283.6" r="4.8"/><text x="198" y="304" class="t-strong" text-anchor="end">武昌</text><text x="198" y="319" class="t-muted" text-anchor="end">1911 辛亥起義</text><line x1="456.0" y1="288.0" x2="492" y2="291" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="456.0" cy="288.0" r="4.8"/><text x="498" y="294" class="t-strong" text-anchor="start">河姆渡・臨安</text><text x="498" y="309" class="t-muted" text-anchor="start">史前稻作／南宋</text><line x1="392.8" y1="367.4" x2="470" y2="373" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="392.8" cy="367.4" r="4.8"/><text x="476" y="376" class="t-strong" text-anchor="start">廣州・深圳</text><text x="476" y="391" class="t-muted" text-anchor="start">十三行／經濟特區</text>
+      <text x="282" y="346" class="t-muted">長江（稻・水田）</text>
+      <line x1="421.2" y1="179.6" x2="492" y2="125" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="421.2" cy="179.6" r="4.8"/><text x="498" y="128" class="t-strong" text-anchor="start">北京</text><text x="498" y="143" class="t-muted" text-anchor="start">元・明・清古都</text><line x1="402.0" y1="222.1" x2="492" y2="181" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="402.0" cy="222.1" r="4.8"/><text x="498" y="184" class="t-strong" text-anchor="start">殷墟（安陽）</text><text x="498" y="199" class="t-muted" text-anchor="start">商朝・甲骨文</text><line x1="387.3" y1="237.7" x2="492" y2="229" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="387.3" cy="237.7" r="4.8"/><text x="498" y="232" class="t-strong" text-anchor="start">二里頭・洛陽</text><text x="498" y="247" class="t-muted" text-anchor="start">夏傳說・東周仰韶</text><line x1="352.6" y1="242.2" x2="190" y2="237" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="352.6" cy="242.2" r="4.8"/><text x="184" y="240" class="t-strong" text-anchor="end">鎬京・長安</text><text x="184" y="255" class="t-muted" text-anchor="end">西周・秦・漢・唐</text><line x1="402.0" y1="283.6" x2="196" y2="332" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="402.0" cy="283.6" r="4.8"/><text x="190" y="335" class="t-strong" text-anchor="end">武昌</text><text x="190" y="350" class="t-muted" text-anchor="end">1911 辛亥起義</text><line x1="456.0" y1="288.0" x2="492" y2="291" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="456.0" cy="288.0" r="4.8"/><text x="498" y="294" class="t-strong" text-anchor="start">河姆渡・臨安</text><text x="498" y="309" class="t-muted" text-anchor="start">史前稻作／南宋</text><line x1="392.8" y1="367.4" x2="470" y2="373" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 2"/><circle class="pin-dot" cx="392.8" cy="367.4" r="4.8"/><text x="476" y="376" class="t-strong" text-anchor="start">廣州・深圳</text><text x="476" y="391" class="t-muted" text-anchor="start">十三行／經濟特區</text>
       <text x="20" y="440" class="t-muted">真實邊界：Natural Earth / world.geo.json（所有城市依真實經緯度標註）</text>
     </svg>
         <div class="map-note">抓空間訣竅：<strong>夏（二里頭）、商（殷墟甲骨文）、西周（鎬京）全都在黃河中下游</strong>（陝西—河南）。</div>
+      </div>
+      <div class="map-card">
+        <div class="map-title">圖三：中國歷代選官 ＆ 賦稅制度長程演變圖</div>
+        <svg class="geo-svg" viewBox="0 0 650 300" role="img" aria-label="中國歷代選官與賦稅制度長程演變圖">
+          <text x="16" y="34" class="t-strong">① 選官制度（血緣 → 門第 → 考試）</text>
+          <rect x="16" y="48" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="69" y="72" class="t-strong" text-anchor="middle">世襲制</text>
+          <text x="69" y="92" class="t-muted" text-anchor="middle">西周・血緣</text>
+          <text x="131" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="142" y="48" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="195" y="72" class="t-strong" text-anchor="middle">軍功爵</text>
+          <text x="195" y="92" class="t-muted" text-anchor="middle">秦・戰功</text>
+          <text x="257" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="268" y="48" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="321" y="72" class="t-strong" text-anchor="middle">察舉制</text>
+          <text x="321" y="92" class="t-muted" text-anchor="middle">漢・孝廉</text>
+          <text x="383" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="394" y="48" width="114" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="451" y="72" class="t-strong" text-anchor="middle">九品官人法</text>
+          <text x="451" y="92" class="t-muted" text-anchor="middle">魏晉・門第</text>
+          <text x="517" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="528" y="48" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="581" y="72" class="t-strong" text-anchor="middle">科舉制</text>
+          <text x="581" y="92" class="t-muted" text-anchor="middle">隋–1905 考試</text>
+
+          <line x1="16" y1="138" x2="634" y2="138" stroke="var(--line)" stroke-dasharray="4 3"/>
+
+          <text x="16" y="170" class="t-strong">② 賦稅制度（人頭 → 財產 → 折銀 → 併入田賦）</text>
+          <rect x="16" y="184" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="69" y="208" class="t-strong" text-anchor="middle">井田制</text>
+          <text x="69" y="228" class="t-muted" text-anchor="middle">西周・力役</text>
+          <text x="131" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="142" y="184" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="195" y="208" class="t-strong" text-anchor="middle">租庸調</text>
+          <text x="195" y="228" class="t-muted" text-anchor="middle">唐初・計人</text>
+          <text x="257" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="268" y="184" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="321" y="208" class="t-strong" text-anchor="middle">兩稅法</text>
+          <text x="321" y="228" class="t-muted" text-anchor="middle">唐中・計財</text>
+          <text x="383" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="394" y="184" width="114" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="451" y="208" class="t-strong" text-anchor="middle">一條鞭法</text>
+          <text x="451" y="228" class="t-muted" text-anchor="middle">明・折白銀</text>
+          <text x="517" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="528" y="184" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="581" y="208" class="t-strong" text-anchor="middle">攤丁入畝</text>
+          <text x="581" y="228" class="t-muted" text-anchor="middle">清・地丁銀</text>
+
+          <text x="16" y="276" class="t-muted">考題抓趨勢：選官越來越「客觀開放」、賦稅越來越「人身控制鬆綁＆貨幣化」。</text>
+        </svg>
+        <div class="map-note">常考對照：<strong>安史之亂後 → 租庸調改兩稅法</strong>；<strong>美洲白銀流入 → 一條鞭法</strong>；<strong>免隱瞞人丁 → 清代人口破四億</strong>。</div>
+      </div>
+      <div class="map-card">
+        <div class="map-title">圖四：清代臺灣行政區擴張 ＆ 戰後民主化長程圖</div>
+        <svg class="geo-svg" viewBox="0 0 650 300" role="img" aria-label="清代臺灣行政區擴張與戰後民主化長程圖">
+          <text x="16" y="34" class="t-strong">① 清代行政區由「南 → 北 → 東」擴張順序</text>
+          <rect x="16" y="48" width="110" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="71" y="72" class="t-strong" text-anchor="middle">一府三縣</text>
+          <text x="71" y="92" class="t-muted" text-anchor="middle">1684 南部</text>
+          <text x="134" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="143" y="48" width="118" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="202" y="72" class="t-strong" text-anchor="middle">彰化・淡水廳</text>
+          <text x="202" y="92" class="t-muted" text-anchor="middle">1723 中北</text>
+          <text x="269" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="278" y="48" width="106" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="331" y="72" class="t-strong" text-anchor="middle">噶瑪蘭廳</text>
+          <text x="331" y="92" class="t-muted" text-anchor="middle">1812 東北</text>
+          <text x="392" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="401" y="48" width="114" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="458" y="72" class="t-strong" text-anchor="middle">臺北府・恆春</text>
+          <text x="458" y="92" class="t-muted" text-anchor="middle">1875 沈葆楨</text>
+          <text x="523" y="82" class="t-muted" text-anchor="middle">→</text>
+          <rect x="532" y="48" width="102" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="583" y="72" class="t-strong" text-anchor="middle">建省三府</text>
+          <text x="583" y="92" class="t-muted" text-anchor="middle">1885 劉銘傳</text>
+
+          <line x1="16" y1="138" x2="634" y2="138" stroke="var(--line)" stroke-dasharray="4 3"/>
+
+          <text x="16" y="170" class="t-strong">② 戰後臺灣政治民主化順序（1947–2000）</text>
+          <rect x="16" y="184" width="90" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="61" y="208" class="t-strong" text-anchor="middle">二二八</text>
+          <text x="61" y="228" class="t-muted" text-anchor="middle">1947</text>
+          <text x="113" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="120" y="184" width="84" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="162" y="208" class="t-strong" text-anchor="middle">戒嚴</text>
+          <text x="162" y="228" class="t-muted" text-anchor="middle">1949</text>
+          <text x="211" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="218" y="184" width="88" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="262" y="208" class="t-strong" text-anchor="middle">美麗島</text>
+          <text x="262" y="228" class="t-muted" text-anchor="middle">1979</text>
+          <text x="313" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="320" y="184" width="82" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="361" y="208" class="t-strong" text-anchor="middle">解嚴</text>
+          <text x="361" y="228" class="t-muted" text-anchor="middle">1987</text>
+          <text x="409" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="416" y="184" width="102" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <text x="467" y="208" class="t-strong" text-anchor="middle">廢條款/直選</text>
+          <text x="467" y="228" class="t-muted" text-anchor="middle">1991–96</text>
+          <text x="525" y="218" class="t-muted" text-anchor="middle">→</text>
+          <rect x="532" y="184" width="102" height="58" rx="6" fill="var(--head)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="583" y="208" class="t-strong" text-anchor="middle">政黨輪替</text>
+          <text x="583" y="228" class="t-muted" text-anchor="middle">2000</text>
+
+          <text x="16" y="276" class="t-muted">考題抓方向：行政區隨開墾與開港「由南往北擴」；解嚴（1987）是言論與政黨自由分水嶺。</text>
+        </svg>
+        <div class="map-note">對照記憶：<strong>1948 臨時條款 → 1991 廢止</strong>；<strong>1949 戒嚴 → 1987 解嚴</strong>；<strong>1996 總統直選 → 2000 首次輪替</strong>。</div>
       </div>
     </div>
   </div>
@@ -1946,7 +2083,7 @@
     (function(){
       const NOTES = {
         // === 歷史（臺灣史・中國東亞史・世界史）===
-        '長濱文化': '臺灣目前已知最早的<b>舊石器時代</b>文化（臺東長濱），僅有打製石器、漁獵採集與用火，無農耕與陶器。',
+        '長濱文化': '臺灣目前已知最早的<b>舊石器時代</b>文化（臺東長濱），僅有打製石器、漁獵採集與用火，無農耕與陶器。<div class="ann-flow"><span class="nf">舊石器・長濱</span><span class="na">→</span><span class="nf">新石器・大坌坑/圓山/卑南</span><span class="na">→</span><span class="nf">金屬器・十三行</span></div>',
         '大坌坑': '臺灣<b>新石器時代早期</b>代表（新北八里），特色為磨製石器、<b>繩紋陶器</b>與早期農耕。',
         '十三行文化': '臺灣<b>金屬器時代</b>代表（新北八里淡水河口），已會<b>煉鐵</b>，出土玻璃珠與<b>唐宋銅錢</b>，證明早有跨海貿易。',
         '澎湖巡檢司': '元朝設立的行政機構，是中國政權首度設官管轄<b>澎湖</b>（高頻陷阱：<b>僅管澎湖，不含臺灣本島</b>）。',
@@ -1957,14 +2094,14 @@
         '渡臺禁令': '清初「防臺而治臺」政策：限制來臺須領證、<b>禁攜家眷</b>，導致單身無業游民「<b>羅漢腳</b>」眾多、治安動盪。',
         '分類械鬥': '清領漢人依祖籍（泉漳粵）或姓氏職業集結，為爭水源、土地或商利發生的武裝衝突。',
         '開臺祖': '清領後期漢人由懷念原鄉的「唐山祖」轉為祭祀來臺開墾祖先「開臺祖」，象徵<b>在地認同成形</b>。',
-        '沈葆楨': '1874 <b>牡丹社事件</b>後來臺欽差大臣：主張開山撫番、建億載金城、廢渡臺禁令（<b>非首任巡撫</b>）。',
+        '沈葆楨': '1874 <b>牡丹社事件</b>後來臺欽差大臣：主張開山撫番、建億載金城、廢渡臺禁令（<b>非首任巡撫</b>）。<div class="ann-flow"><span class="nf">1874 牡丹社</span><span class="na">→</span><span class="nf">沈葆楨開山撫番/廢禁令</span><span class="na">→</span><span class="nf">1884–85 中法戰</span><span class="na">→</span><span class="nf">1885 建省（劉銘傳）</span></div>',
         '劉銘傳': '1885 臺灣建省後<b>首任巡撫</b>：建基隆—新竹鐵路、郵電、學堂、清賦（原定省會臺中橋孜圖）。',
         '六三法': '1896 年日本授權臺灣總督得發布律令，集行政、立法、司法與軍事大權於一身。',
-        '1915 噍吧哖': '又稱西來庵事件（余清芳），是<b>日治時期最後一次大型漢人武裝抗日</b>，此後轉為非武裝文化政治運動。',
+        '1915 噍吧哖': '又稱西來庵事件（余清芳），是<b>日治時期最後一次大型漢人武裝抗日</b>，此後轉為非武裝文化政治運動。<div class="ann-flow"><span class="nf">1895 臺灣民主國</span><span class="na">→</span><span class="nf">1915 噍吧哖（武裝止）</span><span class="na">→</span><span class="nf">1921 文化協會</span><span class="na">→</span><span class="nf">1927 民眾黨</span></div>',
         '內地延長主義': '1919 年起（一戰後民族自決思潮衝擊），總督府改採同化政策，逐步將日本本土制度延伸至臺灣。',
         '糖米相剋': '日治中期蓬萊米收益高，農民改種稻米導致日資新式糖廠缺甘蔗原料，總督府遂介入調控爭地矛盾。',
         '皇民化運動': '1937 中日開戰後推動：改日本姓、參拜神社、說國語（日語）、禁漢文，並動員志願兵與徵兵。',
-        '臨時條款': '1948 年頒布的《動員戡亂時期臨時條款》，凍結憲法總統連任限制，搭配未改選代表形成萬年國會；1991 廢止。',
+        '臨時條款': '1948 年頒布的《動員戡亂時期臨時條款》，凍結憲法總統連任限制，搭配未改選代表形成萬年國會；1991 廢止。<div class="ann-flow"><span class="nf">1947 二二八</span><span class="na">→</span><span class="nf">1949 戒嚴</span><span class="na">→</span><span class="nf">1979 美麗島</span><span class="na">→</span><span class="nf">1987 解嚴</span><span class="na">→</span><span class="nf">1991 廢條款</span><span class="na">→</span><span class="nf">1996 直選</span><span class="na">→</span><span class="nf">2000 輪替</span></div>',
         '百家爭鳴': '春秋戰國貴族壟斷打破、士階層崛起，各學派提出治國主張：<b>儒家</b>（孔孟荀・仁禮）、<b>道家</b>（老莊・無為）、<b>墨家</b>（墨子・兼愛非攻）、<b>法家</b>（韓非商鞅・嚴法集權）。',
         '甲骨文': '商朝刻於龜甲獸骨的占卜文字（河南安陽殷墟），是目前公認中國<b>最早的成熟文字</b>與信史起點。',
         '封建制度': '西周周天子將土地人民分封給宗室功臣，形成「天子→諸侯→卿大夫→士」階層，以宗法維繫。',
@@ -1973,21 +2110,21 @@
         '推恩令': '漢武帝和平削弱諸侯之計：允許諸侯將封地分給所有兒子，王國越分越小、不再威脅中央。',
         '獨尊儒術': '漢武帝採納董仲舒建議，設太學以儒學為官學主流（實際仍併用法律，稱「外儒內法」）。',
         '新朝': '西漢末外戚<b>王莽</b>於西元 8 年篡位建「新」，改制失敗引發民變（西元 23 亡）；西元 25 劉秀重建東漢。',
-        '九品官人法': '魏晉南北朝選官制，後被世族壟斷成「<b>上品無寒門，下品無勢族</b>」。',
+        '九品官人法': '魏晉南北朝選官制，後被世族壟斷成「<b>上品無寒門，下品無勢族</b>」。<div class="ann-flow"><span class="nf">世襲（西周）</span><span class="na">→</span><span class="nf">軍功（秦）</span><span class="na">→</span><span class="nf">察舉（漢）</span><span class="na">→</span><span class="nf">九品官人法（魏晉）</span><span class="na">→</span><span class="nf">科舉制（隋–1905）</span></div>',
         '北魏孝文帝漢化': '遷都洛陽、說漢語、改漢姓、穿漢服、通婚，促成北方多元族群融合。',
-        '科舉制': '始於隋、盛於唐宋，以<b>公開考試選官</b>打破門第壟斷；1905 年庚子新政廢除。',
-        '兩稅法': '唐安史之亂後戶籍崩壞，由按人頭「租庸調」改為<b>夏秋按財產田畝徵稅</b>，人身控制鬆綁。',
+        '科舉制': '始於隋、盛於唐宋，以<b>公開考試選官</b>打破門第壟斷；1905 年庚子新政廢除。<div class="ann-flow"><span class="nf">世襲（西周）</span><span class="na">→</span><span class="nf">察舉（漢）</span><span class="na">→</span><span class="nf">九品（魏晉）</span><span class="na">→</span><span class="nf">科舉制（隋–1905）</span></div>',
+        '兩稅法': '唐安史之亂後戶籍崩壞，由按人頭「租庸調」改為<b>夏秋按財產田畝徵稅</b>，人身控制鬆綁。<div class="ann-flow"><span class="nf">井田（西周）</span><span class="na">→</span><span class="nf">租庸調（計人）</span><span class="na">→</span><span class="nf">兩稅法（計財）</span><span class="na">→</span><span class="nf">一條鞭法（折銀）</span><span class="na">→</span><span class="nf">攤丁入畝（清）</span></div>',
         '市舶司': '宋元明管理海外貿易、徵關稅的機構（類似海關），設於泉州、廣州等大港。',
         '坊市制瓦解': '唐代住宅區（坊）與商業區（市）分離且宵禁；宋代打破限制，出現<b>住商混合、夜市與勾欄瓦舍</b>。',
         '交子': '北宋四川出現的<b>世界最早紙幣</b>，反映商業交易極為發達。',
-        '一條鞭法': '明代張居正將繁雜賦役合併，統一<b>折算白銀徵收</b>（受美洲日本白銀流入支撐）。',
-        '攤丁入畝': '清雍正將人頭「丁稅」併入田賦（稱<b>地丁銀</b>），免除隱瞞人口誘因，直接促成清代人口破四億。',
+        '一條鞭法': '明代張居正將繁雜賦役合併，統一<b>折算白銀徵收</b>（受美洲日本白銀流入支撐）。<div class="ann-flow"><span class="nf">租庸調（唐初）</span><span class="na">→</span><span class="nf">兩稅法（唐中）</span><span class="na">→</span><span class="nf">一條鞭法（明・折銀）</span><span class="na">→</span><span class="nf">攤丁入畝（清）</span></div>',
+        '攤丁入畝': '清雍正將人頭「丁稅」併入田賦（稱<b>地丁銀</b>），免除隱瞞人口誘因，直接促成清代人口破四億。<div class="ann-flow"><span class="nf">租庸調（計人）</span><span class="na">→</span><span class="nf">兩稅法（計財）</span><span class="na">→</span><span class="nf">一條鞭法（折銀）</span><span class="na">→</span><span class="nf">攤丁入畝（地丁銀）</span></div>',
         '軍機處': '清雍正設的機密中樞，軍機大臣僅「跪受筆錄」，標誌<b>君主專制達頂峰</b>。',
         '禮儀之爭': '清初羅馬教廷禁止天主教徒祭祖祭孔，與清廷衝突，促成<b>康熙下令禁教</b>。',
         '太平天國': '1851–64 洪秀全反清民變，清廷重用<b>曾國藩湘軍</b>平定，使<b>漢人地方督撫勢力崛起</b>（主導自強與東南互保）。',
-        '南京條約': '1842 鴉片戰爭後簽訂，為中國近代首份不平等條約：割香港島、五口通商、<b>協定關稅</b>；續約加領事裁判權與片面最惠國。',
-        '馬關條約': '1895 甲午戰敗簽訂：割<b>臺灣、澎湖</b>及遼東，允外國在華<b>設廠製造</b>，傳統朝貢體系瓦解。',
-        '辛丑': '1901 八國聯軍後簽訂：巨額賠款、拆砲臺、允許列強<b>北京駐軍</b>，促成清末改革與革命。',
+        '南京條約': '1842 鴉片戰爭後簽訂，為中國近代首份不平等條約：割香港島、五口通商、<b>協定關稅</b>；續約加領事裁判權與片面最惠國。<div class="ann-flow"><span class="nf">1842 南京（東南五口）</span><span class="na">→</span><span class="nf">1858/60 天津北京（長江/臺四港）</span><span class="na">→</span><span class="nf">1895 馬關（設廠）</span><span class="na">→</span><span class="nf">1901 辛丑（駐軍）</span></div>',
+        '馬關條約': '1895 甲午戰敗簽訂：割<b>臺灣、澎湖</b>及遼東，允外國在華<b>設廠製造</b>，傳統朝貢體系瓦解。<div class="ann-flow"><span class="nf">1842 南京</span><span class="na">→</span><span class="nf">1858/60 天津北京</span><span class="na">→</span><span class="nf">1895 馬關（割臺設廠）</span><span class="na">→</span><span class="nf">1901 辛丑</span></div>',
+        '辛丑': '1901 八國聯軍後簽訂：巨額賠款、拆砲臺、允許列強<b>北京駐軍</b>，促成清末改革與革命。<div class="ann-flow"><span class="nf">1898 戊戌變法</span><span class="na">→</span><span class="nf">1900 義和團</span><span class="na">→</span><span class="nf">1901 辛丑</span><span class="na">→</span><span class="nf">1905 廢科舉</span><span class="na">→</span><span class="nf">1911 辛亥革命</span></div>',
         '漢摩拉比法典': '古巴比倫王國成文法典（刻於石柱），原則為「<b>以牙還牙</b>」，但依社會階級同罪不同罰。',
         '種姓制度': '古印度社會階層（婆羅門、剎帝利、吠舍、首陀羅），階級世襲封閉，引發佛教反對。',
         '人文主義': '文藝復興核心精神：從「以神為中心」轉為重視<b>人的價值、理性與現世生活</b>。',
