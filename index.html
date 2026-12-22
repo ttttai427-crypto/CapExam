@@ -465,6 +465,104 @@
       a { color: #111111 !important; text-decoration: none !important; }
     }
   </style>
+  <style id="search-css">
+    .search-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.96em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.35s ease;
+    }
+    .search-trigger:hover { border-color: var(--fg-strong); color: var(--fg); }
+    .search-kbd {
+      padding: 2px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--head);
+      color: var(--fg);
+      font-size: 0.8em;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .srch-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 20px;
+      background: rgba(10, 12, 16, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .srch-backdrop.open { display: flex; }
+    .srch-modal {
+      width: 100%;
+      max-width: 680px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .srch-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .srch-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--fg-strong);
+      font-family: inherit;
+      font-size: 1.05em;
+    }
+    .srch-list {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .srch-item {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .srch-item:hover, .srch-item.active {
+      background: var(--head);
+      color: var(--fg-strong);
+    }
+    .srch-title { font-weight: 700; font-size: 0.96em; }
+    .srch-sub {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .srch-empty {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92em;
+    }
+    @media print { .search-trigger, .srch-backdrop { display: none !important; } }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -498,6 +596,11 @@
         <div class="stat-lbl">即時批改與解析・含跨科題組</div>
       </div>
     </div>
+
+    <button type="button" class="search-trigger" id="searchOpenBtn" aria-label="開啟全站搜尋">
+      <span>搜尋全站 159 個單元或關鍵詞（如：牡丹社、機會成本、畢氏定理、現在完成式）…</span>
+      <span class="search-kbd">Ctrl K</span>
+    </button>
 
     <div class="sec-head">
       <h2>主科與自然領域</h2>
@@ -763,6 +866,86 @@
       };
       tick();
       setInterval(tick, 1000);
+    })();
+  </script>
+  <div class="srch-backdrop" id="srchBackdrop" role="dialog" aria-modal="true" aria-label="全站關鍵詞搜尋">
+    <div class="srch-modal">
+      <div class="srch-top">
+        <input type="text" class="srch-input" id="srchInput" placeholder="輸入關鍵詞（例：牡丹社、兩稅法、供需、韋達、浮力）…" autocomplete="off" />
+        <button type="button" class="search-kbd" id="srchClose" style="cursor:pointer;">Esc</button>
+      </div>
+      <div class="srch-list" id="srchList"></div>
+    </div>
+  </div>
+  <script src="search_index.js"></script>
+  <script id="search-js">
+    (function(){
+      const DATA = window.CAPEXAM_INDEX || [];
+      const backdrop = document.getElementById('srchBackdrop');
+      const input = document.getElementById('srchInput');
+      const list = document.getElementById('srchList');
+      const openBtn = document.getElementById('searchOpenBtn');
+      const closeBtn = document.getElementById('srchClose');
+      let results = [], activeIdx = 0;
+
+      function openSearch() {
+        backdrop.classList.add('open');
+        input.focus();
+        render(input.value);
+      }
+      function closeSearch() {
+        backdrop.classList.remove('open');
+      }
+      function esc(s) {
+        return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+      function render(raw) {
+        const q = (raw || '').trim().toLowerCase();
+        if (!q) {
+          results = DATA.slice(0, 12);
+        } else {
+          results = DATA.filter(d =>
+            d.t.toLowerCase().includes(q) || d.k.toLowerCase().includes(q) || d.u.toLowerCase().includes(q)
+          ).slice(0, 24);
+        }
+        activeIdx = 0;
+        if (!results.length) {
+          list.innerHTML = '<div class="srch-empty">找不到符合「' + esc(raw) + '」的單元或關鍵詞。</div>';
+          return;
+        }
+        list.innerHTML = results.map((r, i) =>
+          '<a class="srch-item' + (i === 0 ? ' active' : '') + '" href="' + esc(r.u) + '">' +
+          '<div class="srch-title">' + esc(r.t) + '</div>' +
+          '<div class="srch-sub">' + esc(r.k.slice(0, 90)) + '</div></a>'
+        ).join('');
+      }
+      function setActive(next) {
+        const els = list.querySelectorAll('.srch-item');
+        if (!els.length) return;
+        activeIdx = (next + els.length) % els.length;
+        els.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+        els[activeIdx].scrollIntoView({ block: 'nearest' });
+      }
+      if (openBtn) openBtn.addEventListener('click', openSearch);
+      if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+      backdrop.addEventListener('click', e => { if (e.target === backdrop) closeSearch(); });
+      input.addEventListener('input', e => render(e.target.value));
+      input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+        else if (e.key === 'Enter') {
+          const el = list.querySelector('.srch-item.active');
+          if (el) { e.preventDefault(); location.href = el.getAttribute('href'); }
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          backdrop.classList.contains('open') ? closeSearch() : openSearch();
+        } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+          closeSearch();
+        }
+      });
     })();
   </script>
 </body>
