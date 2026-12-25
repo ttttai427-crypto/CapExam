@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・歷史會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・歷史會考 50 題實戰題庫｜含臺灣史（史前至當代）、中國東亞史（先秦至改革開放）與世界史（古文明至冷戰），嚴格核對年份與 108 課綱用語，支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・歷史會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・歷史會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・歷史會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="history_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="history_grade7_8_a_plus.html">進階 A++</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="tw1">史前／荷西鄭氏（6）</button>
+        <button type="button" class="chip" data-cat="tw2">清領臺灣（7）</button>
+        <button type="button" class="chip" data-cat="tw3">日治與戰後當代（9）</button>
+        <button type="button" class="chip" data-cat="cn1">先秦至隋唐（8）</button>
+        <button type="button" class="chip" data-cat="cn2">宋元明清（7）</button>
+        <button type="button" class="chip" data-cat="cn3">晚清至當代（6）</button>
+        <button type="button" class="chip" data-cat="world">世界史（7）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 史前與荷西鄭氏 (6) -->
+      <div class="q-item" data-qid="hi01" data-cat="tw1" data-ans="2">
+        <p class="q-stem"><span class="q-tag">史前臺灣</span>1. 某史前遺址僅出土打製石器、漁獵骨器與用火灰燼，未發現陶器與農耕跡象，此為下列何者？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 大坌坑文化</button>
+          <button type="button" class="q-opt" data-i="1">B. 卑南文化</button>
+          <button type="button" class="q-opt" data-i="2">C. 長濱文化</button>
+          <button type="button" class="q-opt" data-i="3">D. 十三行文化</button>
+        </div>
+        <div class="q-exp">解析：<strong>長濱文化</strong>（臺東長濱）為臺灣已知最早的舊石器時代文化，特色是打製石器、用火與採集漁獵，無農耕與陶器。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi02" data-cat="tw1" data-ans="0">
+        <p class="q-stem"><span class="q-tag">史前臺灣</span>2. 考古學家在新北八里「十三行文化」（約西元前 100–西元 1000 年）出土唐宋銅錢與玻璃珠，這最能證明什麼？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 臺灣早於漢人大規模入墾前已有跨海交易</button>
+          <button type="button" class="q-opt" data-i="1">B. 元朝已正式統治臺灣本島</button>
+          <button type="button" class="q-opt" data-i="2">C. 十三行時期尚未發明任何煉鐵技術</button>
+          <button type="button" class="q-opt" data-i="3">D. 臺灣史前原住民已普遍使用漢字</button>
+        </div>
+        <div class="q-exp">解析：<strong>臺灣早於漢人大規模入墾前已有跨海交易</strong>；十三行屬金屬器時代（已會煉鐵），出土外來銅錢玻璃珠證實連通東亞貿易網。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi03" data-cat="tw1" data-ans="1">
+        <p class="q-stem"><span class="q-tag">原住民族</span>3. 關於臺灣原住民族社會組織，下列配對與繼承規則何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 阿美族、卑南族＝母系（女性包辦所有部落公事）</button>
+          <button type="button" class="q-opt" data-i="1">B. 排灣族（長嗣繼承）、魯凱族（長男繼承）＝貴族平民階層</button>
+          <button type="button" class="q-opt" data-i="2">C. 布農族、泰雅族＝母系社會</button>
+          <button type="button" class="q-opt" data-i="3">D. 排灣族、魯凱族＝無階層平等社會</button>
+        </div>
+        <div class="q-exp">解析：<strong>排灣族（長嗣繼承）、魯凱族（長男繼承）＝貴族平民階層</strong>；阿美卑南為母系（但公共事務與軍事常由男子或年齡階級負責），布農泰雅為父系。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi04" data-cat="tw1" data-ans="3">
+        <p class="q-stem"><span class="q-tag">荷西時期</span>4. 荷蘭傳教士在臺南一帶以羅馬字母拼寫西拉雅族語言，形成何種文字並沿用至清領時期？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 甲骨文</button>
+          <button type="button" class="q-opt" data-i="1">B. 假名</button>
+          <button type="button" class="q-opt" data-i="2">C. 諺文</button>
+          <button type="button" class="q-opt" data-i="3">D. 新港文字</button>
+        </div>
+        <div class="q-exp">解析：<strong>新港文字</strong>用於傳教與簽訂土地契約（「番仔契」沿用至清領時期）；西班牙則在北部（1626–1642）傳天主教。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi05" data-cat="tw1" data-ans="0">
+        <p class="q-stem"><span class="q-tag">荷西時期</span>5. 元朝設立「澎湖巡檢司」與 1642 年荷蘭勢力獨占臺灣，兩者最常見的考試區辨為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 澎湖巡檢司僅管澎湖，不含臺灣本島</button>
+          <button type="button" class="q-opt" data-i="1">B. 澎湖巡檢司直接管轄臺中大肚王國</button>
+          <button type="button" class="q-opt" data-i="2">C. 1642 年是西班牙驅逐荷蘭人</button>
+          <button type="button" class="q-opt" data-i="3">D. 鄭成功在 1642 年登陸臺南</button>
+        </div>
+        <div class="q-exp">解析：高頻陷阱：<strong>澎湖巡檢司僅管澎湖，不含臺灣本島</strong>；1642 年則是荷蘭驅逐北部的西班牙人（1661 年鄭成功才攻荷）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi06" data-cat="tw1" data-ans="2">
+        <p class="q-stem"><span class="q-tag">鄭氏時期</span>6. 1661 年鄭成功攻下荷蘭據點後設立「承天府」，鄭經與陳永華在臺推動的核心政策為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 廢除孔廟與科舉制度</button>
+          <button type="button" class="q-opt" data-i="1">B. 全面實施皇民化運動</button>
+          <button type="button" class="q-opt" data-i="2">C. 軍屯（寓兵於農）、建孔廟與引進科舉</button>
+          <button type="button" class="q-opt" data-i="3">D. 開放安平、打狗等四個通商口岸</button>
+        </div>
+        <div class="q-exp">解析：鄭氏面臨清廷遷界封鎖，採<strong>軍屯（寓兵於農）、建孔廟與引進科舉</strong>，解決糧食與文教需求；1683 年鄭克塽降清。</div>
+      </div>
+
+      <!-- 2. 清領臺灣 (7) -->
+      <div class="q-item" data-qid="hi07" data-cat="tw2" data-ans="1">
+        <p class="q-stem"><span class="q-tag">清領前期</span>7. 清初採「渡臺禁令」嚴禁漢人攜帶家眷，這項政策間接導致臺灣社會出現哪一特殊現象？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 臺灣女性人口遠高於男性</button>
+          <button type="button" class="q-opt" data-i="1">B. 單身無業游民「羅漢腳」眾多，治安動盪</button>
+          <button type="button" class="q-opt" data-i="2">C. 全臺立即改設為臺灣省</button>
+          <button type="button" class="q-opt" data-i="3">D. 茶與樟腦成為最大出口品</button>
+        </div>
+        <div class="q-exp">解析：禁攜家眷導致性別比失衡、<strong>單身無業游民「羅漢腳」眾多，治安動盪</strong>，常成為民變與分類械鬥的參與者。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi08" data-cat="tw2" data-ans="3">
+        <p class="q-stem"><span class="q-tag">清領民變</span>8. 下列清領臺灣三大民變，依發生時間先後排序何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 戴潮春 → 林爽文 → 朱一貴</button>
+          <button type="button" class="q-opt" data-i="1">B. 林爽文 → 朱一貴 → 戴潮春</button>
+          <button type="button" class="q-opt" data-i="2">C. 戴潮春 → 朱一貴 → 林爽文</button>
+          <button type="button" class="q-opt" data-i="3">D. 朱一貴（1721）→ 林爽文（1786）→ 戴潮春（1862）</button>
+        </div>
+        <div class="q-exp">解析：清代民變順序：<strong>朱一貴（1721）→ 林爽文（1786）→ 戴潮春（1862）</strong>（戴潮春歷時最久，正值開港前後）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi09" data-cat="tw2" data-ans="0">
+        <p class="q-stem"><span class="q-tag">清領經濟</span>9. 清領前期臺灣商業繁盛，俗稱「一府二鹿三艋舺」，這三個港口由南到北分別對應現今哪裡？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 臺南、彰化鹿港、臺北萬華</button>
+          <button type="button" class="q-opt" data-i="1">B. 高雄、臺中、基隆</button>
+          <button type="button" class="q-opt" data-i="2">C. 屏東、雲林、宜蘭</button>
+          <button type="button" class="q-opt" data-i="3">D. 嘉義、新竹、淡水</button>
+        </div>
+        <div class="q-exp">解析：一府＝<strong>臺南</strong>（臺灣府）、二鹿＝<strong>彰化鹿港</strong>、三艋舺＝<strong>臺北萬華</strong>，反映漢人開發「由南往北」推進。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi10" data-cat="tw2" data-ans="2">
+        <p class="q-stem"><span class="q-tag">開港通商</span>10. 1858／1860 年簽約、1862–64 年實際開港後，臺灣出口主力商品與經濟重心變化為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 主力改為稻米與鹿皮；重心移往南部</button>
+          <button type="button" class="q-opt" data-i="1">B. 主力改為電子與紡織；重心移往東部</button>
+          <button type="button" class="q-opt" data-i="2">C. 主力為茶、糖、樟腦；經濟重心由南轉北</button>
+          <button type="button" class="q-opt" data-i="3">D. 停止一切對外貿易</button>
+        </div>
+        <div class="q-exp">解析：開港後出口<strong>主力為茶、糖、樟腦</strong>，因茶與樟腦主產於中北部山區，促成大稻埕興起、<strong>經濟重心由南轉北</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi11" data-cat="tw2" data-ans="1">
+        <p class="q-stem"><span class="q-tag">清領治理</span>11. 1874 年哪一個事件直接迫使清廷放棄「防臺而治臺」消極態度，派沈葆楨來臺廢除渡臺禁令？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 霧社事件</button>
+          <button type="button" class="q-opt" data-i="1">B. 牡丹社事件</button>
+          <button type="button" class="q-opt" data-i="2">C. 噍吧哖事件</button>
+          <button type="button" class="q-opt" data-i="3">D. 郭懷一事件</button>
+        </div>
+        <div class="q-exp">解析：1874 年日本出兵屏東恆春引發<strong>牡丹社事件</strong>，清廷驚覺臺灣海防重要，遂派沈葆楨開山撫番、建億載金城並廢禁令。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi12" data-cat="tw2" data-ans="3">
+        <p class="q-stem"><span class="q-tag">清領治理</span>12. 關於「沈葆楨」與「劉銘傳」的比較，下列何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 沈葆楨是 1885 建省後的首任巡撫</button>
+          <button type="button" class="q-opt" data-i="1">B. 劉銘傳在 1874 牡丹社事件後來臺建億載金城</button>
+          <button type="button" class="q-opt" data-i="2">C. 兩位都是日治時期的臺灣總督</button>
+          <button type="button" class="q-opt" data-i="3">D. 沈為欽差大臣（非巡撫）；劉為 1885 建省首任巡撫</button>
+        </div>
+        <div class="q-exp">解析：超高頻混淆：<strong>沈為欽差大臣（1874，非巡撫）</strong>；<strong>劉為 1885 建省首任巡撫</strong>，推動基隆—新竹鐵路、郵電與學堂。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi13" data-cat="tw2" data-ans="0">
+        <p class="q-stem"><span class="q-tag">清領認同</span>13. 清領後期臺灣漢人祭祀對象由原鄉的「唐山祖」轉向來臺開墾的「開臺祖」，反映出何種變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 在地土著化認同逐漸成形</button>
+          <button type="button" class="q-opt" data-i="1">B. 全面放棄祖先祭祀習俗</button>
+          <button type="button" class="q-opt" data-i="2">C. 大量移民返回中國大陸</button>
+          <button type="button" class="q-opt" data-i="3">D. 日本已開始推行皇民化運動</button>
+        </div>
+        <div class="q-exp">解析：由「唐山祖」轉為「開臺祖」與地方公廟興建，象徵漢人定居深耕、<strong>在地土著化認同逐漸成形</strong>。</div>
+      </div>
+
+      <!-- 3. 日治與戰後當代臺灣 (9) -->
+      <div class="q-item" data-qid="hi14" data-cat="tw3" data-ans="2">
+        <p class="q-stem"><span class="q-tag">日治前期</span>14. 1895 年《馬關條約》割臺後，日本授予臺灣總督集行政、立法、司法與軍事大權於一身的法源為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 臨時條款</button>
+          <button type="button" class="q-opt" data-i="1">B. 臺灣關係法</button>
+          <button type="button" class="q-opt" data-i="2">C. 六三法</button>
+          <button type="button" class="q-opt" data-i="3">D. 動員戡亂條例</button>
+        </div>
+        <div class="q-exp">解析：1896 年日本通過<strong>六三法</strong>，授權臺灣總督得發布具有法律效力之律令，搭配警察保甲嚴密統治。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi15" data-cat="tw3" data-ans="1">
+        <p class="q-stem"><span class="q-tag">日治抗日</span>15. 日治時期哪一場事件是「最後一次大型漢人武裝抗日」，此後抗日重心轉向非武裝文化與政治運動？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1930 霧社事件</button>
+          <button type="button" class="q-opt" data-i="1">B. 1915 噍吧哖事件（西來庵事件）</button>
+          <button type="button" class="q-opt" data-i="2">C. 1895 臺灣民主國</button>
+          <button type="button" class="q-opt" data-i="3">D. 1947 二二八事件</button>
+        </div>
+        <div class="q-exp">解析：<strong>1915 噍吧哖事件（西來庵事件）</strong>後，漢人武裝抗日告一段落，轉向 1921 臺灣文化協會、1927 臺灣民眾黨等合法抗爭；霧社事件則是原住民賽德克族抗日。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi16" data-cat="tw3" data-ans="0">
+        <p class="q-stem"><span class="q-tag">日治中期</span>16. 1919 年起總督府改採「內地延長主義」，此時期經濟上最著名的建設與矛盾為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 嘉南大圳與蓬萊米；糖米相剋問題</button>
+          <button type="button" class="q-opt" data-i="1">B. 1908 縱貫鐵路全線通車；專賣制度開辦</button>
+          <button type="button" class="q-opt" data-i="2">C. 十大建設與竹科成立</button>
+          <button type="button" class="q-opt" data-i="3">D. 加工出口區與九年國教</button>
+        </div>
+        <div class="q-exp">解析：日治中期興建<strong>嘉南大圳</strong>推廣<strong>蓬萊米</strong>，因稻米利潤高使農民減少種蔗，引發日資新式糖廠缺原料的<strong>糖米相剋問題</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi17" data-cat="tw3" data-ans="3">
+        <p class="q-stem"><span class="q-tag">日治後期</span>17. 1937 年中日開戰後，總督府為動員臺灣人配合戰爭而推動的政策為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 渡臺禁令</button>
+          <button type="button" class="q-opt" data-i="1">B. 無方針主義</button>
+          <button type="button" class="q-opt" data-i="2">C. 耕者有其田</button>
+          <button type="button" class="q-opt" data-i="3">D. 皇民化運動</button>
+        </div>
+        <div class="q-exp">解析：<strong>皇民化運動</strong>包含改日本姓、參拜神社、說國語（日語）、禁漢文報紙，並動員志願兵與徵兵。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi18" data-cat="tw3" data-ans="2">
+        <p class="q-stem"><span class="q-tag">戰後臺灣</span>18. 1950 年韓戰爆發對臺灣的政治安全與經濟造成哪一項重大影響？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 美國立刻與中華民國斷交</button>
+          <button type="button" class="q-opt" data-i="1">B. 臺灣立刻退出聯合國</button>
+          <button type="button" class="q-opt" data-i="2">C. 美國協防臺海並啟動美援（1951–1965）</button>
+          <button type="button" class="q-opt" data-i="3">D. 臺灣立即宣告解嚴</button>
+        </div>
+        <div class="q-exp">解析：韓戰爆發後冷戰升級，<strong>美國協防臺海並啟動美援（1951–1965）</strong>，1954 年更簽署《中美共同防禦條約》。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi19" data-cat="tw3" data-ans="1">
+        <p class="q-stem"><span class="q-tag">戰後經濟</span>19. 臺灣戰後經濟發展的正確演變順序為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 竹科電子 → 十大建設 → 加工出口區 → 農產糖米</button>
+          <button type="button" class="q-opt" data-i="1">B. 農產糖米 → 1966 加工出口區 → 1973–74 十大建設 → 1980 竹科</button>
+          <button type="button" class="q-opt" data-i="2">C. 十大建設 → 農產糖米 → 竹科 → 加工出口區</button>
+          <button type="button" class="q-opt" data-i="3">D. 1966 加工出口區 → 農產糖米 → 十大建設 → 竹科</button>
+        </div>
+        <div class="q-exp">解析：出口結構轉型順序：<strong>農產糖米 → 1966 加工出口區 → 1973–74 十大建設 → 1980 竹科</strong>（從勞力密集走向資本與技術密集）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi20" data-cat="tw3" data-ans="0">
+        <p class="q-stem"><span class="q-tag">民主化進程</span>20. 關於臺灣解嚴前後的言論與政治開放年份，下列哪一組配對完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1987 解嚴、1988 解除報禁、1989 解除黨禁（人團法）</button>
+          <button type="button" class="q-opt" data-i="1">B. 1987 解嚴並同年解除報禁與黨禁</button>
+          <button type="button" class="q-opt" data-i="2">C. 1996 解除報禁、2000 首次總統直選</button>
+          <button type="button" class="q-opt" data-i="3">D. 1979 解嚴、1987 美麗島事件</button>
+        </div>
+        <div class="q-exp">解析：正確年份為 <strong>1987 解嚴、1988 解除報禁、1989 解除黨禁（人團法）</strong>；1996 總統直選、2000 首次政黨輪替。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi21" data-cat="tw3" data-ans="3">
+        <p class="q-stem"><span class="q-tag">兩岸開放</span>21. 關於臺灣與中國大陸開放互動的里程碑，下列哪一組年份與範圍「完全正確」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1992 辜汪會談（新加坡）</button>
+          <button type="button" class="q-opt" data-i="1">B. 2001 小三通（含金門、馬祖與澎湖）</button>
+          <button type="button" class="q-opt" data-i="2">C. 2001 臺灣本島全面直航大三通</button>
+          <button type="button" class="q-opt" data-i="3">D. 1993 辜汪會談；2001 小三通（金門、馬祖⇄福建）；2008 大三通</button>
+        </div>
+        <div class="q-exp">解析：精準年份：1992 為香港會談，<strong>1993 辜汪會談</strong>才於新加坡舉行；<strong>2001 小三通（金門、馬祖⇄福建）</strong>，澎湖直到 2008 年才納入，同年開啟<strong>大三通</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi22" data-cat="tw3" data-ans="2">
+        <p class="q-stem"><span class="q-tag">多元與人權</span>22. 臺灣原住民族權益保障的各項重要里程碑，下列年份配對何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1996 同時設立原民會與通過《原住民族基本法》</button>
+          <button type="button" class="q-opt" data-i="1">B. 1987 憲法正名原住民</button>
+          <button type="button" class="q-opt" data-i="2">C. 1994 憲法正名原住民、1996 原民會、2005 原住民族基本法</button>
+          <button type="button" class="q-opt" data-i="3">D. 2002 原民會、1996 WTO 入會</button>
+        </div>
+        <div class="q-exp">解析：正確時間軸：<strong>1994 憲法正名原住民、1996 原民會、2005 原住民族基本法</strong>（2002 為加入 WTO）。</div>
+      </div>
+
+      <!-- 4. 先秦至隋唐 (8) -->
+      <div class="q-item" data-qid="hi23" data-cat="cn1" data-ans="1">
+        <p class="q-stem"><span class="q-tag">先秦</span>23. 目前公認中國「最早的成熟文字」與信史時代起點為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 夏朝二里頭銘文</button>
+          <button type="button" class="q-opt" data-i="1">B. 商朝殷墟甲骨文</button>
+          <button type="button" class="q-opt" data-i="2">C. 秦朝小篆</button>
+          <button type="button" class="q-opt" data-i="3">D. 漢朝隸書</button>
+        </div>
+        <div class="q-exp">解析：<strong>商朝殷墟甲骨文</strong>（河南安陽）記錄王室占卜與世系，是目前公認最早的成熟文字與信史起點。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi24" data-cat="cn1" data-ans="0">
+        <p class="q-stem"><span class="q-tag">西周制度</span>24. 西周維繫統治秩序的「宗法制度」，其最核心的繼承原則為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 嫡長子繼承制</button>
+          <button type="button" class="q-opt" data-i="1">B. 公開科舉考試</button>
+          <button type="button" class="q-opt" data-i="2">C. 地方軍功推舉</button>
+          <button type="button" class="q-opt" data-i="3">D. 抽籤輪流執政</button>
+        </div>
+        <div class="q-exp">解析：西周採<strong>嫡長子繼承制</strong>（正妻所生長子）分配權位與血緣尊卑，搭配封建制度統治天下。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi25" data-cat="cn1" data-ans="3">
+        <p class="q-stem"><span class="q-tag">春秋戰國</span>25. 哪一學派提倡「兼愛、非攻、節用尚賢」，反對貴族兼併戰爭？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 儒家（孔子）</button>
+          <button type="button" class="q-opt" data-i="1">B. 道家（老子）</button>
+          <button type="button" class="q-opt" data-i="2">C. 法家（韓非）</button>
+          <button type="button" class="q-opt" data-i="3">D. 墨家（墨子）</button>
+        </div>
+        <div class="q-exp">解析：<strong>墨家（墨子）</strong>主張平等互愛與反對侵略戰爭；儒家講仁禮、道家講無為、法家講嚴法集權。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi26" data-cat="cn1" data-ans="2">
+        <p class="q-stem"><span class="q-tag">秦漢</span>26. 西元前 221 年秦始皇統一中國後，以哪一項地方制度取代世襲封建，奠定後世中央集權基礎？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 封建制度</button>
+          <button type="button" class="q-opt" data-i="1">B. 行省制度</button>
+          <button type="button" class="q-opt" data-i="2">C. 郡縣制</button>
+          <button type="button" class="q-opt" data-i="3">D. 九品官人法</button>
+        </div>
+        <div class="q-exp">解析：<strong>郡縣制</strong>長官由皇帝直接任免（流官、不可世襲）；行省制始於元朝。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi27" data-cat="cn1" data-ans="0">
+        <p class="q-stem"><span class="q-tag">兩漢科技</span>27. 關於中國古代「造紙術」的敘述，下列何者最符合史實與 108 課綱？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 西漢已有早期紙，東漢蔡倫改進造紙術降低成本</button>
+          <button type="button" class="q-opt" data-i="1">B. 東漢蔡倫從零發明世界第一張紙</button>
+          <button type="button" class="q-opt" data-i="2">C. 造紙術直到明代才出現</button>
+          <button type="button" class="q-opt" data-i="3">D. 商朝甲骨文刻在蔡倫紙上</button>
+        </div>
+        <div class="q-exp">解析：考古證實<strong>西漢已有早期紙，東漢蔡倫改進造紙術降低成本</strong>（西元 105 年），促成知識傳播與書籍普及。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi28" data-cat="cn1" data-ans="1">
+        <p class="q-stem"><span class="q-tag">魏晉隋唐</span>28. 魏晉南北朝的「九品官人法」造成世族壟斷仕途，哪一個朝代創立「科舉制」打破門第限制？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 漢朝</button>
+          <button type="button" class="q-opt" data-i="1">B. 隋朝</button>
+          <button type="button" class="q-opt" data-i="2">C. 元朝</button>
+          <button type="button" class="q-opt" data-i="3">D. 清朝</button>
+        </div>
+        <div class="q-exp">解析：<strong>隋朝</strong>創立科舉制、開鑿大運河；唐宋發揚光大，直至 1905 年清末庚子新政廢除。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi29" data-cat="cn1" data-ans="3">
+        <p class="q-stem"><span class="q-tag">唐朝對外</span>29. 西元 751 年哪一場戰役促使中國的「造紙術」經由阿拉伯世界西傳至歐洲？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 755 安史之亂</button>
+          <button type="button" class="q-opt" data-i="1">B. 1127 靖康之禍</button>
+          <button type="button" class="q-opt" data-i="2">C. 1894 甲午戰爭</button>
+          <button type="button" class="q-opt" data-i="3">D. 751 怛羅斯之役</button>
+        </div>
+        <div class="q-exp">解析：唐與大食（阿拉伯）於中亞交戰的 <strong>751 怛羅斯之役</strong>，戰俘工匠促成造紙術西傳；4 年後的 <strong>755 安史之亂</strong>則使唐朝由盛轉衰。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi30" data-cat="cn1" data-ans="2">
+        <p class="q-stem"><span class="q-tag">東亞文化圈</span>30. 唐朝時期，日本受到「東亞文化圈」深遠影響而推動哪一項全面學習唐制的改革？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 明治維新</button>
+          <button type="button" class="q-opt" data-i="1">B. 黑船開港</button>
+          <button type="button" class="q-opt" data-i="2">C. 大化革新（西元 645 年）</button>
+          <button type="button" class="q-opt" data-i="3">D. 皇民化運動</button>
+        </div>
+        <div class="q-exp">解析：日本 645 年推動<strong>大化革新</strong>，學習唐朝律令與制度，後發展出假名文字；明治維新則是 1868 年西化改革。</div>
+      </div>
+
+      <!-- 5. 宋元明清 (7) -->
+      <div class="q-item" data-qid="hi31" data-cat="cn2" data-ans="0">
+        <p class="q-stem"><span class="q-tag">兩宋並立</span>31. 關於北宋與南宋各自面臨的外族並立格局，下列何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 北宋對遼、西夏；1127 靖康後南宋對金、西夏</button>
+          <button type="button" class="q-opt" data-i="1">B. 北宋對清、南宋對元</button>
+          <button type="button" class="q-opt" data-i="2">C. 兩宋皆未與任何政權並立</button>
+          <button type="button" class="q-opt" data-i="3">D. 北宋都城在臨安、南宋遷往開封</button>
+        </div>
+        <div class="q-exp">解析：<strong>北宋對遼、西夏；1127 靖康後南宋對金、西夏</strong>，都城則由開封南遷至臨安（杭州）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi32" data-cat="cn2" data-ans="1">
+        <p class="q-stem"><span class="q-tag">兩宋經濟</span>32. 中國經濟重心南移在哪一個朝代「完全完成」，且四川出現世界最早紙幣？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 唐朝</button>
+          <button type="button" class="q-opt" data-i="1">B. 宋朝</button>
+          <button type="button" class="q-opt" data-i="2">C. 秦朝</button>
+          <button type="button" class="q-opt" data-i="3">D. 隋朝</button>
+        </div>
+        <div class="q-exp">解析：<strong>宋朝</strong>出現「蘇湖熟，天下足」標誌經濟南移完成，北宋四川亦出現世界最早紙幣（交子）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi33" data-cat="cn2" data-ans="3">
+        <p class="q-stem"><span class="q-tag">元朝</span>33. 關於元朝統治的「行省制」與「四等人制」，依 108 課綱觀點何者最正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 行省制是秦始皇發明的</button>
+          <button type="button" class="q-opt" data-i="1">B. 四等人制是嚴格成文法條，毫無例外</button>
+          <button type="button" class="q-opt" data-i="2">C. 元朝切斷了歐亞所有驛站貿易</button>
+          <button type="button" class="q-opt" data-i="3">D. 元朝首創行省制；近年史學認為「四等人制」過度簡化，非嚴格成文法條</button>
+        </div>
+        <div class="q-exp">解析：<strong>元朝首創行省制；近年史學認為「四等人制」過度簡化，非嚴格成文法條</strong>，且驛站暢通促進三大發明西傳。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi34" data-cat="cn2" data-ans="2">
+        <p class="q-stem"><span class="q-tag">明朝</span>34. 1405 年明代「鄭和下西洋」與 15–16 世紀「歐洲大航海」相比，主要目的有何差異？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 鄭和旨在建立全球殖民地</button>
+          <button type="button" class="q-opt" data-i="1">B. 歐洲只為宣揚國威、不計貿易利潤</button>
+          <button type="button" class="q-opt" data-i="2">C. 鄭和重宣揚國威朝貢；歐洲重尋找商路與殖民掠奪</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩者皆橫渡太平洋抵達美洲</button>
+        </div>
+        <div class="q-exp">解析：<strong>鄭和重宣揚國威朝貢；歐洲重尋找商路與殖民掠奪</strong>，兩者動機與歷史後果截然不同。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi35" data-cat="cn2" data-ans="0">
+        <p class="q-stem"><span class="q-tag">明朝經濟</span>35. 明代推行「一條鞭法」統一折算白銀繳稅，最關鍵的全球背景為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 美洲與日本白銀大量流入中國</button>
+          <button type="button" class="q-opt" data-i="1">B. 清廷推行攤丁入畝</button>
+          <button type="button" class="q-opt" data-i="2">C. 宋代交子大量印製</button>
+          <button type="button" class="q-opt" data-i="3">D. 鄭成功開墾臺南</button>
+        </div>
+        <div class="q-exp">解析：地理大發現後<strong>美洲與日本白銀大量流入中國</strong>，形成白銀經濟，支撐一條鞭法折銀納稅。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi36" data-cat="cn2" data-ans="1">
+        <p class="q-stem"><span class="q-tag">明代海患</span>36. 明代實施「海禁」反倒促成沿海走私武裝「倭寇」猖獗，朝廷曾派哪一位名將平定？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 施琅</button>
+          <button type="button" class="q-opt" data-i="1">B. 戚繼光</button>
+          <button type="button" class="q-opt" data-i="2">C. 曾國藩</button>
+          <button type="button" class="q-opt" data-i="3">D. 鄭和</button>
+        </div>
+        <div class="q-exp">解析：明代嘉靖年間由<strong>戚繼光</strong>組練軍隊平定東南沿海倭寇；施琅則是清初攻臺將領。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi37" data-cat="cn2" data-ans="3">
+        <p class="q-stem"><span class="q-tag">清代盛世</span>37. 清朝人口突破四億，主要是結合「哪兩項」制度與作物因素？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 遷界令＋小麥</button>
+          <button type="button" class="q-opt" data-i="1">B. 軍機處＋茶葉</button>
+          <button type="button" class="q-opt" data-i="2">C. 廣州十三行＋絲綢</button>
+          <button type="button" class="q-opt" data-i="3">D. 攤丁入畝（地丁銀）＋美洲高產作物（番薯玉米）</button>
+        </div>
+        <div class="q-exp">解析：<strong>攤丁入畝（地丁銀）</strong>免除隱瞞人丁誘因，搭配<strong>美洲高產作物（番薯玉米）</strong>擴耕養活大量人口，使清代人口破四億。</div>
+      </div>
+
+      <!-- 6. 晚清至當代中國東亞 (6) -->
+      <div class="q-item" data-qid="hi38" data-cat="cn3" data-ans="0">
+        <p class="q-stem"><span class="q-tag">鴉片戰爭</span>38. 1839 年哪一位欽差大臣執行「虎門銷煙」，間接引爆鴉片戰爭與《南京條約》？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 林則徐</button>
+          <button type="button" class="q-opt" data-i="1">B. 劉銘傳</button>
+          <button type="button" class="q-opt" data-i="2">C. 沈葆楨</button>
+          <button type="button" class="q-opt" data-i="3">D. 康有為</button>
+        </div>
+        <div class="q-exp">解析：<strong>林則徐</strong>在廣東執行虎門銷煙，1840–42 鴉片戰爭敗戰後簽署《南京條約》（割香港島、東南五口通商）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi39" data-cat="cn3" data-ans="2">
+        <p class="q-stem"><span class="q-tag">晚清轉折</span>39. 1851–64 年太平天國之亂對晚清政治權力結構最關鍵的影響為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 清廷立即廢除科舉制</button>
+          <button type="button" class="q-opt" data-i="1">B. 滿人中央集權達到歷史頂峰</button>
+          <button type="button" class="q-opt" data-i="2">C. 湘軍等漢人地方督撫勢力崛起</button>
+          <button type="button" class="q-opt" data-i="3">D. 臺灣在當年宣布獨立</button>
+        </div>
+        <div class="q-exp">解析：清廷仰賴地方湘軍平亂，造成<strong>湘軍等漢人地方督撫勢力崛起</strong>，進而主導 1861 自強運動與日後東南互保。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi40" data-cat="cn3" data-ans="1">
+        <p class="q-stem"><span class="q-tag">中日對照</span>40. 1861 年清朝「自強運動」與 1868 年日本「明治維新」相比，改革成效差異的主因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 清朝全面改採君主立憲</button>
+          <button type="button" class="q-opt" data-i="1">B. 清朝只改器物軍事，日本全面改革政經教育制度</button>
+          <button type="button" class="q-opt" data-i="2">C. 日本完全拒絕學習西方技術</button>
+          <button type="button" class="q-opt" data-i="3">D. 清朝在 1894–95 甲午戰爭大勝日本</button>
+        </div>
+        <div class="q-exp">解析：<strong>清朝只改器物軍事，日本全面改革政經教育制度</strong>，導致 1894–95 甲午戰敗，宣告自強運動破產、東亞朝貢體系瓦解。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi41" data-cat="cn3" data-ans="3">
+        <p class="q-stem"><span class="q-tag">民初運動</span>41. 1915 年「新文化運動」與 1919 年「五四運動」最大的差別為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 兩者都是對日本發動武裝戰爭</button>
+          <button type="button" class="q-opt" data-i="1">B. 新文化運動起因於巴黎和會山東問題</button>
+          <button type="button" class="q-opt" data-i="2">C. 五四運動提倡恢復君主帝制</button>
+          <button type="button" class="q-opt" data-i="3">D. 新文化為思想文化改造（白話文）；五四起因於山東問題愛國抗爭</button>
+        </div>
+        <div class="q-exp">解析：<strong>新文化為思想文化改造（白話文，如陳獨秀、胡適）</strong>；<strong>五四起因於山東問題愛國抗爭</strong>（1919 巴黎和會）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi42" data-cat="cn3" data-ans="0">
+        <p class="q-stem"><span class="q-tag">戰後條約</span>42. 二戰末期至戰後初期，下列哪一組文件／條約依序影響戰後臺灣國際地位？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1943 開羅宣言 → 1945 波茨坦公告 → 1951 舊金山和約</button>
+          <button type="button" class="q-opt" data-i="1">B. 1895 馬關條約 → 1943 辛丑和約 → 1951 南京條約</button>
+          <button type="button" class="q-opt" data-i="2">C. 1951 舊金山和約 → 1943 開羅宣言 → 1945 波茨坦公告</button>
+          <button type="button" class="q-opt" data-i="3">D. 1945 舊金山和約 → 1951 開羅宣言 → 1943 波茨坦公告</button>
+        </div>
+        <div class="q-exp">解析：正確時間順序為 <strong>1943 開羅宣言 → 1945 波茨坦公告 → 1951 舊金山和約</strong>（日本在舊金山和約放棄臺澎主權）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi43" data-cat="cn3" data-ans="2">
+        <p class="q-stem"><span class="q-tag">當代中國</span>43. 1978 年鄧小平推動「改革開放」設立經濟特區，主要扭轉先前哪兩項政策造成的經濟停滯？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 自強運動與戊戌變法</button>
+          <button type="button" class="q-opt" data-i="1">B. 庚子新政與黃金十年</button>
+          <button type="button" class="q-opt" data-i="2">C. 大躍進（人民公社）與文化大革命</button>
+          <button type="button" class="q-opt" data-i="3">D. 一條鞭法與攤丁入畝</button>
+        </div>
+        <div class="q-exp">解析：1958 <strong>大躍進（人民公社）</strong>與 1966–76 <strong>文化大革命</strong>重創中國經濟與社會，成為 1978 年轉向市場開放的主因。</div>
+      </div>
+
+      <!-- 7. 世界史 (7) -->
+      <div class="q-item" data-qid="hi44" data-cat="world" data-ans="1">
+        <p class="q-stem"><span class="q-tag">上古文明</span>44. 古巴比倫《漢摩拉比法典》以「以牙還牙」著稱，但它的實際執法原則具有哪一項特徵？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 不分階級一律平等</button>
+          <button type="button" class="q-opt" data-i="1">B. 依社會階級同罪不同罰</button>
+          <button type="button" class="q-opt" data-i="2">C. 採用民主投票決定刑罰</button>
+          <button type="button" class="q-opt" data-i="3">D. 刻在竹簡上流傳</button>
+        </div>
+        <div class="q-exp">解析：《漢摩拉比法典》刻於石柱，雖採報復原則，但<strong>依社會階級同罪不同罰</strong>（貴族與奴隸處罰懸殊）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi45" data-cat="world" data-ans="3">
+        <p class="q-stem"><span class="q-tag">古希臘</span>45. 古希臘時期「雅典」與「斯巴達」兩城邦最鮮明的對比為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 兩者都實施全民平等普選（含女性與奴隸）</button>
+          <button type="button" class="q-opt" data-i="1">B. 雅典崇尚軍事訓練、斯巴達重視民主藝術</button>
+          <button type="button" class="q-opt" data-i="2">C. 兩者都位於尼羅河下游</button>
+          <button type="button" class="q-opt" data-i="3">D. 雅典重視民主公民大會；斯巴達重視軍事教育</button>
+        </div>
+        <div class="q-exp">解析：<strong>雅典重視民主公民大會；斯巴達重視軍事教育</strong>（注意：雅典民主僅限成年男性公民，不含女性、外邦人與奴隸）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi46" data-cat="world" data-ans="0">
+        <p class="q-stem"><span class="q-tag">文藝復興</span>46. 14–16 世紀歐洲「文藝復興」的核心精神「人文主義」，強調下列哪一種轉變？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 從「以神為中心」轉為重視人的價值與現世生活</button>
+          <button type="button" class="q-opt" data-i="1">B. 全面恢復中古莊園農奴制度</button>
+          <button type="button" class="q-opt" data-i="2">C. 禁止閱讀一切古希臘羅馬經典</button>
+          <button type="button" class="q-opt" data-i="3">D. 鼓勵盲目服從教會買賣贖罪券</button>
+        </div>
+        <div class="q-exp">解析：文藝復興復興古典文化，<strong>從「以神為中心」轉為重視人的價值與現世生活</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi47" data-cat="world" data-ans="2">
+        <p class="q-stem"><span class="q-tag">啟蒙與革命</span>47. 啟蒙運動提出「行政、立法、司法三權分立」並影響美國獨立憲政的思想家為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 馬丁路德</button>
+          <button type="button" class="q-opt" data-i="1">B. 達爾文</button>
+          <button type="button" class="q-opt" data-i="2">C. 孟德斯鳩</button>
+          <button type="button" class="q-opt" data-i="3">D. 瓦特</button>
+        </div>
+        <div class="q-exp">解析：<strong>孟德斯鳩</strong>提出三權分立互相制衡，深刻影響 1776 <strong>美國獨立</strong>後的憲法設計。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi48" data-cat="world" data-ans="1">
+        <p class="q-stem"><span class="q-tag">工業革命</span>48. 18 世紀末英國「工業革命」與 19 世紀末「新帝國主義」之間的關鍵因果鏈為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 新帝國主義發明蒸汽機才促成工業革命</button>
+          <button type="button" class="q-opt" data-i="1">B. 工業革命急需原料與商品傾銷市場 → 瓜分亞非</button>
+          <button type="button" class="q-opt" data-i="2">C. 工業革命使歐洲放棄所有海外貿易</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩者毫無因果關係</button>
+        </div>
+        <div class="q-exp">解析：會考核心因果鏈：<strong>工業革命急需原料與商品傾銷市場 → 瓜分亞非</strong>，形成 19 世紀末的新帝國主義浪潮。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi49" data-cat="world" data-ans="3">
+        <p class="q-stem"><span class="q-tag">兩次大戰</span>49. 關於「同盟國」在第一次與第二次世界大戰中的身分，下列陷阱判讀何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 兩次大戰的同盟國都是同一批國家</button>
+          <button type="button" class="q-opt" data-i="1">B. 一戰同盟國戰勝、二戰同盟國戰敗</button>
+          <button type="button" class="q-opt" data-i="2">C. 德國在兩次大戰都屬於美國陣營</button>
+          <button type="button" class="q-opt" data-i="3">D. 一戰同盟國（德奧）戰敗；二戰同盟國（英美蘇中）戰勝</button>
+        </div>
+        <div class="q-exp">解析：高頻陷阱：<strong>一戰同盟國（德奧）戰敗；二戰同盟國（英美蘇中）戰勝</strong>（二戰戰敗的是德義日「軸心國」）。</div>
+      </div>
+
+      <div class="q-item" data-qid="hi50" data-cat="world" data-ans="0">
+        <p class="q-stem"><span class="q-tag">冷戰格局</span>50. 二戰後美蘇「冷戰」對峙期間，美國主導與蘇聯主導的軍事同盟分別為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 北約（美國）vs. 華約（蘇聯）</button>
+          <button type="button" class="q-opt" data-i="1">B. 歐盟（美國）vs. 東協（蘇聯）</button>
+          <button type="button" class="q-opt" data-i="2">C. 聯合國（美國）vs. 國際聯盟（蘇聯）</button>
+          <button type="button" class="q-opt" data-i="3">D. 軸心國（美國）vs. 協約國（蘇聯）</button>
+        </div>
+        <div class="q-exp">解析：冷戰兩大軍事集團為<strong>北約（美國）vs. 華約（蘇聯）</strong>，透過柏林圍牆、古巴危機、韓戰與越戰展開角力。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
