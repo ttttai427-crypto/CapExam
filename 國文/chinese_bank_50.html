@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・國文會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・國文會考 50 題實戰題庫｜含形音義與六書、詞性成語謙敬詞、標點修辭、四大句型、文言虛實詞通假、韻散文常識與短篇閱讀理解，支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・國文會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・國文會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-passage { margin:0 0 10px; padding:10px 14px; background:var(--meta); border-left:2px solid var(--line-strong); border-radius:0 6px 6px 0; font-size:0.92em; line-height:1.68; color:var(--fg); }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item, .q-passage { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・國文會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="chinese_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="chinese_grade7_8_a_plus.html">進階 A++</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="char">形音義與六書（8）</button>
+        <button type="button" class="chip" data-cat="idiom">詞性／成語／謙敬詞（8）</button>
+        <button type="button" class="chip" data-cat="rhet">標點與修辭（8）</button>
+        <button type="button" class="chip" data-cat="sent">四大句型（6）</button>
+        <button type="button" class="chip" data-cat="clas">文言虛實詞／通假（8）</button>
+        <button type="button" class="chip" data-cat="lit">韻散文與文學常識（6）</button>
+        <button type="button" class="chip" data-cat="read">短篇閱讀理解（6）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 形音義與六書 (8) -->
+      <div class="q-item" data-qid="zh01" data-cat="char" data-ans="1">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>1. 下列「　」中的字，何者用字完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 再接再「利」</button>
+          <button type="button" class="q-opt" data-i="1">B. 按部就「班」</button>
+          <button type="button" class="q-opt" data-i="2">C. 不遺「餘」例</button>
+          <button type="button" class="q-opt" data-i="3">D. 一「籌」幕展</button>
+        </div>
+        <div class="q-exp">解析：<strong>按部就「班」</strong>正確。「再接再厲」（磨礪）、「不遺餘力」、「一籌莫展」皆有錯別字。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh02" data-cat="char" data-ans="2">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>2. 下列各組「　」中的字音，何者完全相同？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 「模」範／「模」樣</button>
+          <button type="button" class="q-opt" data-i="1">B. 「稱」讚／「稱」心如意</button>
+          <button type="button" class="q-opt" data-i="2">C. 咀「嚼」／「爵」位</button>
+          <button type="button" class="q-opt" data-i="3">D. 供「給」／「給」你</button>
+        </div>
+        <div class="q-exp">解析：<strong>咀「嚼」／「爵」位</strong>兩者皆讀 ㄐㄩㄝˊ。「模」範（ㄇㄛˊ）／「模」樣（ㄇㄨˊ）；「稱」讚（ㄔㄥ）／「稱」心（ㄔㄣˋ）；供「給」（ㄐㄧˇ）／「給」你（ㄍㄟˇ）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh03" data-cat="char" data-ans="0">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>3. 依據漢字「六書」構造，下列哪一個字屬於「形聲」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 湖</button>
+          <button type="button" class="q-opt" data-i="1">B. 日</button>
+          <button type="button" class="q-opt" data-i="2">C. 休</button>
+          <button type="button" class="q-opt" data-i="3">D. 本</button>
+        </div>
+        <div class="q-exp">解析：<strong>湖</strong>左邊「氵」表義（水）、右邊「胡」表音，屬形聲字。「日」為象形、「休」（人依木）為會意、「本」（木下加一指樹根）為指事。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh04" data-cat="char" data-ans="3">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>4. 「人言為信，止戈為武。」這裡的「信」與「武」皆屬於六書中的哪一種造字法？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 象形</button>
+          <button type="button" class="q-opt" data-i="1">B. 指事</button>
+          <button type="button" class="q-opt" data-i="2">C. 形聲</button>
+          <button type="button" class="q-opt" data-i="3">D. 會意</button>
+        </div>
+        <div class="q-exp">解析：<strong>會意</strong>是由兩個以上獨體字合併，兩部分皆表達意義以構成新義（如人＋言＝信、止＋戈＝武）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh05" data-cat="char" data-ans="1">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>5. 下列哪一個字屬於在象形字上加符號以表示抽象位置的「指事」字？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 江</button>
+          <button type="button" class="q-opt" data-i="1">B. 刃</button>
+          <button type="button" class="q-opt" data-i="2">C. 山</button>
+          <button type="button" class="q-opt" data-i="3">D. 明</button>
+        </div>
+        <div class="q-exp">解析：<strong>刃</strong>是在象形字「刀」的鋒口加一點符號，指向刀鋒所在，屬指事字。「江」為形聲、「山」為象形、「明」為會意。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh06" data-cat="char" data-ans="2">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>6. 下列詞語中「　」內的字，何者與「走馬看花」的「走」意思最接近？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 慢慢「走」回家</button>
+          <button type="button" class="q-opt" data-i="1">B. 這條路「走」不通</button>
+          <button type="button" class="q-opt" data-i="2">C. 兩軍交戰，敗者奔「走」</button>
+          <button type="button" class="q-opt" data-i="3">D. 他們「走」了十幾年</button>
+        </div>
+        <div class="q-exp">解析：古漢語「走」指「跑、奔跑」（走馬看花＝騎馬奔跑看花）。<strong>兩軍交戰，敗者奔「走」</strong>中的「走」同樣指奔跑逃逸，其餘多指現代「步行」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh07" data-cat="char" data-ans="0">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>7. 下列成語的用字，何者完全沒有錯別字？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 迫不及待</button>
+          <button type="button" class="q-opt" data-i="1">B. 穿流不息</button>
+          <button type="button" class="q-opt" data-i="2">C. 默守成規</button>
+          <button type="button" class="q-opt" data-i="3">D. 挺而走險</button>
+        </div>
+        <div class="q-exp">解析：<strong>迫不及待</strong>正確。其餘應為「川流不息」（像河川流動）、「墨守成規」（墨子守城）、「鋌而走險」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh08" data-cat="char" data-ans="3">
+        <p class="q-stem"><span class="q-tag">形音義與六書</span>8. 下列「　」中的字，何者為「木」部的漢字？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 「休」息</button>
+          <button type="button" class="q-opt" data-i="1">B. 「淋」雨</button>
+          <button type="button" class="q-opt" data-i="2">C. 「閒」聊</button>
+          <button type="button" class="q-opt" data-i="3">D. 「森」林</button>
+        </div>
+        <div class="q-exp">解析：<strong>「森」林</strong>屬「木」部。「休」屬「人」部、「淋」屬「水」部、「閒」屬「門」部。</div>
+      </div>
+
+      <!-- 2. 詞性／成語褒貶／謙敬詞 (8) -->
+      <div class="q-item" data-qid="zh09" data-cat="idiom" data-ans="1">
+        <p class="q-stem"><span class="q-tag">成語褒貶</span>9. 下列成語的使用，何者最恰當？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 這幅山水畫描繪得「美輪美奐」，令人讚嘆。</button>
+          <button type="button" class="q-opt" data-i="1">B. 雖然準備時間短，他的演講仍「差強人意」，獲得掌聲。</button>
+          <button type="button" class="q-opt" data-i="2">C. 他熱心助人，惡行真是「罄竹難書」。</button>
+          <button type="button" class="q-opt" data-i="3">D. 媽媽燒了一桌好菜，令人「側目而視」。</button>
+        </div>
+        <div class="q-exp">解析：<strong>差強人意</strong>意為「大致還令人滿意」（褒／中性），使用正確。美輪美奐只形容建築物；罄竹難書指罪惡極多（大貶義）；側目而視表畏懼或憤怒斜看。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh10" data-cat="idiom" data-ans="2">
+        <p class="q-stem"><span class="q-tag">成語褒貶</span>10. 老師誇獎小明「青出於藍」，這句話的意思為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 顏色調配不均勻</button>
+          <button type="button" class="q-opt" data-i="1">B. 做事半途而廢</button>
+          <button type="button" class="q-opt" data-i="2">C. 學生或後輩超越老師與前輩</button>
+          <button type="button" class="q-opt" data-i="3">D. 習慣一成不變</button>
+        </div>
+        <div class="q-exp">解析：青色染料取自蓼藍，卻比蓼藍更深，比喻<strong>學生或後輩超越老師與前輩</strong>（出自荀子〈勸學〉）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh11" data-cat="idiom" data-ans="0">
+        <p class="q-stem"><span class="q-tag">謙敬詞</span>11. 下列對話中，謙詞或敬詞使用完全正確的是哪一項？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 歡迎光臨「寒舍」，請隨意就坐。</button>
+          <button type="button" class="q-opt" data-i="1">B. 這是我為您準備的「大作」，請指教。</button>
+          <button type="button" class="q-opt" data-i="2">C. 請問「家父」今年高壽？（問對方父親）</button>
+          <button type="button" class="q-opt" data-i="3">D. 謝謝您來參加「貴校」校慶。（說自己學校）</button>
+        </div>
+        <div class="q-exp">解析：<strong>寒舍</strong>是對自己家的謙稱，用法正確。自己作品應稱「拙作」；問對方父親稱「令尊」；稱自己學校應說「敝校」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh12" data-cat="idiom" data-ans="3">
+        <p class="q-stem"><span class="q-tag">謙敬詞</span>12. 寫信給長輩問候對方身體，下列稱謂何者為「敬詞」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 愚兄</button>
+          <button type="button" class="q-opt" data-i="1">B. 在下</button>
+          <button type="button" class="q-opt" data-i="2">C. 晚輩</button>
+          <button type="button" class="q-opt" data-i="3">D. 鈞鑒</button>
+        </div>
+        <div class="q-exp">解析：<strong>鈞鑒</strong>用於對長輩或尊長的書信提稱語，表恭敬請對方察閱。愚兄、在下、晚輩皆為自稱的謙詞。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh13" data-cat="idiom" data-ans="1">
+        <p class="q-stem"><span class="q-tag">詞性</span>13. 下列「　」中的詞語，何者屬於「副詞」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 「高興」的心情</button>
+          <button type="button" class="q-opt" data-i="1">B. 「悄悄」地離開</button>
+          <button type="button" class="q-opt" data-i="2">C. 一本「字典」</button>
+          <button type="button" class="q-opt" data-i="3">D. 大家「討論」</button>
+        </div>
+        <div class="q-exp">解析：<strong>悄悄</strong>修飾動詞「離開」，屬副詞。「高興」修飾名詞心情為形容詞、「字典」為名詞、「討論」為動詞。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh14" data-cat="idiom" data-ans="2">
+        <p class="q-stem"><span class="q-tag">成語褒貶</span>14. 下列哪一個成語最適合形容「罪惡極多，寫都寫不完」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 功不可沒</button>
+          <button type="button" class="q-opt" data-i="1">B. 膾炙人口</button>
+          <button type="button" class="q-opt" data-i="2">C. 罄竹難書</button>
+          <button type="button" class="q-opt" data-i="3">D. 實事求是</button>
+        </div>
+        <div class="q-exp">解析：<strong>罄竹難書</strong>意為把所有竹簡用盡也寫不完他的罪行（純貶義）。功不可沒、膾炙人口、實事求是皆為褒義詞。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh15" data-cat="idiom" data-ans="0">
+        <p class="q-stem"><span class="q-tag">詞性</span>15. 下列哪一句話中的「花」字作為「動詞」使用？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 他今天「花」了三百元買書。</button>
+          <button type="button" class="q-opt" data-i="1">B. 公園裡的「花」開得很美。</button>
+          <button type="button" class="q-opt" data-i="2">C. 她買了一件「花」洋裝。</button>
+          <button type="button" class="q-opt" data-i="3">D. 桌上插著一束鮮「花」。</button>
+        </div>
+        <div class="q-exp">解析：<strong>花費（了三百元）</strong>是動作，屬動詞。公園裡的「花」、鮮「花」為名詞；「花」洋裝為形容詞（有花紋的）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh16" data-cat="idiom" data-ans="3">
+        <p class="q-stem"><span class="q-tag">成語辨析</span>16. 「這部電影劇情新穎，讓觀眾有______之感。」空格中應填入何者？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 老生常談</button>
+          <button type="button" class="q-opt" data-i="1">B. 拾人牙慧</button>
+          <button type="button" class="q-opt" data-i="2">C. 千篇一律</button>
+          <button type="button" class="q-opt" data-i="3">D. 耳目一新</button>
+        </div>
+        <div class="q-exp">解析：劇情「新穎」對應褒義成語 <strong>耳目一新</strong>（聽見與看見的都覺得新鮮）。其餘三項皆指陳腐無新意。</div>
+      </div>
+
+      <!-- 3. 標點與修辭 (8) -->
+      <div class="q-item" data-qid="zh17" data-cat="rhet" data-ans="2">
+        <p class="q-stem"><span class="q-tag">標點符號</span>17. 依據現行標點符號規範，下列書籍與篇章的標示何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 「紅樓夢」</button>
+          <button type="button" class="q-opt" data-i="1">B. 〈西遊記〉</button>
+          <button type="button" class="q-opt" data-i="2">C. 《論語》〈學而〉</button>
+          <button type="button" class="q-opt" data-i="3">D. 《背影》（單篇散文）</button>
+        </div>
+        <div class="q-exp">解析：書名用雙書名號《》，單篇篇名用單書名號〈〉，故 <strong>《論語》〈學而〉</strong>完全正確。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh18" data-cat="rhet" data-ans="0">
+        <p class="q-stem"><span class="q-tag">標點符號</span>18. 「書架上有小說、散文、漫畫等各類書籍。」這裡的「、」屬於哪種標點？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 頓號（區隔並列詞語）</button>
+          <button type="button" class="q-opt" data-i="1">B. 分號（區隔複句分句）</button>
+          <button type="button" class="q-opt" data-i="2">C. 逗號（句內短暫停頓）</button>
+          <button type="button" class="q-opt" data-i="3">D. 冒號（總起下文）</button>
+        </div>
+        <div class="q-exp">解析：<strong>頓號（區隔並列詞語）</strong>用於並列名詞或短語之間；分號用於層次較大的並列分句間。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh19" data-cat="rhet" data-ans="1">
+        <p class="q-stem"><span class="q-tag">修辭</span>19. 「那輪明月像個害羞的姑娘，躲在雲層後面。」這句話同時運用了哪兩種修辭？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 誇飾、借代</button>
+          <button type="button" class="q-opt" data-i="1">B. 譬喻、轉化（擬人）</button>
+          <button type="button" class="q-opt" data-i="2">C. 排比、設問</button>
+          <button type="button" class="q-opt" data-i="3">D. 映襯、對偶</button>
+        </div>
+        <div class="q-exp">解析：「像個……」是<strong>譬喻</strong>；「害羞」、「躲」把月亮當人寫，是<strong>轉化（擬人）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh20" data-cat="rhet" data-ans="3">
+        <p class="q-stem"><span class="q-tag">修辭</span>20. 「巾幗不讓鬚眉」中，「巾幗」代指女子、「鬚眉」代指男子，這使用了哪一種修辭？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 譬喻</button>
+          <button type="button" class="q-opt" data-i="1">B. 誇飾</button>
+          <button type="button" class="q-opt" data-i="2">C. 映襯</button>
+          <button type="button" class="q-opt" data-i="3">D. 借代</button>
+        </div>
+        <div class="q-exp">解析：不直接說出本體，而借與本體有關聯的頭飾或毛髮替代，稱為<strong>借代</strong>（常見如「干戈」代戰爭）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh21" data-cat="rhet" data-ans="2">
+        <p class="q-stem"><span class="q-tag">修辭</span>21. 「白髮三千丈，緣愁似箇長。」這句詩最明顯的修辭手法為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 借代</button>
+          <button type="button" class="q-opt" data-i="1">B. 排比</button>
+          <button type="button" class="q-opt" data-i="2">C. 誇飾</button>
+          <button type="button" class="q-opt" data-i="3">D. 設問</button>
+        </div>
+        <div class="q-exp">解析：頭髮不可能長到三千丈，故意言過其實以凸顯憂愁之深，屬於<strong>誇飾</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh22" data-cat="rhet" data-ans="0">
+        <p class="q-stem"><span class="q-tag">修辭</span>22. 「朱門酒肉臭，路有凍死骨。」這句詩呈現出富貴與貧窮的強烈反差，屬於哪種修辭？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 映襯</button>
+          <button type="button" class="q-opt" data-i="1">B. 頂真</button>
+          <button type="button" class="q-opt" data-i="2">C. 設問</button>
+          <button type="button" class="q-opt" data-i="3">D. 回文</button>
+        </div>
+        <div class="q-exp">解析：把兩種相反或對立的事物並列對比，讓主題更鮮明，屬於<strong>映襯</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh23" data-cat="rhet" data-ans="1">
+        <p class="q-stem"><span class="q-tag">修辭</span>23. 「不以物喜，不以己悲。」這種「字數相等、結構相似、詞性相對」的修辭為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 設問</button>
+          <button type="button" class="q-opt" data-i="1">B. 對偶</button>
+          <button type="button" class="q-opt" data-i="2">C. 借代</button>
+          <button type="button" class="q-opt" data-i="3">D. 誇飾</button>
+        </div>
+        <div class="q-exp">解析：兩句字數相同、句法一致且詞性兩兩相對（物／己、喜／悲），屬於<strong>對偶</strong>（若三句以上類似句法連續出現則是排比）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh24" data-cat="rhet" data-ans="3">
+        <p class="q-stem"><span class="q-tag">修辭</span>24. 下列哪一句話屬於「明知故問、答案在反面」的激問（反問）？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 請問圖書館幾點開門？</button>
+          <button type="button" class="q-opt" data-i="1">B. 你今天有帶作業嗎？</button>
+          <button type="button" class="q-opt" data-i="2">C. 什麼最珍貴？健康最珍貴。</button>
+          <button type="button" class="q-opt" data-i="3">D. 學而時習之，不亦說乎？</button>
+        </div>
+        <div class="q-exp">解析：<strong>學而時習之，不亦說乎？</strong>（反問＝難道不令人喜悅嗎？）答案已在句意之中，屬激問。疑問句只是真問，提問句則自問自答。</div>
+      </div>
+
+      <!-- 4. 四大句型 (6) -->
+      <div class="q-item" data-qid="zh25" data-cat="sent" data-ans="1">
+        <p class="q-stem"><span class="q-tag">四大句型</span>25. 「小花在公園裡開心地奔跑。」屬於哪一種基本句型？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 判斷句</button>
+          <button type="button" class="q-opt" data-i="1">B. 敘事句</button>
+          <button type="button" class="q-opt" data-i="2">C. 表態句</button>
+          <button type="button" class="q-opt" data-i="3">D. 有無句</button>
+        </div>
+        <div class="q-exp">解析：述語是表示動作行為的動詞（奔跑），屬<strong>敘事句</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh26" data-cat="sent" data-ans="2">
+        <p class="q-stem"><span class="q-tag">四大句型</span>26. 「這座森林非常寧靜。」屬於哪一種基本句型？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 敘事句</button>
+          <button type="button" class="q-opt" data-i="1">B. 判斷句</button>
+          <button type="button" class="q-opt" data-i="2">C. 表態句</button>
+          <button type="button" class="q-opt" data-i="3">D. 有無句</button>
+        </div>
+        <div class="q-exp">解析：句中用形容詞「寧靜」描寫主語的性質狀態，沒有動作動詞，屬於<strong>表態句</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh27" data-cat="sent" data-ans="0">
+        <p class="q-stem"><span class="q-tag">四大句型</span>27. 「王維是唐代著名的山水田園詩人。」屬於哪一種句型？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 判斷句</button>
+          <button type="button" class="q-opt" data-i="1">B. 表態句</button>
+          <button type="button" class="q-opt" data-i="2">C. 敘事句</button>
+          <button type="button" class="q-opt" data-i="3">D. 有無句</button>
+        </div>
+        <div class="q-exp">解析：以繫詞「是」解釋、判斷主語的身分或類別，屬於<strong>判斷句</strong>（常見繫詞：是、為、乃、非）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh28" data-cat="sent" data-ans="3">
+        <p class="q-stem"><span class="q-tag">四大句型</span>28. 「書包裡沒有多餘的鉛筆。」屬於哪一種基本句型？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 表態句</button>
+          <button type="button" class="q-opt" data-i="1">B. 判斷句</button>
+          <button type="button" class="q-opt" data-i="2">C. 敘事句</button>
+          <button type="button" class="q-opt" data-i="3">D. 有無句</button>
+        </div>
+        <div class="q-exp">解析：以「有／無／沒有」表明事物存在與否，屬於<strong>有無句</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh29" data-cat="sent" data-ans="1">
+        <p class="q-stem"><span class="q-tag">四大句型</span>29. 下列文言句子中，何者屬於「判斷句」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 子在川上曰。</button>
+          <button type="button" class="q-opt" data-i="1">B. 菊，花之隱逸者也。</button>
+          <button type="button" class="q-opt" data-i="2">C. 庭下如積水空明。</button>
+          <button type="button" class="q-opt" data-i="3">D. 無絲竹之亂耳。</button>
+        </div>
+        <div class="q-exp">解析：<strong>菊，花之隱逸者也</strong>使用文言判斷句標誌「……者，……也」，說明菊花是花中的隱士。「子在川上曰」為敘事句、「庭下如積水空明」偏表態描寫、「無絲竹之亂耳」為有無句。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh30" data-cat="sent" data-ans="2">
+        <p class="q-stem"><span class="q-tag">四大句型</span>30. 下列哪一個句子屬於「表態句」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 陽光灑滿整片操場。</button>
+          <button type="button" class="q-opt" data-i="1">B. 弟弟喝了一杯熱牛奶。</button>
+          <button type="button" class="q-opt" data-i="2">C. 秋天的天空格外高遠。</button>
+          <button type="button" class="q-opt" data-i="3">D. 我們約在車站門口集合。</button>
+        </div>
+        <div class="q-exp">解析：<strong>秋天的天空格外高遠</strong>用形容詞「高遠」描寫天空狀態，屬表態句；其餘三句分別有動作動詞「灑滿」、「喝」、「約」。</div>
+      </div>
+
+      <!-- 5. 文言虛實詞／通假 (8) -->
+      <div class="q-item" data-qid="zh31" data-cat="clas" data-ans="0">
+        <p class="q-stem"><span class="q-tag">文言虛實詞</span>31. 下列「之」字，何者當「動詞（往、到）」使用？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 送孟浩然之廣陵</button>
+          <button type="button" class="q-opt" data-i="1">B. 學而時習之</button>
+          <button type="button" class="q-opt" data-i="2">C. 水陸草木之花</button>
+          <button type="button" class="q-opt" data-i="3">D. 默而識之</button>
+        </div>
+        <div class="q-exp">解析：<strong>送孟浩然之廣陵</strong>中「之」意為「前往」，作動詞；「學而時習之／默而識之」為代詞，「水陸草木之花」為助詞「的」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh32" data-cat="clas" data-ans="3">
+        <p class="q-stem"><span class="q-tag">通假字</span>32. 「學而時習之，不亦『說』乎？」句中的「說」通哪一個字？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 稅</button>
+          <button type="button" class="q-opt" data-i="1">B. 話</button>
+          <button type="button" class="q-opt" data-i="2">C. 閱</button>
+          <button type="button" class="q-opt" data-i="3">D. 悅</button>
+        </div>
+        <div class="q-exp">解析：古文中常借音同或音近的字替代本字，此處「說」通 <strong>悅</strong>（喜悅、愉快）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh33" data-cat="clas" data-ans="1">
+        <p class="q-stem"><span class="q-tag">通假字</span>33. 「誨『女』知之乎？知之為知之。」句中的「女」字意思是？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 女兒</button>
+          <button type="button" class="q-opt" data-i="1">B. 通「汝」，指「你」</button>
+          <button type="button" class="q-opt" data-i="2">C. 母親</button>
+          <button type="button" class="q-opt" data-i="3">D. 奴僕</button>
+        </div>
+        <div class="q-exp">解析：此處「女」為通假字，<strong>通「汝」，指「你」</strong>（孔子對子路說：我教你什麼叫做「知道」好嗎？）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh34" data-cat="clas" data-ans="2">
+        <p class="q-stem"><span class="q-tag">文言虛實詞</span>34. 「溫故『而』知新」的「而」字用法為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 轉折（卻）</button>
+          <button type="button" class="q-opt" data-i="1">B. 假設（如果）</button>
+          <button type="button" class="q-opt" data-i="2">C. 順承（進而、並且）</button>
+          <button type="button" class="q-opt" data-i="3">D. 代詞（你）</button>
+        </div>
+        <div class="q-exp">解析：溫習舊知識「進而」體會新道理，兩動作前後銜接，屬<strong>順承（進而、並且）</strong>；轉折用法如「學而不思則罔」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh35" data-cat="clas" data-ans="0">
+        <p class="q-stem"><span class="q-tag">文言虛實詞</span>35. 「學『而』不思則罔，思『而』不學則殆。」兩處「而」字的意思為？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 卻、但是（轉折）</button>
+          <button type="button" class="q-opt" data-i="1">B. 並且（順承）</button>
+          <button type="button" class="q-opt" data-i="2">C. 你的（代詞）</button>
+          <button type="button" class="q-opt" data-i="3">D. 前往（動詞）</button>
+        </div>
+        <div class="q-exp">解析：學習「卻」不思考就會迷惑，思考「卻」不學習就會危殆，兩處皆表<strong>卻、但是（轉折）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh36" data-cat="clas" data-ans="3">
+        <p class="q-stem"><span class="q-tag">文言實詞</span>36. 「不恥下問」中的「恥」字，詞性與意思為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 名詞，恥辱</button>
+          <button type="button" class="q-opt" data-i="1">B. 形容詞，羞愧的</button>
+          <button type="button" class="q-opt" data-i="2">C. 副詞，輕易地</button>
+          <button type="button" class="q-opt" data-i="3">D. 動詞，以……為恥</button>
+        </div>
+        <div class="q-exp">解析：名詞或形容詞在文言中常意動活用，此處「恥」為<strong>動詞，以……為恥</strong>（不以向地位較低的人請教為恥）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh37" data-cat="clas" data-ans="1">
+        <p class="q-stem"><span class="q-tag">文言虛實詞</span>37. 「以叢草『為』林」的「為」字意思是？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 因為</button>
+          <button type="button" class="q-opt" data-i="1">B. 當作、視作</button>
+          <button type="button" class="q-opt" data-i="2">C. 替、給</button>
+          <button type="button" class="q-opt" data-i="3">D. 被</button>
+        </div>
+        <div class="q-exp">解析：出自沈復〈兒時記趣〉，「以……為……」是固定結構，意為把叢草<strong>當作、視作</strong>樹林。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh38" data-cat="clas" data-ans="2">
+        <p class="q-stem"><span class="q-tag">通假字</span>38. 「昂首觀之，項為之『強』。」句中的「強」字應讀作何音、何義？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. ㄑㄧㄤˊ，強壯</button>
+          <button type="button" class="q-opt" data-i="1">B. ㄑㄧㄤˇ，勉強</button>
+          <button type="button" class="q-opt" data-i="2">C. ㄐㄧㄤˋ，通「僵」，僵硬</button>
+          <button type="button" class="q-opt" data-i="3">D. ㄐㄧㄤ，將來</button>
+        </div>
+        <div class="q-exp">解析：抬頭看蚊子看了很久，脖子都因此僵硬了，此處讀 <strong>ㄐㄧㄤˋ，通「僵」，僵硬</strong>。</div>
+      </div>
+
+      <!-- 6. 韻散文與文學常識 (6) -->
+      <div class="q-item" data-qid="zh39" data-cat="lit" data-ans="0">
+        <p class="q-stem"><span class="q-tag">韻文格律</span>39. 關於近體詩「絕句」與「律詩」的比較，下列何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 律詩有八句，且頷聯、頸聯必須對仗</button>
+          <button type="button" class="q-opt" data-i="1">B. 絕句有八句，每兩句都要對仗</button>
+          <button type="button" class="q-opt" data-i="2">C. 律詩可以任意換韻，不限字數</button>
+          <button type="button" class="q-opt" data-i="3">D. 絕句的偶數句不用押韻</button>
+        </div>
+        <div class="q-exp">解析：<strong>律詩有八句，且頷聯、頸聯必須對仗</strong>；絕句為四句、不要求對仗；兩者皆須一韻到底、偶數句必押韻。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh40" data-cat="lit" data-ans="3">
+        <p class="q-stem"><span class="q-tag">對聯格律</span>40. 貼在門兩側的春聯，依「仄起平收」原則，下列何者最適合當作「上聯／下聯」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 上聯末字「春」（平）／下聯末字「富」（仄）</button>
+          <button type="button" class="q-opt" data-i="1">B. 上聯末字「安」（平）／下聯末字「寧」（平）</button>
+          <button type="button" class="q-opt" data-i="2">C. 上聯末字「滿」（仄）／下聯末字「旺」（仄）</button>
+          <button type="button" class="q-opt" data-i="3">D. 上聯末字「富」（仄）／下聯末字「安」（平）</button>
+        </div>
+        <div class="q-exp">解析：對聯右貼上聯、左貼下聯，必須「仄起平收」——<strong>上聯末字「富」（四聲仄）／下聯末字「安」（一聲平）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh41" data-cat="lit" data-ans="1">
+        <p class="q-stem"><span class="q-tag">文學流變</span>41. 依據朝代代表文學，下列排序由早至晚何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 宋詞 → 唐詩 → 漢賦 → 元曲</button>
+          <button type="button" class="q-opt" data-i="1">B. 漢賦 → 唐詩 → 宋詞 → 元曲</button>
+          <button type="button" class="q-opt" data-i="2">C. 唐詩 → 漢賦 → 元曲 → 宋詞</button>
+          <button type="button" class="q-opt" data-i="3">D. 元曲 → 宋詞 → 唐詩 → 漢賦</button>
+        </div>
+        <div class="q-exp">解析：中國古典文學脈絡口訣為：<strong>漢賦 → 唐詩 → 宋詞 → 元曲</strong>（明清則為章回小說）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh42" data-cat="lit" data-ans="2">
+        <p class="q-stem"><span class="q-tag">文學常識</span>42. 下列古典詩歌常用「植物意象」的配對，何者最正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 楊柳＝隱逸高潔</button>
+          <button type="button" class="q-opt" data-i="1">B. 菊花＝離別不捨</button>
+          <button type="button" class="q-opt" data-i="2">C. 梅花＝堅貞傲骨（冬天）</button>
+          <button type="button" class="q-opt" data-i="3">D. 蓮花＝思念故鄉（秋季）</button>
+        </div>
+        <div class="q-exp">解析：<strong>梅花＝堅貞傲骨（冬天）</strong>；楊柳多象徵「春、離別挽留」，菊花象徵「秋、隱逸」，蓮花（出淤泥而不染）象徵「夏、君子高潔」。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh43" data-cat="lit" data-ans="0">
+        <p class="q-stem"><span class="q-tag">文學常識</span>43. 「唐宋古文八大家」中，下列哪一組兩位皆為「唐代」作家？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 韓愈、柳宗元</button>
+          <button type="button" class="q-opt" data-i="1">B. 歐陽脩、蘇軾</button>
+          <button type="button" class="q-opt" data-i="2">C. 蘇轍、王安石</button>
+          <button type="button" class="q-opt" data-i="3">D. 曾鞏、蘇洵</button>
+        </div>
+        <div class="q-exp">解析：唐宋八大家中，只有<strong>韓愈、柳宗元</strong>為唐代作家；歐陽脩、王安石、曾鞏、三蘇（蘇洵、蘇軾、蘇轍）皆為北宋作家。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh44" data-cat="lit" data-ans="3">
+        <p class="q-stem"><span class="q-tag">應用文</span>44. 中秋節寫賀卡送給親友，下列題辭何者最貼切？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 桃李芬芳（祝老師）</button>
+          <button type="button" class="q-opt" data-i="1">B. 弄璋之喜（生男孩）</button>
+          <button type="button" class="q-opt" data-i="2">C. 杏林春暖（祝醫師）</button>
+          <button type="button" class="q-opt" data-i="3">D. 花好月圓（祝團圓佳節）</button>
+        </div>
+        <div class="q-exp">解析：<strong>花好月圓</strong>象徵圓滿團聚，最適合中秋佳節（或婚慶）。其餘分別用於教師、生男嬰、醫師。</div>
+      </div>
+
+      <!-- 7. 短篇閱讀理解 (6) -->
+      <div class="q-item" data-qid="zh45" data-cat="read" data-ans="1">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>45. 閱讀下列短文，作者最想傳達的道理為何？</p>
+        <p class="q-passage">有位農夫每天給小樹澆很多水，小樹長得很快，卻在第一場強風中倒下了。老園丁告訴他：「你澆得太勤，根只在表土喝水，不肯往地底深處扎。」</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 種樹千萬不能澆任何水</button>
+          <button type="button" class="q-opt" data-i="1">B. 過度保護反而阻礙紮實成長</button>
+          <button type="button" class="q-opt" data-i="2">C. 強風一定會吹倒所有的老樹</button>
+          <button type="button" class="q-opt" data-i="3">D. 農夫應該把樹改種在室內</button>
+        </div>
+        <div class="q-exp">解析：由「澆得太勤，根不肯往深處扎」可知，比喻<strong>過度保護反而阻礙紮實成長</strong>（面對挫折才能練出韌性）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh46" data-cat="read" data-ans="2">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>46. 閱讀下列詩句，其所描繪的季節最可能為何？</p>
+        <p class="q-passage">「月落烏啼霜滿天，江楓漁火對愁眠。」</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 春季（楊柳飛絮）</button>
+          <button type="button" class="q-opt" data-i="1">B. 夏季（蟬鳴荷香）</button>
+          <button type="button" class="q-opt" data-i="2">C. 秋季（霜滿天、楓紅）</button>
+          <button type="button" class="q-opt" data-i="3">D. 冬季（大雪紛飛）</button>
+        </div>
+        <div class="q-exp">解析：詩句關鍵意象為「霜」與「江楓」，明確對應<strong>秋季（霜滿天、楓紅）</strong>（出自張繼〈楓橋夜泊〉）。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh47" data-cat="read" data-ans="0">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>47. 閱讀下列文言短則，下列何者符合文意？</p>
+        <p class="q-passage">「不登高山，不知天之高也；不臨深谿，不知地之厚也。」</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 親身經歷與學習才能體會世界廣闊</button>
+          <button type="button" class="q-opt" data-i="1">B. 爬山和下溪谷非常危險不要嘗試</button>
+          <button type="button" class="q-opt" data-i="2">C. 只要讀書不用出門也能看見全部真相</button>
+          <button type="button" class="q-opt" data-i="3">D. 高山比天空還要高得多</button>
+        </div>
+        <div class="q-exp">解析：出自《荀子》〈勸學〉，藉登高與臨深比喻<strong>親身經歷與學習才能體會世界廣闊</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh48" data-cat="read" data-ans="3">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>48. 閱讀下列資訊，若某位國中生只想參加「週六下午」且「免費」的活動，應選擇哪一場？</p>
+        <p class="q-passage">• 講座①：週五 19:00｜免費<br />• 手作②：週六 14:00｜材料費 100 元<br />• 導覽③：週日 10:00｜免費<br />• 說書④：週六 15:00｜免費入場</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 講座①</button>
+          <button type="button" class="q-opt" data-i="1">B. 手作②</button>
+          <button type="button" class="q-opt" data-i="2">C. 導覽③</button>
+          <button type="button" class="q-opt" data-i="3">D. 說書④</button>
+        </div>
+        <div class="q-exp">解析：只有<strong>說書④</strong>同時滿足「週六下午（15:00）」與「免費入場」兩個條件。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh49" data-cat="read" data-ans="1">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>49. 閱讀下列對話，小美最可能是抱持什麼態度？</p>
+        <p class="q-passage">小華：「你這次模擬考才進步五分，太少了吧！」<br />小美：「至少方向是對的，我先檢討粗心的地方，下次就能再往前一點。」</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 自暴自棄、放棄複習</button>
+          <button type="button" class="q-opt" data-i="1">B. 務實正向、從錯誤找改進方法</button>
+          <button type="button" class="q-opt" data-i="2">C. 驕傲自滿、認為不用再讀書</button>
+          <button type="button" class="q-opt" data-i="3">D. 推卸責任、怪題目太難</button>
+        </div>
+        <div class="q-exp">解析：小美肯定進步方向並願意檢討粗心處，展現<strong>務實正向、從錯誤找改進方法</strong>的態度。</div>
+      </div>
+
+      <div class="q-item" data-qid="zh50" data-cat="read" data-ans="2">
+        <p class="q-stem"><span class="q-tag">短篇閱讀</span>50. 閱讀下列寓言，故事中「掩耳盜鈴」的人錯在哪裡？</p>
+        <p class="q-passage">「有人欲盜鐘，鐘大不可負，以椎毀之，鐘況然有聲，恐人聞之而奪己也，遽掩其耳。」</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 沒有找朋友一起幫忙抬鐘</button>
+          <button type="button" class="q-opt" data-i="1">B. 槌子拿得不夠重</button>
+          <button type="button" class="q-opt" data-i="2">C. 自欺欺人，以為遮住自己耳朵別人也聽不見</button>
+          <button type="button" class="q-opt" data-i="3">D. 不應該在白天敲鐘</button>
+        </div>
+        <div class="q-exp">解析：敲鐘聲音照樣向外傳播，遮住自己的耳朵毫無用處，諷刺<strong>自欺欺人，以為遮住自己耳朵別人也聽不見</strong>。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
