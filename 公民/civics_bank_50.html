@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・公民會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・公民會考 50 題實戰題庫｜涵蓋個人家庭校園性別、文化規範團體媒體、國家憲法五院地方自治、選舉罷免公投政黨、民法消保刑法行政救濟與經濟全球化，嚴守最新修法（2023 性別平等工作法、2022 憲法法庭、2023 國民法官法、2021 跟蹤騷擾防制法、罷免門檻），支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・公民會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・公民會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・公民會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="civics_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="civics_grade7_8_a_plus.html">進階 A++</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="self">個人家庭校園性別（8）</button>
+        <button type="button" class="chip" data-cat="cult">文化規範團體媒體（8）</button>
+        <button type="button" class="chip" data-cat="state">國家憲法五院地方（10）</button>
+        <button type="button" class="chip" data-cat="elec">選舉罷免公投政黨（6）</button>
+        <button type="button" class="chip" data-cat="law">民法消保刑法行政（10）</button>
+        <button type="button" class="chip" data-cat="econ">經濟與全球化（8）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 個人家庭校園性別 (8) -->
+      <div class="q-item" data-qid="ci01" data-cat="self" data-ans="2">
+        <p class="q-stem"><span class="q-tag">公民身分</span>1. 我國《國籍法》採「屬人主義（血統）為主、屬地主義為輔」。關於在我國合法工作卻尚未歸化的外籍人士，下列敘述何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 在臺灣不享有任何生命權或財產權保障</button>
+          <button type="button" class="q-opt" data-i="1">B. 可以直接登記參選我國總統與立法委員</button>
+          <button type="button" class="q-opt" data-i="2">C. 仍享有基本人權保障，但不具選舉與服公職等參政權</button>
+          <button type="button" class="q-opt" data-i="3">D. 違法時完全不受我國法律約束</button>
+        </div>
+        <div class="q-exp">解析：普世人權適用於所有人，因此非本國公民<strong>仍享有基本人權保障，但不具選舉與服公職等參政權</strong>；參政權原則上限於具備公民身分者。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci02" data-cat="self" data-ans="0">
+        <p class="q-stem"><span class="q-tag">人性尊嚴與 CRC</span>2. 某校修改服儀規定時，主動邀請學生代表參與討論並傾聽其意見，這最符合聯合國《兒童權利公約（CRC）》的哪一項核心精神？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 表意權（並兼顧兒童最佳利益原則）</button>
+          <button type="button" class="q-opt" data-i="1">B. 強制服從權</button>
+          <button type="button" class="q-opt" data-i="2">C. 絕對免責權</button>
+          <button type="button" class="q-opt" data-i="3">D. 財產繼承權</button>
+        </div>
+        <div class="q-exp">解析：讓學生對與自身相關的事務表達意見並獲重視，正體現 CRC 的<strong>表意權（並兼顧兒童最佳利益原則）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci03" data-cat="self" data-ans="3">
+        <p class="q-stem"><span class="q-tag">性別平權</span>3. 捷運車廂設置「優先席」與職場提供「生理假、產假」，在人權保障上屬於下列哪一種概念？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 性別刻板印象</button>
+          <button type="button" class="q-opt" data-i="1">B. 違法間接歧視</button>
+          <button type="button" class="q-opt" data-i="2">C. 形式齊頭式平等</button>
+          <button type="button" class="q-opt" data-i="3">D. 實質平等（基於合理差異給予不同待遇）</button>
+        </div>
+        <div class="q-exp">解析：<strong>實質平等（基於合理差異給予不同待遇）</strong>並非要求所有人一模一樣，而是因應生理差異或弱勢處境提供必要保障，才能真正達成公平。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci04" data-cat="self" data-ans="1">
+        <p class="q-stem"><span class="q-tag">性別與安全法規</span>4. 關於我國近年保障職場性別平權與人身安全的重要法律，下列敘述何者完全符合現行法規？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 職場性騷擾至今仍適用舊稱《性別工作平等法》，從未修法</button>
+          <button type="button" class="q-opt" data-i="1">B. 2023 年已修法更名為《性別平等工作法》，反覆尾隨騷擾則適用 2021 年《跟蹤騷擾防制法》</button>
+          <button type="button" class="q-opt" data-i="2">C. 《跟蹤騷擾防制法》僅保護已婚配偶，不適用陌生人跟蹤</button>
+          <button type="button" class="q-opt" data-i="3">D. 職場性騷擾一律改適用《性別平等教育法》處理</button>
+        </div>
+        <div class="q-exp">解析：現行法規務必區辨：<strong>2023 年已修法更名為《性別平等工作法》，反覆尾隨騷擾則適用 2021 年《跟蹤騷擾防制法》</strong>（校園性平事件才適用《性別平等教育法》）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci05" data-cat="self" data-ans="2">
+        <p class="q-stem"><span class="q-tag">親屬關係</span>5. 在我國《民法》的親屬分類中，「我的姑姑（父親的妹妹）」與「我的岳父／公公（配偶的父親）」，分別屬於哪一種親屬關係？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 直系血親、直系血親</button>
+          <button type="button" class="q-opt" data-i="1">B. 姻親、旁系血親</button>
+          <button type="button" class="q-opt" data-i="2">C. 旁系血親、姻親</button>
+          <button type="button" class="q-opt" data-i="3">D. 配偶、直系血親</button>
+        </div>
+        <div class="q-exp">解析：姑姑與自己有共同祖先（祖父母）屬<strong>旁系血親</strong>；配偶的父親透過婚姻關係建立，屬<strong>姻親</strong>（血親之配偶、配偶之血親、配偶之血親之配偶）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci06" data-cat="self" data-ans="0">
+        <p class="q-stem"><span class="q-tag">家庭型態變遷</span>6. 臺灣近年出現大量不生育子女的「頂客族」、少子高齡化與雙薪家庭，這對原本由家庭獨力承擔的「保護照顧」功能造成何種轉變？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 托育與長照逐漸改由政府公共政策與市場機構共同分擔</button>
+          <button type="button" class="q-opt" data-i="1">B. 家庭已完全喪失所有情感與支持功能</button>
+          <button type="button" class="q-opt" data-i="2">C. 政府將全面廢除所有長照與幼兒補助</button>
+          <button type="button" class="q-opt" data-i="3">D. 傳統三代同堂已重新占全國九成以上</button>
+        </div>
+        <div class="q-exp">解析：面對家庭結構小型化與雙薪趨勢，<strong>托育與長照逐漸改由政府公共政策與市場機構共同分擔</strong>（如公托、長照 2.0 服務）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci07" data-cat="self" data-ans="3">
+        <p class="q-stem"><span class="q-tag">校園自治與法位階</span>7. 某國中學生會想透過班會投票通過「同學遲到罰寫 500 遍並沒收手機一學期」的班規。依據法治原則，這項班規效力如何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 只要超過半數同學舉手同意就完全合法</button>
+          <button type="button" class="q-opt" data-i="1">B. 班規位階高於《憲法》與校規</button>
+          <button type="button" class="q-opt" data-i="2">C. 沒收財產一學期完全符合比例原則</button>
+          <button type="button" class="q-opt" data-i="3">D. 無效，因自治規範不得違反法律與校規上位規範，且須符合比例原則</button>
+        </div>
+        <div class="q-exp">解析：民主自治並非多數暴力，該班規<strong>無效，因自治規範不得違反法律與校規上位規範，且須符合比例原則</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci08" data-cat="self" data-ans="1">
+        <p class="q-stem"><span class="q-tag">校園霸凌</span>8. 小華長期在班級通訊群組被同學惡意 P 圖嘲笑、散布謠言並遭到排擠，這種行為最符合下列哪一項類型及正確因應方式？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 純屬同學開玩笑，不需理會也不能告訴師長</button>
+          <button type="button" class="q-opt" data-i="1">B. 屬網路與關係霸凌，應截圖保留證據並向學校通報啟動防制機制</button>
+          <button type="button" class="q-opt" data-i="2">C. 只要在網路上霸凌就永遠不涉及法律責任</button>
+          <button type="button" class="q-opt" data-i="3">D. 應自行號召親友以暴力回擊對方</button>
+        </div>
+        <div class="q-exp">解析：惡意截圖散布謠言與排擠<strong>屬網路與關係霸凌，應截圖保留證據並向學校通報啟動防制機制</strong>，且情節嚴重者亦可能觸及公然侮辱、誹謗等法律責任。</div>
+      </div>
+
+      <!-- 2. 文化規範團體媒體 (8) -->
+      <div class="q-item" data-qid="ci09" data-cat="cult" data-ans="2">
+        <p class="q-stem"><span class="q-tag">文化分類</span>9. 臺灣「傳統廟宇建築與媽祖遶境神轎」相對於「尊重孝道與信仰虔誠」，在文化內涵上分別屬於哪一類？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 非物質文化、物質文化</button>
+          <button type="button" class="q-opt" data-i="1">B. 皆屬於非物質文化</button>
+          <button type="button" class="q-opt" data-i="2">C. 物質文化、非物質文化</button>
+          <button type="button" class="q-opt" data-i="3">D. 皆屬於次文化且禁止傳承</button>
+        </div>
+        <div class="q-exp">解析：具體可見的器物建築（廟宇、神轎）屬<strong>物質文化</strong>；抽象的價值觀、信仰、規範與制度（孝道、虔誠）屬<strong>非物質文化</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci10" data-cat="cult" data-ans="0">
+        <p class="q-stem"><span class="q-tag">文化態度</span>10. 某旅客到東南亞旅遊時批評當地用手抓飯吃「很不文明、非常落後」，這屬於哪一種偏誤態度，又應改以何種態度面對多元文化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 我族中心主義；應改採「文化相對論」尊重理解差異</button>
+          <button type="button" class="q-opt" data-i="1">B. 文化相對論；應改採「我族中心主義」同化他人</button>
+          <button type="button" class="q-opt" data-i="2">C. 文化位差；應立法禁止所有外來飲食習慣</button>
+          <button type="button" class="q-opt" data-i="3">D. 媒體識讀；應全部照單全收不做判斷</button>
+        </div>
+        <div class="q-exp">解析：以自己文化為唯一標準去貶抑其他文化即是<strong>我族中心主義；應改採「文化相對論」尊重理解差異</strong>（前提是不違反普世基本人權）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci11" data-cat="cult" data-ans="3">
+        <p class="q-stem"><span class="q-tag">社會規範</span>11. 在風俗習慣、倫理道德、宗教信仰與法律四種社會規範中，哪一種是「唯一具有國家公權力強制力」的規範？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 風俗習慣</button>
+          <button type="button" class="q-opt" data-i="1">B. 倫理道德</button>
+          <button type="button" class="q-opt" data-i="2">C. 宗教信仰</button>
+          <button type="button" class="q-opt" data-i="3">D. 法律（也是最低限度的道德標準）</button>
+        </div>
+        <div class="q-exp">解析：唯有<strong>法律（也是最低限度的道德標準）</strong>能由國家透過罰鍰、罰金、徒刑等公權力強制執行；違反道德或習俗則主要依靠良心與輿論約束。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci12" data-cat="cult" data-ans="1">
+        <p class="q-stem"><span class="q-tag">團體與志願結社</span>12. 下列哪一個組織最符合公民課所稱「志願結社」（非營利、自主參與、公益或共同興趣）的定義？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 以營利分紅為主要目標的股份有限公司</button>
+          <button type="button" class="q-opt" data-i="1">B. 關注流浪動物領養與保育的非營利民間動保協會</button>
+          <button type="button" class="q-opt" data-i="2">C. 依法必須服從上級指揮的國防部與警察局</button>
+          <button type="button" class="q-opt" data-i="3">D. 具強制入會規定的國中義務教育班級</button>
+        </div>
+        <div class="q-exp">解析：志願結社具自主性、非營利性與共同目標，如<strong>關注流浪動物領養與保育的非營利民間動保協會</strong>；營利企業與政府公權力機關皆不屬於志願結社。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci13" data-cat="cult" data-ans="2">
+        <p class="q-stem"><span class="q-tag">媒體識讀</span>13. 一則新聞節目在報導美食時，畫面多次刻意特寫某品牌飲料並由主持人稱讚「全臺最好喝」，但未標示「廣告」。這屬於何種現象，閱聽人該如何判讀？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 客觀公共新聞，毫無商業利益介入</button>
+          <button type="button" class="q-opt" data-i="1">B. 屬政府依法強制宣導的憲法義務</button>
+          <button type="button" class="q-opt" data-i="2">C. 置入性行銷，閱聽人應區分事實與主觀意見並多方查證</button>
+          <button type="button" class="q-opt" data-i="3">D. 媒體近用權的最佳典範</button>
+        </div>
+        <div class="q-exp">解析：將商業宣傳偽裝成新聞或節目內容即為<strong>置入性行銷，閱聽人應區分事實與主觀意見並多方查證</strong>，避免被單一資訊牽引消費或判斷。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci14" data-cat="cult" data-ans="0">
+        <p class="q-stem"><span class="q-tag">演算法與同溫層</span>14. 社群平臺常依據使用者過去的點讚與停留紀錄，不斷推播立場相同的貼文，長期下來最容易產生什麼風險，又該如何破解？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 演算法造成「同溫層」效應與意見極化，應主動接觸多元觀點</button>
+          <button type="button" class="q-opt" data-i="1">B. 讓所有人自動只看到反對意見而完全達成共識</button>
+          <button type="button" class="q-opt" data-i="2">C. 保證每一則熱門轉發消息都經過事實查核</button>
+          <button type="button" class="q-opt" data-i="3">D. 徹底消除網路假訊息與詐騙風險</button>
+        </div>
+        <div class="q-exp">解析：社群平臺的<strong>演算法造成「同溫層」效應與意見極化，應主動接觸多元觀點</strong>並善用事實查核平臺，才能培養獨立的公民判斷力。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci15" data-cat="cult" data-ans="3">
+        <p class="q-stem"><span class="q-tag">媒體近用權</span>15. 小美發現報紙報導自己社區的環保活動內容有誤，於是投書報社要求刊登更正聲明並補充真實照片。這是行使哪一項權利？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 著作權登記</button>
+          <button type="button" class="q-opt" data-i="1">B. 行政訴願權</button>
+          <button type="button" class="q-opt" data-i="2">C. 議會免責權</button>
+          <button type="button" class="q-opt" data-i="3">D. 媒體近用權（公民接近與使用媒體表達意見之權）</button>
+        </div>
+        <div class="q-exp">解析：一般民眾主動要求更正、答辯或投書發表意見，即是行使<strong>媒體近用權（公民接近與使用媒體表達意見之權）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci16" data-cat="cult" data-ans="1">
+        <p class="q-stem"><span class="q-tag">公共意見</span>16. 某網路節目只針對自己頻道的年輕粉絲進行投票，就宣稱「全臺 95% 民眾都反對調整電價」。這份統計最明顯違反公共意見調查的哪一項原則？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 答案一定要超過 100%</button>
+          <button type="button" class="q-opt" data-i="1">B. 抽樣缺乏代表性（偏差樣本無法推論全體母體）</button>
+          <button type="button" class="q-opt" data-i="2">C. 公共意見永遠不會隨時間改變</button>
+          <button type="button" class="q-opt" data-i="3">D. 法律規定民調只能由國小學生填寫</button>
+        </div>
+        <div class="q-exp">解析：僅調查特定立場的粉絲群屬於<strong>抽樣缺乏代表性（偏差樣本無法推論全體母體）</strong>；解讀民調應一併檢視機構、樣本數、抽樣方式與題目是否引導。</div>
+      </div>
+
+      <!-- 3. 國家憲法五院地方自治 (10) -->
+      <div class="q-item" data-qid="ci17" data-cat="state" data-ans="2">
+        <p class="q-stem"><span class="q-tag">國家構成要素</span>17. 國際法上判定一個政治實體是否為「國家」，必須同時具備哪四項構成要素？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 軍隊、國旗、貨幣、宗教</button>
+          <button type="button" class="q-opt" data-i="1">B. 語言、血緣、文字、氣候</button>
+          <button type="button" class="q-opt" data-i="2">C. 人民、領土、政府、主權</button>
+          <button type="button" class="q-opt" data-i="3">D. 憲法、學校、公司、政黨</button>
+        </div>
+        <div class="q-exp">解析：國家四大要素為<strong>人民、領土、政府、主權</strong>，其中「主權」具有對內最高性（統治權不受內部挑戰）與對外獨立性（不受他國干涉）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci18" data-cat="state" data-ans="0">
+        <p class="q-stem"><span class="q-tag">民主政治特色</span>18. 當政府官員發生重大政策失誤時，透過主動辭職或在下一次選舉中遭選民輪替下臺，這最能彰顯民主政治的哪一項核心原則？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 責任政治</button>
+          <button type="button" class="q-opt" data-i="1">B. 君主世襲</button>
+          <button type="button" class="q-opt" data-i="2">C. 絕對極權</button>
+          <button type="button" class="q-opt" data-i="3">D. 單一政黨專政</button>
+        </div>
+        <div class="q-exp">解析：執政者必須為決策與施政結果向人民負責，即是<strong>責任政治</strong>；民主政治同時包含民意政治、法治政治、責任政治與政黨政治。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci19" data-cat="state" data-ans="3">
+        <p class="q-stem"><span class="q-tag">法律位階與人權限制</span>19. 依據我國《憲法》與法治國原則，行政機關發布的命令若想限制人民基本權利，必須符合哪兩大原則？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 命令位階高於憲法，首長想改就改</button>
+          <button type="button" class="q-opt" data-i="1">B. 只看輿論聲量，不須任何法律依據</button>
+          <button type="button" class="q-opt" data-i="2">C. 一律採用最嚴厲手段處罰即可</button>
+          <button type="button" class="q-opt" data-i="3">D. 法律保留原則（須有法律依據）與比例原則（手段合比例且侵害最小）</button>
+        </div>
+        <div class="q-exp">解析：法律位階為「憲法 ＞ 法律 ＞ 命令」，限制基本權須依《憲法》第 23 條符合<strong>法律保留原則（須有法律依據）與比例原則（手段合比例且侵害最小）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci20" data-cat="state" data-ans="1">
+        <p class="q-stem"><span class="q-tag">基本人權分類</span>20. 政府提供義務教育、全民健保與低收入戶津貼，主要是為了保障人民在《憲法》上的哪一類基本人權？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 參政權</button>
+          <button type="button" class="q-opt" data-i="1">B. 受益權（包含生存權、受教育權等積極請求國家給付之權）</button>
+          <button type="button" class="q-opt" data-i="2">C. 秘密通訊自由權</button>
+          <button type="button" class="q-opt" data-i="3">D. 集會遊行自由權</button>
+        </div>
+        <div class="q-exp">解析：要求國家主動提供服務與保障（如教育、醫療、福利或訴訟救濟）屬於<strong>受益權（包含生存權、受教育權等積極請求國家給付之權）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci21" data-cat="state" data-ans="2">
+        <p class="q-stem"><span class="q-tag">行政院與立法院互動</span>21. 當立法院對行政院院長通過「不信任案（倒閣）」時，後續的法定憲政程序為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 總統立即親自兼任立法院院長</button>
+          <button type="button" class="q-opt" data-i="1">B. 監察院直接解散行政院與司法院</button>
+          <button type="button" class="q-opt" data-i="2">C. 行政院長應於 10 日內辭職，並得呈請總統解散立法院（60 日內重選立委）</button>
+          <button type="button" class="q-opt" data-i="3">D. 行政院長可拒絕辭職且永久停止立法院開會</button>
+        </div>
+        <div class="q-exp">解析：不信任案須經全體立委 1/2 以上贊成通過，通過後<strong>行政院長應於 10 日內辭職，並得呈請總統解散立法院（60 日內重選立委）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci22" data-cat="state" data-ans="0">
+        <p class="q-stem"><span class="q-tag">司法院憲法法庭</span>22. 2022 年《憲法訴訟法》正式施行後，我國原本負責解釋《憲法》的「大法官會議」，已改制為下列哪一機關？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 司法院「憲法法庭」（採法庭化審理法規範與裁判憲法審查等）</button>
+          <button type="button" class="q-opt" data-i="1">B. 監察院彈劾委員會</button>
+          <button type="button" class="q-opt" data-i="2">C. 考試院考選委員會</button>
+          <button type="button" class="q-opt" data-i="3">D. 行政院訴願審議會</button>
+        </div>
+        <div class="q-exp">解析：2022 年改制後統一稱為<strong>司法院「憲法法庭」（採法庭化審理法規範與裁判憲法審查等）</strong>，並審理總統副總統彈劾案與政黨違憲解散案。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci23" data-cat="state" data-ans="3">
+        <p class="q-stem"><span class="q-tag">五院職權區辨</span>23. 監察院調查發現某市政府疏於維護橋梁導致意外，並認定某官員嚴重失職。關於監察院對「機關」與「人員」分別行使的職權，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 對機關彈劾、對官員直接判處有期徒刑</button>
+          <button type="button" class="q-opt" data-i="1">B. 對機關發布法律、對官員進行大選罷免</button>
+          <button type="button" class="q-opt" data-i="2">C. 考試院對機關糾正、監察院負責公務員高普考</button>
+          <button type="button" class="q-opt" data-i="3">D. 對機關提「糾正案」，對失職人員提「彈劾案」並送懲戒法院</button>
+        </div>
+        <div class="q-exp">解析：超高頻必考區辨：<strong>對機關提「糾正案」，對失職人員提「彈劾案」並送懲戒法院</strong>；監察院無直接判刑權，公務員考選銓敘則是考試院職權。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci24" data-cat="state" data-ans="1">
+        <p class="q-stem"><span class="q-tag">地方自治團體</span>24. 下列哪一個行政區劃「不屬於」我國具有公法人地位、可選出首長與民意代表的地方自治團體？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 新北市（直轄市）</button>
+          <button type="button" class="q-opt" data-i="1">B. 臺北市大安區（一般直轄市之區）</button>
+          <button type="button" class="q-opt" data-i="2">C. 彰化縣（縣）</button>
+          <button type="button" class="q-opt" data-i="3">D. 屏東縣恆春鎮（鎮）</button>
+        </div>
+        <div class="q-exp">解析：<strong>臺北市大安區（一般直轄市之區）</strong>為市政府派出機關（區長由市長派任，無區民代表會），非地方自治團體；例外僅直轄市山地原住民區為自治團體。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci25" data-cat="state" data-ans="2">
+        <p class="q-stem"><span class="q-tag">地方財政</span>25. 臺灣偏鄉縣市自有稅收較少，但仍需維持學校、道路與社福服務，中央政府通常透過哪一項機制縮小城鄉財政差距？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 要求偏鄉自行發行新臺幣</button>
+          <button type="button" class="q-opt" data-i="1">B. 禁止所有縣市向中央申請經費</button>
+          <button type="button" class="q-opt" data-i="2">C. 中央統籌分配稅款與補助款</button>
+          <button type="button" class="q-opt" data-i="3">D. 由司法院憲法法庭直接課徵房屋稅</button>
+        </div>
+        <div class="q-exp">解析：地方政府經費來源包含地方稅收及<strong>中央統籌分配稅款與補助款</strong>，藉此支援財政較弱的縣市達成區域均衡。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci26" data-cat="state" data-ans="0">
+        <p class="q-stem"><span class="q-tag">地方行政與立法</span>26. 下列地方自治團體中「行政機關」與「立法機關」的配對，何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 臺中市政府 ↔ 臺中市議會；鄉鎮市公所 ↔ 鄉鎮市民代表會</button>
+          <button type="button" class="q-opt" data-i="1">B. 臺中市政府 ↔ 立法院</button>
+          <button type="button" class="q-opt" data-i="2">C. 縣政府 ↔ 鄉鎮市民代表會</button>
+          <button type="button" class="q-opt" data-i="3">D. 鎮公所 ↔ 縣市議會</button>
+        </div>
+        <div class="q-exp">解析：同層級對應制衡：<strong>臺中市政府 ↔ 臺中市議會；鄉鎮市公所 ↔ 鄉鎮市民代表會</strong>（縣市則為縣市政府 ↔ 縣市議會）。</div>
+      </div>
+
+      <!-- 4. 選舉罷免公投政黨 (6) -->
+      <div class="q-item" data-qid="ci27" data-cat="elec" data-ans="3">
+        <p class="q-stem"><span class="q-tag">選舉四大原則</span>27. 投票當天小明在圈票處偷拍自己圈選的選票並上傳社群動態，此舉明顯違反下列哪一項選舉原則，並可能面臨刑責？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 普通原則</button>
+          <button type="button" class="q-opt" data-i="1">B. 平等原則</button>
+          <button type="button" class="q-opt" data-i="2">C. 直接原則</button>
+          <button type="button" class="q-opt" data-i="3">D. 無記名（秘密）原則</button>
+        </div>
+        <div class="q-exp">解析：禁止亮票、帶手機入內偷拍旨在維護<strong>無記名（秘密）原則</strong>，確保選民自由投票不受脅迫或買票威脅。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci28" data-cat="elec" data-ans="1">
+        <p class="q-stem"><span class="q-tag">罷免法定門檻</span>28. 依據現行《公職人員選舉罷免法》，人民提起公職人員「罷免」案的三階段順序與門檻，下列何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 提議 10% → 連署 1% → 同意票達 1/2 即可</button>
+          <button type="button" class="q-opt" data-i="1">B. 提議 1% → 連署 10% → 投票（同意票＞不同意票，且同意票達原選舉區選舉人總數 1/4）</button>
+          <button type="button" class="q-opt" data-i="2">C. 提議 0.1% → 連署 5% → 不須投票直接解職</button>
+          <button type="button" class="q-opt" data-i="3">D. 罷免只要監察院開會表決通過即可成立</button>
+        </div>
+        <div class="q-exp">解析：必背現行門檻：<strong>提議 1% → 連署 10% → 投票（同意票＞不同意票，且同意票達原選舉區選舉人總數 1/4）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci29" data-cat="elec" data-ans="2">
+        <p class="q-stem"><span class="q-tag">罷免與公投區辨</span>29. 關於「罷免」與「公民投票（公投）」的比較，下列敘述何者最精準？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 兩者都是針對特定政治人物去留的投票</button>
+          <button type="button" class="q-opt" data-i="1">B. 兩者皆適用相同的 1%／10%／1/4 門檻</button>
+          <button type="button" class="q-opt" data-i="2">C. 罷免是「對人」（公職人員去留）；公投是「對事」（法律與重大政策複決／創制）</button>
+          <button type="button" class="q-opt" data-i="3">D. 我國《憲法》已全面取消公投制度</button>
+        </div>
+        <div class="q-exp">解析：別把兩者門檻混為一談：<strong>罷免是「對人」（公職人員去留）；公投是「對事」（法律與重大政策複決／創制）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci30" data-cat="elec" data-ans="0">
+        <p class="q-stem"><span class="q-tag">立委選舉制度</span>30. 我國立法委員選舉採「單一選區兩票制」，其中投給「政黨票」的不分區比例代表席次，政黨必須跨越多少得票率門檻才能分配席次？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5%</button>
+          <button type="button" class="q-opt" data-i="1">B. 1%</button>
+          <button type="button" class="q-opt" data-i="2">C. 25%</button>
+          <button type="button" class="q-opt" data-i="3">D. 50%</button>
+        </div>
+        <div class="q-exp">解析：政黨票須達全國有效票數 <strong>5%</strong> 以上，才能參與不分區及僑居國外國民立委席次分配，避免小黨林立造成國會過度零碎。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci31" data-cat="elec" data-ans="3">
+        <p class="q-stem"><span class="q-tag">政黨與利益團體</span>31. 某教師工會積極舉辦記者會並遊說立委修法改善校園環境，但並不打算推派候選人參選總統。該組織屬於何者？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 執政政黨</button>
+          <button type="button" class="q-opt" data-i="1">B. 在野政黨</button>
+          <button type="button" class="q-opt" data-i="2">C. 地方行政機關</button>
+          <button type="button" class="q-opt" data-i="3">D. 利益團體（目標為影響公共政策，而非奪取執政權）</button>
+        </div>
+        <div class="q-exp">解析：與政黨最大差異在於是否追求執政：該工會屬<strong>利益團體（目標為影響公共政策，而非奪取執政權）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci32" data-cat="elec" data-ans="1">
+        <p class="q-stem"><span class="q-tag">政黨政治</span>32. 在健康的民主憲政國家中，「反對黨（在野黨）」最重要且正當的民主功能為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 使用暴力阻止執政黨依法施政</button>
+          <button type="button" class="q-opt" data-i="1">B. 監督執政黨並提出替代政策，提供選民多元政治選擇</button>
+          <button type="button" class="q-opt" data-i="2">C. 取代司法院直接審判所有刑事案件</button>
+          <button type="button" class="q-opt" data-i="3">D. 取消定期改選以維持永久穩定</button>
+        </div>
+        <div class="q-exp">解析：政黨政治的核心在於良性競爭與監督制衡，在野黨應<strong>監督執政黨並提出替代政策，提供選民多元政治選擇</strong>。</div>
+      </div>
+
+      <!-- 5. 民法消保刑法行政救濟 (10) -->
+      <div class="q-item" data-qid="ci33" data-cat="law" data-ans="2">
+        <p class="q-stem"><span class="q-tag">民法行為能力</span>33. 自 2023 年《民法》成年年齡下修後，16 歲的高中生未經父母同意，自行刷卡分期購買一臺 6 萬元的新機車，這份買賣契約的效力為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 立即完全有效，因滿 16 歲已屬民法成年人</button>
+          <button type="button" class="q-opt" data-i="1">B. 絕對無效，父母就算事後同意也無法生效</button>
+          <button type="button" class="q-opt" data-i="2">C. 效力未定（滿 18 歲才成年，未滿 18 歲為限制行為能力人，須法定代理人承認）</button>
+          <button type="button" class="q-opt" data-i="3">D. 該契約須交由監察院彈劾審查</button>
+        </div>
+        <div class="q-exp">解析：16 歲非日常生活所必需之大額契約<strong>效力未定（滿 18 歲才成年，未滿 18 歲為限制行為能力人，須法定代理人承認）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci34" data-cat="law" data-ans="0">
+        <p class="q-stem"><span class="q-tag">民事糾紛解決</span>34. 甲、乙發生車禍賠償糾紛，雙方在區公所調解委員會達成共識並製作調解書，經法院核定後，該調解書具有何種法律效力？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 與民事確定判決具有同等效力（不得就同一事件再行起訴）</button>
+          <button type="button" class="q-opt" data-i="1">B. 只是參考建議，雙方可以隨時任意反悔</button>
+          <button type="button" class="q-opt" data-i="2">C. 會直接讓雙方背負刑事有期徒刑前科</button>
+          <button type="button" class="q-opt" data-i="3">D. 必須經過憲法法庭表決才算數</button>
+        </div>
+        <div class="q-exp">解析：鄉鎮市調解經法院核定後，<strong>與民事確定判決具有同等效力（不得就同一事件再行起訴）</strong>，具省時、省錢且具強制執行力之優點。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci35" data-cat="law" data-ans="3">
+        <p class="q-stem"><span class="q-tag">消保法猶豫期</span>35. 依據《消費者保護法》，網路購物原則上享有「7 日無條件退貨（猶豫期）」，但下列哪一項商品屬於合理例外，「不適用」7 日退貨？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 未拆封的標準款運動水壺</button>
+          <button type="button" class="q-opt" data-i="1">B. 尺寸不合但吊牌完整的量產T恤</button>
+          <button type="button" class="q-opt" data-i="2">C. 未使用的書桌檯燈</button>
+          <button type="button" class="q-opt" data-i="3">D. 依消費者要求刻上姓名的客製化生日蛋糕（易腐敗且客製化）</button>
+        </div>
+        <div class="q-exp">解析：消保法排除通訊交易猶豫期的常見類型包括<strong>依消費者要求刻上姓名的客製化生日蛋糕（易腐敗且客製化）</strong>、報紙雜誌及已拆封個人衛生用品等。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci36" data-cat="law" data-ans="1">
+        <p class="q-stem"><span class="q-tag">智慧財產權</span>36. 小玲自己創作了一首原創歌曲並寫在筆記本上，沒有向任何政府機關登記。若他人未經授權擅自公開翻唱營利，小玲的「著作權」是否受保護？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 不受保護，必須先向智慧財產局申請註冊才算數</button>
+          <button type="button" class="q-opt" data-i="1">B. 受保護，因著作權採「創作保護主義」，完成當下即自動取得</button>
+          <button type="button" class="q-opt" data-i="2">C. 只有音樂科系大學生才享有著作權</button>
+          <button type="button" class="q-opt" data-i="3">D. 必須滿 65 歲才能主張著作權</button>
+        </div>
+        <div class="q-exp">解析：三者務必分清：<strong>受保護，因著作權採「創作保護主義」，完成當下即自動取得</strong>；唯有專利權與商標權才必須申請核准註冊。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci37" data-cat="law" data-ans="2">
+        <p class="q-stem"><span class="q-tag">刑法核心原則</span>37. 在現代法治國家的刑事審判中，「無罪推定原則」最直接要求哪一方必須負起主要舉證責任？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 被告必須自行證明自己百分之百清白</button>
+          <button type="button" class="q-opt" data-i="1">B. 網路輿論投票決定被告是否有罪</button>
+          <button type="button" class="q-opt" data-i="2">C. 檢察官須提出確切證據證明被告犯罪</button>
+          <button type="button" class="q-opt" data-i="3">D. 被告家屬必須繳交保證金才能判無罪</button>
+        </div>
+        <div class="q-exp">解析：被告在經法院判決有罪確定前均推定為無罪，由<strong>檢察官須提出確切證據證明被告犯罪</strong>，且法無明文規定者不得處罰（罪刑法定原則）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci38" data-cat="law" data-ans="0">
+        <p class="q-stem"><span class="q-tag">偵查不公開與羈押</span>38. 關於我國刑事偵查程序中「偵查不公開」與「羈押」的敘述，下列何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 偵查不公開避免未審先判；羈押因限制人身自由須由法官裁定</button>
+          <button type="button" class="q-opt" data-i="1">B. 警局可隨時把所有筆錄細節直播給媒體</button>
+          <button type="button" class="q-opt" data-i="2">C. 檢察官無須經過法院，可直接決定永久羈押嫌疑人</button>
+          <button type="button" class="q-opt" data-i="3">D. 羈押等於法院已經最終判處有期徒刑</button>
+        </div>
+        <div class="q-exp">解析：<strong>偵查不公開避免未審先判；羈押因限制人身自由須由法官裁定</strong>（法院採法官保留原則），防止偵查權濫用並保障人權。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci39" data-cat="law" data-ans="3">
+        <p class="q-stem"><span class="q-tag">國民法官法</span>39. 2023 年正式施行的《國民法官法》，讓符合法定年齡（原則滿 23 歲）的一般國民與職業法官共同審理重大刑事案件，其最主要立法目的為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 全面廢除所有法律系畢業的職業法官</button>
+          <button type="button" class="q-opt" data-i="1">B. 讓受害者家屬直接決定刑期</button>
+          <button type="button" class="q-opt" data-i="2">C. 透過網路票選決定是否判死刑</button>
+          <button type="button" class="q-opt" data-i="3">D. 納入多元社會經驗與生活視角，提升司法透明度與公信力</button>
+        </div>
+        <div class="q-exp">解析：國民法官與職業法官共同評議（非純陪審團），目的在<strong>納入多元社會經驗與生活視角，提升司法透明度與公信力</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci40" data-cat="law" data-ans="1">
+        <p class="q-stem"><span class="q-tag">金錢處罰秒分</span>40. 酒駕未肇事可能同時面臨交通違規開單與法院刑事處罰；而民事上撞壞他人物品則須賠償修車費。這三種金錢給付「行政罰 → 刑罰 → 民事責任」依序名稱為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 罰金 → 罰鍰 → 損害賠償</button>
+          <button type="button" class="q-opt" data-i="1">B. 罰鍰 → 罰金 → 損害賠償（另緩刑是暫緩執行刑罰、易科罰金是以錢代短期自由刑）</button>
+          <button type="button" class="q-opt" data-i="2">C. 損害賠償 → 罰金 → 罰鍰</button>
+          <button type="button" class="q-opt" data-i="3">D. 罰鍰 → 損害賠償 → 罰金</button>
+        </div>
+        <div class="q-exp">解析：超高頻必背口訣：<strong>罰鍰 → 罰金 → 損害賠償（另緩刑是暫緩執行刑罰、易科罰金是以錢代短期自由刑）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci41" data-cat="law" data-ans="2">
+        <p class="q-stem"><span class="q-tag">少年司法</span>41. 依據《少年事件處理法》，15 歲少年觸法後，司法處理的核心精神為何，且法院最常採行下列哪一類措施？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 嚴懲重判優先，與成年人完全一樣處死刑</button>
+          <button type="button" class="q-opt" data-i="1">B. 公開少年全名與照片於新聞頭版</button>
+          <button type="button" class="q-opt" data-i="2">C. 保護優先（重教育輔導），多採保護處分如保護管束、安置輔導或感化教育</button>
+          <button type="button" class="q-opt" data-i="3">D. 一律移交監察院彈劾免除學籍</button>
+        </div>
+        <div class="q-exp">解析：少年司法強調<strong>保護優先（重教育輔導），多採保護處分如保護管束、安置輔導或感化教育</strong>，助其健全自我調整重返社會。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci42" data-cat="law" data-ans="0">
+        <p class="q-stem"><span class="q-tag">行政救濟</span>42. 某商家不服地方政府環保局開出的違法排汙罰鍰處分，決定依法尋求行政救濟。依據「訴願前置主義」，他應先走哪一步？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 先向原處分機關的上級機關提起「訴願」，不服再提「行政訴訟」</button>
+          <button type="button" class="q-opt" data-i="1">B. 直接向最高民事法院請求離婚</button>
+          <button type="button" class="q-opt" data-i="2">C. 先找立法院表決廢除罰單</button>
+          <button type="button" class="q-opt" data-i="3">D. 直接要求鄉鎮市調解委員會撤銷罰單</button>
+        </div>
+        <div class="q-exp">解析：對一般行政處分不服的標準順序為<strong>先向原處分機關的上級機關提起「訴願」，不服再提「行政訴訟」</strong>；若因公務員違法侵害權益致生損害，則可另循國家賠償途徑。</div>
+      </div>
+
+      <!-- 6. 經濟與全球化 (8) -->
+      <div class="q-item" data-qid="ci43" data-cat="econ" data-ans="1">
+        <p class="q-stem"><span class="q-tag">機會成本計算</span>43. 阿明週六有 2 小時空閒且只能選擇做「一件事」：①當家教賺 600 元、②去超商打工賺 400 元、③在家休息（主觀價值 250 元）。若他選擇去當家教，請問這次選擇的「機會成本」是多少？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 250 元</button>
+          <button type="button" class="q-opt" data-i="1">B. 400 元</button>
+          <button type="button" class="q-opt" data-i="2">C. 650 元</button>
+          <button type="button" class="q-opt" data-i="3">D. 1,250 元</button>
+        </div>
+        <div class="q-exp">解析：機會成本是指放棄的選項中「價值最高者」，不可加總所有放棄項目！放棄打工（400 元）與休息（250 元），取最高者＝<strong>400 元</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci44" data-cat="econ" data-ans="3">
+        <p class="q-stem"><span class="q-tag">利潤計算</span>44. 某商家販售每杯成本 50 元的環保杯，若採「方案甲」定價 80 元可賣出 100 個；改採「方案乙」定價 100 元可賣出 70 個。哪個方案獲利較高，利潤各是多少？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 方案甲較高（8,000 元＞7,000 元）</button>
+          <button type="button" class="q-opt" data-i="1">B. 兩方案利潤完全相同（皆為 3,000 元）</button>
+          <button type="button" class="q-opt" data-i="2">C. 方案甲較高（3,000 元＞2,500 元）</button>
+          <button type="button" class="q-opt" data-i="3">D. 方案乙較高（3,500 元＞3,000 元）</button>
+        </div>
+        <div class="q-exp">解析：利潤＝總收入−總成本。甲：(80−50)×100＝3,000 元；乙：(100−50)×70＝3,500 元，故<strong>方案乙較高（3,500 元＞3,000 元）</strong>。切勿只比銷貨收入（8,000 vs. 7,000）！</div>
+      </div>
+
+      <div class="q-item" data-qid="ci45" data-cat="econ" data-ans="0">
+        <p class="q-stem"><span class="q-tag">需求量 vs 需求變動</span>45. 在供需圖形上，「奶茶本身售價漲價導致顧客買得比較少」與「新聞報導某奶茶有益健康讓顧客大增」，在圖上分別造成什麼變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 前者為點沿原需求線移動（需求量減少）；後者為整條需求線向右平移（需求增加）</button>
+          <button type="button" class="q-opt" data-i="1">B. 兩者皆使整條需求線向左平移</button>
+          <button type="button" class="q-opt" data-i="2">C. 前者整條線右移；後者點沿線移動</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩者完全不會影響價格或數量</button>
+        </div>
+        <div class="q-exp">解析：超級經典考點：<strong>前者為點沿原需求線移動（需求量減少）；後者為整條需求線向右平移（需求增加）</strong>（非價格因素改變如偏好、所得才整條線移動）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci46" data-cat="econ" data-ans="2">
+        <p class="q-stem"><span class="q-tag">市場均衡與干預</span>46. 若政府為了保護消費者，將某民生商品強制規定「價格上限」且「低於」原本的市場均衡價格，通常會導致市場出現哪種失衡？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 供過於求（商品大量滯銷過剩）</button>
+          <button type="button" class="q-opt" data-i="1">B. 供給與需求立即完美相等</button>
+          <button type="button" class="q-opt" data-i="2">C. 供不應求（出現排隊搶購與短缺）</button>
+          <button type="button" class="q-opt" data-i="3">D. 廠商願意生產的數量大幅翻倍</button>
+        </div>
+        <div class="q-exp">解析：壓低售價使需求量增加、供給量減少，進而造成<strong>供不應求（出現排隊搶購與短缺）</strong>（甚至滋生黃牛黑市）；反之價格下限高於均衡價則會造成過剩。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci47" data-cat="econ" data-ans="1">
+        <p class="q-stem"><span class="q-tag">貨幣與中央銀行</span>47. 當一國發生嚴重「通貨膨脹（物價全面持續上漲）」時，中央銀行最常採行哪一項利率政策來降溫？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 大幅降息鼓勵民眾借錢搶購</button>
+          <button type="button" class="q-opt" data-i="1">B. 升息（提高利率，促使資金回流銀行以抑制過度消費與投資）</button>
+          <button type="button" class="q-opt" data-i="2">C. 廢除貨幣改回完全以物易物</button>
+          <button type="button" class="q-opt" data-i="3">D. 大量印鈔發給每位民眾十倍現金</button>
+        </div>
+        <div class="q-exp">解析：貨幣具交易媒介、計價單位與價值儲藏功能；央行在通膨過熱時常採取<strong>升息（提高利率，促使資金回流銀行以抑制過度消費與投資）</strong>，景氣低迷時則反向降息。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci48" data-cat="econ" data-ans="3">
+        <p class="q-stem"><span class="q-tag">比較利益與貿易</span>48. 即使甲國在生產「電腦」與「稻米」兩樣商品上都比乙國更有效率（都具絕對利益），兩國進行國際貿易是否仍有利？依據原則為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 完全沒必要貿易，甲國應該全部自己做</button>
+          <button type="button" class="q-opt" data-i="1">B. 乙國完全沒有辦法出口任何商品</button>
+          <button type="button" class="q-opt" data-i="2">C. 只能比誰的人口較多</button>
+          <button type="button" class="q-opt" data-i="3">D. 仍有利！依「比較利益原則」，雙方各專精於機會成本相對較低的商品</button>
+        </div>
+        <div class="q-exp">解析：貿易關鍵在相對效率而非絕對高低：<strong>仍有利！依「比較利益原則」，雙方各專精於機會成本相對較低的商品</strong>再交換，總產量與雙方福祉都能提升。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci49" data-cat="econ" data-ans="0">
+        <p class="q-stem"><span class="q-tag">市場失靈與外部性</span>49. 工廠偷排廢氣傷害周邊居民健康（外部成本），以及路燈與國防具備「非排他性與非敵對性」（公共財），政府通常如何矯正市場失靈？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 對外部成本課稅或管制；由政府出資提供公共財並對外部效益給予補貼</button>
+          <button type="button" class="q-opt" data-i="1">B. 補助排汙工廠排放更多廢氣</button>
+          <button type="button" class="q-opt" data-i="2">C. 禁止任何人接種傳染病疫苗</button>
+          <button type="button" class="q-opt" data-i="3">D. 完全交給市場自由放任不須政府介入</button>
+        </div>
+        <div class="q-exp">解析：為彌補市場失靈，政府須<strong>對外部成本課稅或管制；由政府出資提供公共財並對外部效益給予補貼</strong>（解決搭便車問題與資源錯置）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ci50" data-cat="econ" data-ans="2">
+        <p class="q-stem"><span class="q-tag">國際組織與全球在地化</span>50. 速食品牌進入臺灣市場時，配合本地口味推出「椒麻雞腿堡」與「地瓜薯條」；而臺灣目前也以「臺澎金馬個別關稅領域」身分參與世界貿易組織（WTO）。這兩者分別代表何種概念？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 我族中心主義、非政府組織（NGO）</button>
+          <button type="button" class="q-opt" data-i="1">B. 閉關鎖國、雙邊軍事同盟</button>
+          <button type="button" class="q-opt" data-i="2">C. 全球在地化（Glocalization）、政府間國際組織（IGO）</button>
+          <button type="button" class="q-opt" data-i="3">D. 文化單一化、地方自治團體</button>
+        </div>
+        <div class="q-exp">解析：跨國企業結合當地文化調整產品即是<strong>全球在地化（Glocalization），WTO 則為由各國政府／關稅領域組成的政府間國際組織（IGO）</strong>（對比無國界醫生等民間 NGO）。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
