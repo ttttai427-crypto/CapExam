@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・地理會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・地理會考 50 題實戰題庫｜含地圖比例尺時區與臺灣自然、臺灣人文產業聚落、中國自然與人口資源、中國分區與東北亞、東南亞南亞西亞北非、歐美非大洋洲與全球議題，支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・地理會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・地理會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・地理會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="geography_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="geography_grade7_8_a_plus.html">進階 A++</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="tw_nat">地圖時區與臺灣自然（10）</button>
+        <button type="button" class="chip" data-cat="tw_hum">臺灣人文產業聚落（8）</button>
+        <button type="button" class="chip" data-cat="cn_nat">中國自然與人口資源（10）</button>
+        <button type="button" class="chip" data-cat="cn_reg">中國分區與東北亞（6）</button>
+        <button type="button" class="chip" data-cat="asia">東南亞南亞西亞北非（8）</button>
+        <button type="button" class="chip" data-cat="world">歐美非大洋洲與全球（8）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 地圖比例尺時區與臺灣自然 (10) -->
+      <div class="q-item" data-qid="ge01" data-cat="tw_nat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">比例尺</span>1. 在一張比例尺 1：25,000 的地圖上，甲、乙兩地點的直線距離為 4 公分，請問實際距離是多少？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 100 公尺</button>
+          <button type="button" class="q-opt" data-i="1">B. 1 公里</button>
+          <button type="button" class="q-opt" data-i="2">C. 2.5 公里</button>
+          <button type="button" class="q-opt" data-i="3">D. 10 公里</button>
+        </div>
+        <div class="q-exp">解析：1：25,000 代表圖上 1 公分等於實際 25,000 公分（250 公尺）。4 × 250 公尺 ＝ 1,000 公尺 ＝ <strong>1 公里</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge02" data-cat="tw_nat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">時區換算</span>2. 臺灣標準時間以東經 120°（UTC+8）為準，紐約以西經 75°（UTC−5）為準。當臺灣為週一晚上 20：00 時，紐約標準時間為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 週二早上 09：00</button>
+          <button type="button" class="q-opt" data-i="1">B. 週日晚上 20：00</button>
+          <button type="button" class="q-opt" data-i="2">C. 週一下午 15：00</button>
+          <button type="button" class="q-opt" data-i="3">D. 週一早上 07：00</button>
+        </div>
+        <div class="q-exp">解析：兩地經度差 120° ＋ 75° ＝ 195°，時差 195° ÷ 15° ＝ 13 小時，且臺灣在東較快 13 小時；20：00 − 13 小時 ＝ <strong>週一早上 07：00</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge03" data-cat="tw_nat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">國際換日線</span>3. 一架班機於週五下午從東京起飛，「由西向東」飛越約 180° 國際換日線前往夏威夷，乘客手錶的日期應如何調整？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 日期減一天（改為週四）</button>
+          <button type="button" class="q-opt" data-i="1">B. 日期加一天（改為週六）</button>
+          <button type="button" class="q-opt" data-i="2">C. 日期加兩天（改為週日）</button>
+          <button type="button" class="q-opt" data-i="3">D. 日期完全不用變動</button>
+        </div>
+        <div class="q-exp">解析：約 180° 國際換日線西側（東半球）日期較東側（西半球）快一天，因此由西向東跨越時必須<strong>日期減一天（改為週四）</strong>。注意換日線會配合島嶼國界微調，並非完全筆直落在 180° 經線上。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge04" data-cat="tw_nat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">等高線</span>4. 判讀等高線地形圖時，下列關於地形特徵的描述何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 等高線愈稀疏，代表坡度愈陡峭</button>
+          <button type="button" class="q-opt" data-i="1">B. 兩條不同高度的等高線通常會交錯重疊</button>
+          <button type="button" class="q-opt" data-i="2">C. V 字形尖端指向高處為河谷，指向低處為山脊</button>
+          <button type="button" class="q-opt" data-i="3">D. 河水會沿著山脊的頂端往下奔流</button>
+        </div>
+        <div class="q-exp">解析：<strong>V 字形尖端指向高處為河谷，指向低處為山脊</strong>（河谷容易集水形成溪流）；等高線愈密代表坡度愈陡，愈疏代表愈緩。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge05" data-cat="tw_nat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">臺灣位置</span>5. 臺灣本島約位於北緯 22°–25°、東經 120°–122°，關於其地理位置與海域範圍何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 屬於南半球與西半球，赤道橫貫中部</button>
+          <button type="button" class="q-opt" data-i="1">B. 位於東亞島弧中樞，領海基線向外延伸 200 浬為經濟海域</button>
+          <button type="button" class="q-opt" data-i="2">C. 全部領土皆位於溫帶，無熱帶氣候區</button>
+          <button type="button" class="q-opt" data-i="3">D. 領海範圍寬達 200 浬，外國船隻不得無害通過</button>
+        </div>
+        <div class="q-exp">解析：臺灣<strong>位於東亞島弧中樞，領海基線向外延伸 200 浬為經濟海域</strong>（領海本身僅為 12 浬）；北回歸線通過臺灣中南部，使南部屬熱帶、北部屬副熱帶。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge06" data-cat="tw_nat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">海岸與離島</span>6. 下列關於臺灣各地海岸類型與離島成因的配對，何者完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 北部沙岸、西部岬灣、東部珊瑚礁、南部斷層</button>
+          <button type="button" class="q-opt" data-i="1">B. 澎湖群島＝大陸島；金門馬祖＝火山島</button>
+          <button type="button" class="q-opt" data-i="2">C. 小琉球＝大陸島；蘭嶼綠島＝珊瑚礁島</button>
+          <button type="button" class="q-opt" data-i="3">D. 北部岬灣、西部沙岸、東部斷層、南部珊瑚礁；澎湖為火山島</button>
+        </div>
+        <div class="q-exp">解析：標準配對為<strong>北部岬灣、西部沙岸、東部斷層、南部珊瑚礁；澎湖為火山島</strong>（玄武岩方山）；金門、馬祖屬大陸島，小琉球屬珊瑚礁島。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge07" data-cat="tw_nat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">臺灣氣候</span>7. 基隆與宜蘭在冬季仍然經常陰雨綿綿，甚至出現「基隆雨都」稱號，主要降雨成因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 東北季風遇山地抬升形成的地形雨</button>
+          <button type="button" class="q-opt" data-i="1">B. 夏季高溫地面加熱引發的對流雨</button>
+          <button type="button" class="q-opt" data-i="2">C. 西南季風吹襲產生的迎風面雨</button>
+          <button type="button" class="q-opt" data-i="3">D. 冬季高頻度颱風直接登陸帶來的颱風雨</button>
+        </div>
+        <div class="q-exp">解析：臺灣冬季盛行東北季風，經過海面吸收水氣後在東北部迎風坡抬升凝結，造成<strong>東北季風遇山地抬升形成的地形雨</strong>；中南部則處背風面乾燥少雨。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge08" data-cat="tw_nat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">鄰近洋流</span>8. 關於影響臺灣與東北亞海域的洋流，下列敘述何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 黑潮是夏季源自極地的寒流，沿西部南下</button>
+          <button type="button" class="q-opt" data-i="1">B. 中國沿岸流是終年北上的暖流，調節東部氣候</button>
+          <button type="button" class="q-opt" data-i="2">C. 黑潮為暖流、親潮為寒流，兩者交會利於漁場形成</button>
+          <button type="button" class="q-opt" data-i="3">D. 洋流只影響海水顏色，與沿岸魚群分布無關</button>
+        </div>
+        <div class="q-exp">解析：<strong>黑潮為暖流、親潮為寒流，兩者交會利於漁場形成</strong>（如日本北海道外海寒暖流交會）；中國沿岸流則是冬季沿臺灣西部南下的冷流。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge09" data-cat="tw_nat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">臺灣水文</span>9. 臺灣多數河川具有「坡陡流急、長度短、含沙量大、流量季節變化大」的特徵，這對水資源利用帶來哪一項挑戰？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 河川終年水量平穩，極適合大型貨輪內河航運</button>
+          <button type="button" class="q-opt" data-i="1">B. 豐水期水流湍急難以蓄留、水庫容易淤積，枯水期易缺水</button>
+          <button type="button" class="q-opt" data-i="2">C. 全年河川皆處於結冰狀態，無法供農業灌溉</button>
+          <button type="button" class="q-opt" data-i="3">D. 降雨直接全數滲入地下，完全不會引發洪患</button>
+        </div>
+        <div class="q-exp">解析：臺灣山高河短且雨量集中在夏秋，造成<strong>豐水期水流湍急難以蓄留、水庫容易淤積，枯水期易缺水</strong>，因此需仰賴水庫調蓄與節水管理。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge10" data-cat="tw_nat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">自然災害</span>10. 臺灣山區在地震過後若遇上颱風豪雨，最常發生「土石流」災害。下列哪三項是形成土石流的主要條件？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 平坦地形、茂密森林、乾燥無雨</button>
+          <button type="button" class="q-opt" data-i="1">B. 珊瑚礁海岸、海平面上升、強烈季風</button>
+          <button type="button" class="q-opt" data-i="2">C. 寒冷高緯、長時期降雪、河流封凍</button>
+          <button type="button" class="q-opt" data-i="3">D. 陡峭坡地、充足鬆散土石、短時間強降雨</button>
+        </div>
+        <div class="q-exp">解析：土石流三大形成條件為<strong>陡峭坡地、充足鬆散土石、短時間強降雨</strong>；地震震鬆岩層或過度開墾破壞水土保持，都會大幅提高土石流風險。</div>
+      </div>
+
+      <!-- 2. 臺灣人文產業聚落 (8) -->
+      <div class="q-item" data-qid="ge11" data-cat="tw_hum" data-ans="0">
+        <p class="q-stem"><span class="q-tag">人口變遷</span>11. 某縣市一年內出生 2,000 人、死亡 3,500 人、移入 4,200 人、移出 1,700 人。該縣市總人口的變化為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 自然增加 −1,500 人，社會增加 +2,500 人，總計增加 1,000 人</button>
+          <button type="button" class="q-opt" data-i="1">B. 自然增加 +1,500 人，社會增加 −2,500 人，總計減少 1,000 人</button>
+          <button type="button" class="q-opt" data-i="2">C. 總人口增加 4,000 人</button>
+          <button type="button" class="q-opt" data-i="3">D. 總人口完全不變</button>
+        </div>
+        <div class="q-exp">解析：自然增加＝出生−死亡＝2,000−3,500＝−1,500；社會增加＝移入−移出＝4,200−1,700＝+2,500；總變化＝<strong>自然增加 −1,500 人，社會增加 +2,500 人，總計增加 1,000 人</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge12" data-cat="tw_hum" data-ans="2">
+        <p class="q-stem"><span class="q-tag">人口金字塔</span>12. 觀察臺灣近年的人口金字塔，底部日益縮小、頂端逐漸變寬，代表臺灣正同時面臨哪兩項人口現象？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 出生率飆升與人口年輕化</button>
+          <button type="button" class="q-opt" data-i="1">B. 扶養比大幅下降與壯年人口過剩</button>
+          <button type="button" class="q-opt" data-i="2">C. 少子化與高齡化，扶養比逐年攀升</button>
+          <button type="button" class="q-opt" data-i="3">D. 總人口快速爆發且長照需求消失</button>
+        </div>
+        <div class="q-exp">解析：底部縮小＝幼年人口減少（少子化）、頂端變寬＝老年人口比例上升（高齡化），整體呈現<strong>少子化與高齡化，扶養比逐年攀升</strong>的趨勢。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge13" data-cat="tw_hum" data-ans="1">
+        <p class="q-stem"><span class="q-tag">交通與空間</span>13. 臺灣高鐵通車後，臺北到高雄的搭乘時間縮短至約 1.5–2 小時，地理學上稱這種「時間距離大幅縮短」的現象為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 實際里程歸零</button>
+          <button type="button" class="q-opt" data-i="1">B. 時空收斂（並可能引發都會區磁吸效應）</button>
+          <button type="button" class="q-opt" data-i="2">C. 區域氣候均衡化</button>
+          <button type="button" class="q-opt" data-i="3">D. 人口金字塔倒轉</button>
+        </div>
+        <div class="q-exp">解析：高速運輸並未縮短實際公里數，卻大幅壓縮旅行時間，形成<strong>時空收斂（並可能引發都會區磁吸效應）</strong>，使資金與就業機會更易向大都會集中。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge14" data-cat="tw_hum" data-ans="3">
+        <p class="q-stem"><span class="q-tag">一級產業</span>14. 面對加入 WTO 後廉價進口農產品的競爭，加上國內工資高漲與農地零碎，臺灣農業最合適的轉型方向為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 全面改採低價大量單一作物粗放經營</button>
+          <button type="button" class="q-opt" data-i="1">B. 放棄品質檢驗以壓低所有成本</button>
+          <button type="button" class="q-opt" data-i="2">C. 砍伐所有保安林擴建大片牧場</button>
+          <button type="button" class="q-opt" data-i="3">D. 朝精緻農業、休閒農業與產銷履歷高附加價值發展</button>
+        </div>
+        <div class="q-exp">解析：臺灣無法與美國、澳洲拚土地面積與低價規模，必須<strong>朝精緻農業、休閒農業與產銷履歷高附加價值發展</strong>，強化品質與品牌信任度。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge15" data-cat="tw_hum" data-ans="0">
+        <p class="q-stem"><span class="q-tag">工業區位</span>15. 下列四種工廠在選擇設廠地點時，與其「主要考量區位因素」的配對何者最正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 甘蔗製糖廠＝原料區位；半導體晶圓廠＝技術人才區位</button>
+          <button type="button" class="q-opt" data-i="1">B. 每日鮮食便當廠＝動力區位；煉鋁廠＝原料區位</button>
+          <button type="button" class="q-opt" data-i="2">C. 甘蔗製糖廠＝市場區位；半導體晶圓廠＝廉價勞力區位</button>
+          <button type="button" class="q-opt" data-i="3">D. 飲料裝瓶廠＝技術區位；麵包店＝動力區位</button>
+        </div>
+        <div class="q-exp">解析：甘蔗體積重且加工後重量大減，因此<strong>甘蔗製糖廠＝原料區位；半導體晶圓廠＝技術人才區位</strong>；鮮食便當與麵包屬市場區位，煉鋁耗電屬動力區位。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge16" data-cat="tw_hum" data-ans="2">
+        <p class="q-stem"><span class="q-tag">鄉村聚落</span>16. 臺灣西南部嘉南平原早期多呈現房屋密集的「集村」，而桃園臺地與宜蘭平原卻常見房屋零散的「散村」，最關鍵的自然與人文因素為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 嘉南平原終年降雨均勻；桃園臺地乾旱缺水</button>
+          <button type="button" class="q-opt" data-i="1">B. 散村一定是因為治安極度混亂</button>
+          <button type="button" class="q-opt" data-i="2">C. 水源取得便利性（水源集中或防禦考量易形成集村）</button>
+          <button type="button" class="q-opt" data-i="3">D. 集村皆位於海拔三千公尺以上高山</button>
+        </div>
+        <div class="q-exp">解析：<strong>水源取得便利性（水源集中或防禦考量易形成集村）</strong>；反之若如桃園臺地埤塘分散或宜蘭平原處處有水且需墊高地基防洪，居民易沿耕地分散居住形成散村。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge17" data-cat="tw_hum" data-ans="1">
+        <p class="q-stem"><span class="q-tag">產業結構</span>17. 經濟高度開發的現代臺灣社會中，哪一級產業的就業人口與產值占比最高，且常與都市化發展密不可分？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 一級產業（農、林、漁、牧業）</button>
+          <button type="button" class="q-opt" data-i="1">B. 三級產業（服務業：金融、零售、醫療、觀光、資訊服務）</button>
+          <button type="button" class="q-opt" data-i="2">C. 傳統採礦與伐木業</button>
+          <button type="button" class="q-opt" data-i="3">D. 遊牧畜牧業</button>
+        </div>
+        <div class="q-exp">解析：隨經濟升級與都市化程度提高，臺灣已以<strong>三級產業（服務業：金融、零售、醫療、觀光、資訊服務）</strong>為主力，就業占比超過六成。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge18" data-cat="tw_hum" data-ans="3">
+        <p class="q-stem"><span class="q-tag">區域發展</span>18. 臺灣人口與工商業高度集中於西部平原與北部都會區，東部（花東）開發相對緩慢的主要限制因素為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 東部完全沒有降雨，屬於沙漠氣候</button>
+          <button type="button" class="q-opt" data-i="1">B. 東部位於北極圈附近，長年冰雪覆蓋</button>
+          <button type="button" class="q-opt" data-i="2">C. 東部人口密度高於臺北盆地</button>
+          <button type="button" class="q-opt" data-i="3">D. 中央山脈阻隔造成交通不便與平原腹地狹小</button>
+        </div>
+        <div class="q-exp">解析：<strong>中央山脈阻隔造成交通不便與平原腹地狹小</strong>，加上海岸陡峭不利興建大型商港，導致花東人口外流，適合發展觀光、生態農業與地方創生。</div>
+      </div>
+
+      <!-- 3. 中國自然與人口資源 (10) -->
+      <div class="q-item" data-qid="ge19" data-cat="cn_nat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">中國位置時區</span>19. 中國東西橫跨五個時區，卻全國統一採用東經 120° 的「北京時間」。這會造成最西邊新疆地區出現哪一種生活現象？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 新疆比北京早三個小時天亮</button>
+          <button type="button" class="q-opt" data-i="1">B. 全中國每一天都同時日出日落</button>
+          <button type="button" class="q-opt" data-i="2">C. 新疆的日出、午休與日落時刻普遍比北京晚約 2–3 小時</button>
+          <button type="button" class="q-opt" data-i="3">D. 新疆位於西半球，日期比北京少一天</button>
+        </div>
+        <div class="q-exp">解析：地球由西向東自轉，東邊較早看到太陽；新疆位於北京以西，統一使用北京時間會使<strong>新疆的日出、午休與日落時刻普遍比北京晚約 2–3 小時</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge20" data-cat="cn_nat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">中國地形</span>20. 中國地勢「西高東低，呈三大階梯狀下降」，這種地形配置帶來的最重要正面影響為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 利於海洋水氣深入內陸、大河東流，且階梯交界處水力發電豐富</button>
+          <button type="button" class="q-opt" data-i="1">B. 完全阻擋所有夏季季風進入中國境內</button>
+          <button type="button" class="q-opt" data-i="2">C. 導致中國所有大河皆向西流入歐洲</button>
+          <button type="button" class="q-opt" data-i="3">D. 使西部青藏高原成為全中國最溫暖的低窪平原</button>
+        </div>
+        <div class="q-exp">解析：地勢西高東低<strong>利於海洋水氣深入內陸、大河東流，且階梯交界處水力發電豐富</strong>（如長江上游三峽水電站即利用落差發電）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge21" data-cat="cn_nat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">中國氣候景觀</span>21. 從中國東部沿海一路往西北內陸前進，隨著距離海洋愈來愈遠、降雨逐漸減少，天然植被景觀依序如何變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 沙漠 → 草原 → 森林</button>
+          <button type="button" class="q-opt" data-i="1">B. 森林 → 草原 → 沙漠</button>
+          <button type="button" class="q-opt" data-i="2">C. 冰河 → 熱帶雨林 → 草原</button>
+          <button type="button" class="q-opt" data-i="3">D. 全部皆為茂密熱帶雨林</button>
+        </div>
+        <div class="q-exp">解析：水氣自太平洋吹入後隨距海漸遠及山地阻擋而遞減，植被呈現<strong>森林 → 草原 → 沙漠</strong>的規律演替。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge22" data-cat="cn_nat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">重要地理界線</span>22. 中國最重要的南北地理分界線「秦嶺—淮河」（約 1 月均溫 0°C、年雨量 750–800mm），在農業上有何對比？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 以南種小麥旱田；以北種水稻水田</button>
+          <button type="button" class="q-opt" data-i="1">B. 南北兩側皆完全無法種植糧食作物</button>
+          <button type="button" class="q-opt" data-i="2">C. 以北冬季溫暖終年不結冰；以南終年冰封</button>
+          <button type="button" class="q-opt" data-i="3">D. 以南濕潤多雨多水田種稻；以北半濕潤多旱田種麥</button>
+        </div>
+        <div class="q-exp">解析：秦嶺—淮河線是水熱條件關鍵分界，<strong>以南濕潤多雨多水田種稻；以北半濕潤多旱田種麥</strong>，也造成傳統飲食「南米北麵」的差異。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge23" data-cat="cn_nat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">中國水文</span>23. 黃河在下游華北平原經常氾濫成災，形成河床高出兩側平地數公尺的「地上懸河」，最直接的成因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 中游流經黃土高原挾帶大量泥沙，下游坡緩流速減慢淤積而成</button>
+          <button type="button" class="q-opt" data-i="1">B. 下游受太平洋海嘯衝擊堆高珊瑚礁</button>
+          <button type="button" class="q-opt" data-i="2">C. 上游完全沒有降雨也不曾流過黃土區</button>
+          <button type="button" class="q-opt" data-i="3">D. 華北平原海拔高於青藏高原</button>
+        </div>
+        <div class="q-exp">解析：黃河<strong>中游流經黃土高原挾帶大量泥沙，下游坡緩流速減慢淤積而成</strong>，只能不斷加高堤防，一旦決堤便釀成嚴重水患。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge24" data-cat="cn_nat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">中國人口線</span>24. 中國人口地理分界線「黑河—騰衝線」顯示，絕大多數人口集中於該線哪一側，以及原因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 西北部；因地形平坦且終年高溫多雨</button>
+          <button type="button" class="q-opt" data-i="1">B. 兩側人口密度完全平均，各占五成</button>
+          <button type="button" class="q-opt" data-i="2">C. 東南部；因季風氣候溫暖濕潤、平原廣闊且交通便利</button>
+          <button type="button" class="q-opt" data-i="3">D. 僅集中於青藏高原上</button>
+        </div>
+        <div class="q-exp">解析：黑河—騰衝線以<strong>東南部；因季風氣候溫暖濕潤、平原廣闊且交通便利</strong>，養活超過九成人口；西北部則受乾燥與高寒限制而地廣人稀。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge25" data-cat="cn_nat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">人口政策與民族</span>25. 中國長期推行「一胎化」政策後，近年轉而開放生育三孩，主要是為了解決哪兩項嚴重的人口結構問題？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 出生率過高與土地面積不足</button>
+          <button type="button" class="q-opt" data-i="1">B. 少子高齡化加速與勞動力萎縮（加上性別比失衡）</button>
+          <button type="button" class="q-opt" data-i="2">C. 少數民族全部遷出邊疆地區</button>
+          <button type="button" class="q-opt" data-i="3">D. 東部沿海完全無人居住</button>
+        </div>
+        <div class="q-exp">解析：長期限制生育導致人口紅利消退、<strong>少子高齡化加速與勞動力萎縮（加上性別比失衡）</strong>，因此政府鬆綁生育政策；而少數民族多分布於西南、西北、東北邊疆。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge26" data-cat="cn_nat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">中國產業</span>26. 1978 年後中國於東南沿海設立「經濟特區」（如深圳）並迅速崛起為「世界工廠」，早期最關鍵的區位優勢為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 擁有全世界最高薪資的老年勞工</button>
+          <button type="button" class="q-opt" data-i="1">B. 深居內陸沙漠且完全不與外界通商</button>
+          <button type="button" class="q-opt" data-i="2">C. 禁止所有外商與海外華人投資</button>
+          <button type="button" class="q-opt" data-i="3">D. 政策優惠、充足低廉勞力與鄰近港臺及海運便利</button>
+        </div>
+        <div class="q-exp">解析：早期吸引外資設廠的優勢在於<strong>政策優惠、充足低廉勞力與鄰近港臺及海運便利</strong>；近年隨沿海工資上漲，產業開始往內陸或東南亞遷移並推動科技升級。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge27" data-cat="cn_nat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">跨區調配工程</span>27. 中國推行「南水北調、西氣東輸、西電東送」三大工程，其共同的地理背景為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 天然資源與水資源空間分布不均，與東部人口經濟需求區錯位</button>
+          <button type="button" class="q-opt" data-i="1">B. 華北地區常年降雨過多需要往南方排水</button>
+          <button type="button" class="q-opt" data-i="2">C. 東部沿海擁有全中國最多未開發的油氣田</button>
+          <button type="button" class="q-opt" data-i="3">D. 為了減少中國各地區的交通聯繫</button>
+        </div>
+        <div class="q-exp">解析：中國呈現南多水北缺水、西多能源東需能源，因此三大工程皆為了解決<strong>天然資源與水資源空間分布不均，與東部人口經濟需求區錯位</strong>的難題。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge28" data-cat="cn_nat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">環境爭議</span>28. 下列關於中國重大開發與環境問題的因果配對，何者最符合地理事實？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 西北過度放牧 → 導致沿海發生海嘯</button>
+          <button type="button" class="q-opt" data-i="1">B. 三峽大壩興建 → 使長江洄游魚類數量暴增十倍</button>
+          <button type="button" class="q-opt" data-i="2">C. 西北乾燥區過度放牧開墾 → 加速沙漠化並助長春季沙塵暴</button>
+          <button type="button" class="q-opt" data-i="3">D. 燃煤發電與工業排放 → 使霧霾與酸雨徹底消失</button>
+        </div>
+        <div class="q-exp">解析：生態破壞主因為<strong>西北乾燥區過度放牧開墾 → 加速沙漠化並助長春季沙塵暴</strong>；燃煤排放會加劇霧霾酸雨，三峽大壩雖利發電防洪卻衝擊洄游魚類與下游泥沙生態。</div>
+      </div>
+
+      <!-- 4. 中國分區與東北亞 (6) -->
+      <div class="q-item" data-qid="ge29" data-cat="cn_reg" data-ans="1">
+        <p class="q-stem"><span class="q-tag">中國南北分區</span>29. 比較中國的「南部地區」與「北部地區」，下列哪一項敘述完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 南部屬溫帶大陸性氣候，一年一穫</button>
+          <button type="button" class="q-opt" data-i="1">B. 南部丘陵與河網密布、生長期長（一年二至三穫）；北部平原廣闊種麥</button>
+          <button type="button" class="q-opt" data-i="2">C. 北部終年高溫多雨，盛產甘蔗與橡膠</button>
+          <button type="button" class="q-opt" data-i="3">D. 南部所有河流冬季皆會結厚冰</button>
+        </div>
+        <div class="q-exp">解析：<strong>南部丘陵與河網密布、生長期長（一年二至三穫）；北部平原廣闊種麥</strong>（華北一年二穫或兩年三穫，東北因高緯度為一年一穫）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge30" data-cat="cn_reg" data-ans="3">
+        <p class="q-stem"><span class="q-tag">中國西部地區</span>30. 新疆地區居民利用地下渠道「坎兒井」將高山融雪引流灌溉綠洲農作物，主要目的是什麼？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 增加冬季河水的結冰面積</button>
+          <button type="button" class="q-opt" data-i="1">B. 引進太平洋海水進行養殖</button>
+          <button type="button" class="q-opt" data-i="2">C. 讓所有農田直接暴露在強烈日照下加速蒸發</button>
+          <button type="button" class="q-opt" data-i="3">D. 減少水資源在乾燥高溫氣候下的大量蒸發</button>
+        </div>
+        <div class="q-exp">解析：新疆深居內陸、晴朗乾燥，地下引水可<strong>減少水資源在乾燥高溫氣候下的大量蒸發</strong>；當地日夜溫差大也讓哈密瓜與葡萄特別香甜。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge31" data-cat="cn_reg" data-ans="0">
+        <p class="q-stem"><span class="q-tag">日本工業區位</span>31. 日本的現代化重工業帶（如京濱、阪神工業區）高度集中於「太平洋與瀨戶內海沿岸」，而非內陸山區，最關鍵的原因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 國內礦產原料貧乏且市場仰賴外銷，臨海便於海運進出口</button>
+          <button type="button" class="q-opt" data-i="1">B. 內陸地區沒有任何陸地交通</button>
+          <button type="button" class="q-opt" data-i="2">C. 臨海地區完全不會受到颱風與地震影響</button>
+          <button type="button" class="q-opt" data-i="3">D. 日本是世界最大的煤鐵石油自給出口國</button>
+        </div>
+        <div class="q-exp">解析：日本屬典型「進口原料→加工製造→出口成品」模式，因<strong>國內礦產原料貧乏且市場仰賴外銷，臨海便於海運進出口</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge32" data-cat="cn_reg" data-ans="2">
+        <p class="q-stem"><span class="q-tag">朝鮮半島</span>32. 關於朝鮮半島南、北兩側（南韓與北韓）的地理條件與經濟特色對比，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 南韓緯度較高氣候最冷，重工業以計畫經濟為主</button>
+          <button type="button" class="q-opt" data-i="1">B. 北韓以半導體出口與流行文化全球聞名</button>
+          <button type="button" class="q-opt" data-i="2">C. 北韓山地多且煤鐵資源較豐富；南韓科技電子與文化產業發達</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩國人口金字塔皆呈現出生率極高、無老化現象</button>
+        </div>
+        <div class="q-exp">解析：<strong>北韓山地多且煤鐵資源較豐富；南韓科技電子與文化產業發達</strong>，而南韓與日本目前同樣面臨嚴重的少子高齡化挑戰。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge33" data-cat="cn_reg" data-ans="1">
+        <p class="q-stem"><span class="q-tag">日本氣候</span>33. 日本本州「日本海沿岸」（如新潟）每逢冬季常降下數公尺大雪，形成著名的「豪雪地帶」，主要原因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 夏季西南季風吹過赤道帶來豪雪</button>
+          <button type="button" class="q-opt" data-i="1">B. 冬季西北季風經過日本海吸收水氣，遇山地抬升降雪</button>
+          <button type="button" class="q-opt" data-i="2">C. 日本海全年封凍造成高溫對流</button>
+          <button type="button" class="q-opt" data-i="3">D. 位居太平洋背風面乾燥少雪</button>
+        </div>
+        <div class="q-exp">解析：<strong>冬季西北季風經過日本海吸收水氣，遇山地抬升降雪</strong>；反觀太平洋岸因位處背風側，冬季反而相對晴朗乾燥。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge34" data-cat="cn_reg" data-ans="3">
+        <p class="q-stem"><span class="q-tag">青藏與高地</span>34. 中國青藏高原有「世界屋脊」之稱，雖然緯度與長江中下游相近，夏季平均氣溫卻遠低於長江流域，主要影響因素為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 受到極地親潮寒流直接覆蓋</button>
+          <button type="button" class="q-opt" data-i="1">B. 當地全年完全沒有日照</button>
+          <button type="button" class="q-opt" data-i="2">C. 位於南半球季節與中國東部相反</button>
+          <button type="button" class="q-opt" data-i="3">D. 平均海拔高達 4,000 公尺以上（垂直氣候使氣溫隨高度遞減）</button>
+        </div>
+        <div class="q-exp">解析：青藏高原<strong>平均海拔高達 4,000 公尺以上（垂直氣候使氣溫隨高度遞減）</strong>，平均每上升 1,000 公尺氣溫約下降 6°C，因此形成高寒氣候與代表牲畜犛牛。</div>
+      </div>
+
+      <!-- 5. 東南亞南亞西亞北非 (8) -->
+      <div class="q-item" data-qid="ge35" data-cat="asia" data-ans="0">
+        <p class="q-stem"><span class="q-tag">東南亞河川</span>35. 中南半島呈現「山河相間、南北縱列」的地形，其中流經最多國家、對沿岸農業與漁業至關重要的國際河川為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 湄公河</button>
+          <button type="button" class="q-opt" data-i="1">B. 恆河</button>
+          <button type="button" class="q-opt" data-i="2">C. 尼羅河</button>
+          <button type="button" class="q-opt" data-i="3">D. 亞馬孫河</button>
+        </div>
+        <div class="q-exp">解析：<strong>湄公河</strong>源自中國（瀾滄江），流經緬、寮、泰、柬、越五國，上游建水壩常引發下游水資源與泥沙沉積減少的國際爭議。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge36" data-cat="asia" data-ans="2">
+        <p class="q-stem"><span class="q-tag">東南亞航道與分工</span>36. 東南亞位於亞洲與大洋洲、太平洋與印度洋之間，其中連接兩大洋的最關鍵海峽與近年區域合作組織分別為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 荷莫茲海峽與歐盟（EU）</button>
+          <button type="button" class="q-opt" data-i="1">B. 蘇伊士運河與華約</button>
+          <button type="button" class="q-opt" data-i="2">C. 馬六甲海峽與東南亞國協（ASEAN）</button>
+          <button type="button" class="q-opt" data-i="3">D. 白令海峽與北約（NATO）</button>
+        </div>
+        <div class="q-exp">解析：<strong>馬六甲海峽與東南亞國協（ASEAN）</strong>分別是東亞油輪航運咽喉與重要區域經貿組織，加上勞力相對低廉，成為許多跨國企業分散供應鏈的新據點。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge37" data-cat="asia" data-ans="1">
+        <p class="q-stem"><span class="q-tag">東南亞農業</span>37. 印尼、馬來西亞等地常見大片單一栽培油棕、橡膠與咖啡的「熱帶栽培業」，這類農業模式潛藏哪一項主要經濟風險？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 產量太低導致當地居民連水稻都買不到</button>
+          <button type="button" class="q-opt" data-i="1">B. 出口過度集中少數作物，易受國際價格波動衝擊且破壞熱帶雨林</button>
+          <button type="button" class="q-opt" data-i="2">C. 需要每年經歷冰河封凍才能收成</button>
+          <button type="button" class="q-opt" data-i="3">D. 無法外銷，只能供農場自己食用</button>
+        </div>
+        <div class="q-exp">解析：熱帶栽培業採大規模單一經濟作物經營，雖利於外銷創匯，但<strong>出口過度集中少數作物，易受國際價格波動衝擊且破壞熱帶雨林</strong>（造成棲地消失與霧霾）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge38" data-cat="asia" data-ans="3">
+        <p class="q-stem"><span class="q-tag">南亞自然</span>38. 南亞北部高聳的喜馬拉雅山脈，對印度半島氣候造成的顯著影響為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 徹底阻擋印度洋的西南季風，使印度變全沙漠</button>
+          <button type="button" class="q-opt" data-i="1">B. 使印度冬季比西伯利亞更寒冷</button>
+          <button type="button" class="q-opt" data-i="2">C. 讓南亞全年溫度零下 20°C</button>
+          <button type="button" class="q-opt" data-i="3">D. 阻擋北方冷空氣南下，並抬升夏季西南季風帶來豐沛地形雨</button>
+        </div>
+        <div class="q-exp">解析：喜馬拉雅山脈一方面<strong>阻擋北方冷空氣南下，並抬升夏季西南季風帶來豐沛地形雨</strong>；但若西南季風過強或過弱，便容易引發印度洪災或乾旱。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge39" data-cat="asia" data-ans="0">
+        <p class="q-stem"><span class="q-tag">南亞人文</span>39. 印度南部城市班加羅爾被譽為「印度矽谷」，吸引大量跨國科技公司進駐發展軟體外包服務，其關鍵優勢為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 充沛的理工人才、普遍英語能力及與歐美形成時差接力</button>
+          <button type="button" class="q-opt" data-i="1">B. 擁有全球最多的波斯灣油田</button>
+          <button type="button" class="q-opt" data-i="2">C. 距離美國東部直線距離僅 100 公里</button>
+          <button type="button" class="q-opt" data-i="3">D. 全國人口極少且已嚴重負成長</button>
+        </div>
+        <div class="q-exp">解析：受惠於龐大人口紅利、<strong>充沛的理工人才、普遍英語能力及與歐美形成時差接力</strong>，班加羅爾成為全球資訊服務與軟體研發重鎮。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge40" data-cat="asia" data-ans="2">
+        <p class="q-stem"><span class="q-tag">西亞北非氣候</span>40. 西亞與北非多數地區終年高溫少雨，形成廣大的「沙漠氣候」，並仰賴海水淡化解決缺水問題，這主要受何種大氣因素控制？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 赤道低壓帶終年盛行上升氣流</button>
+          <button type="button" class="q-opt" data-i="1">B. 盛行西風終年帶來海洋水氣</button>
+          <button type="button" class="q-opt" data-i="2">C. 副熱帶高壓籠罩（下沉氣流不易成雲致雨）</button>
+          <button type="button" class="q-opt" data-i="3">D. 夏季西南季風終年橫掃全境</button>
+        </div>
+        <div class="q-exp">解析：北回歸線橫貫西亞與北非，受<strong>副熱帶高壓籠罩（下沉氣流不易成雲致雨）</strong>，形成撒哈拉沙漠與阿拉伯沙漠等乾燥景觀。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge41" data-cat="asia" data-ans="1">
+        <p class="q-stem"><span class="q-tag">西亞能源與戰略</span>41. 關於西亞的戰略交通、能源經濟與宗教文化，下列哪一項敘述完全正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 蘇伊士運河連接太平洋與大西洋，主要信仰為佛教</button>
+          <button type="button" class="q-opt" data-i="1">B. 位於歐亞非三洲交界，波斯灣石油儲量豐富，主要宗教為伊斯蘭教</button>
+          <button type="button" class="q-opt" data-i="2">C. 荷莫茲海峽位於南美洲最南端，專運大豆出口</button>
+          <button type="button" class="q-opt" data-i="3">D. 石油屬於可無限再生資源，產油國不需轉型</button>
+        </div>
+        <div class="q-exp">解析：西亞<strong>位於歐亞非三洲交界，波斯灣石油儲量豐富，主要宗教為伊斯蘭教</strong>；連接紅海與地中海的蘇伊士運河及出口波斯灣油輪的荷莫茲海峽均為全球航運要衝。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge42" data-cat="asia" data-ans="3">
+        <p class="q-stem"><span class="q-tag">北非水資源</span>42. 埃及大部分領土為乾燥沙漠，人口與農業卻高度集中於尼羅河兩岸與三角洲。若上游國家興建大型水壩，最可能引發什麼國際衝突？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 埃及冬季下雪量暴增導致農作凍傷</button>
+          <button type="button" class="q-opt" data-i="1">B. 尼羅河倒流進撒哈拉沙漠</button>
+          <button type="button" class="q-opt" data-i="2">C. 下游海岸線大幅向外推進形成大半島</button>
+          <button type="button" class="q-opt" data-i="3">D. 下游水量與肥沃泥沙減少，威脅埃及用水與糧食安全</button>
+        </div>
+        <div class="q-exp">解析：尼羅河是跨國流域，上游蓄水發電會造成<strong>下游水量與肥沃泥沙減少，威脅埃及用水與糧食安全</strong>，是乾燥區常見的跨國水資源紛爭。</div>
+      </div>
+
+      <!-- 6. 歐美非大洋洲與全球議題 (8) -->
+      <div class="q-item" data-qid="ge43" data-cat="world" data-ans="0">
+        <p class="q-stem"><span class="q-tag">歐洲氣候</span>43. 會考最常比較「西歐溫帶海洋性氣候」與「南歐溫帶地中海型氣候」，兩者最明顯的降雨季節差異為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 西歐全年溫和有雨；南歐夏乾冬雨（適合葡萄、橄欖）</button>
+          <button type="button" class="q-opt" data-i="1">B. 西歐終年乾燥無雨；南歐全年暴雨成災</button>
+          <button type="button" class="q-opt" data-i="2">C. 西歐夏乾冬雨；南歐夏雨冬乾</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩地皆屬熱帶雨林氣候</button>
+        </div>
+        <div class="q-exp">解析：受北大西洋暖流與盛行西風影響，<strong>西歐全年溫和有雨；南歐夏乾冬雨（適合葡萄、橄欖）</strong>；南歐夏季受副熱帶高壓控制晴朗乾燥，冬季西風南移降雨。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge44" data-cat="world" data-ans="2">
+        <p class="q-stem"><span class="q-tag">俄羅斯自然</span>44. 俄羅斯境內西伯利亞多條大河水量豐沛，但內河航運價值卻遠不及長江與萊因河，最主要的限制條件為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 河流全數位於熱帶沙漠地區，年中常乾涸</button>
+          <button type="button" class="q-opt" data-i="1">B. 俄羅斯禁止所有船隻行駛河川</button>
+          <button type="button" class="q-opt" data-i="2">C. 河川多向北流入北極海且高緯結冰期漫長</button>
+          <button type="button" class="q-opt" data-i="3">D. 河川地處安地斯山脈陡坡上</button>
+        </div>
+        <div class="q-exp">解析：俄羅斯西伯利亞<strong>河川多向北流入北極海且高緯結冰期漫長</strong>，出口方向遠離主要人口與經貿市場，使內河航運效益受限。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge45" data-cat="world" data-ans="1">
+        <p class="q-stem"><span class="q-tag">北美洲</span>45. 美國中部大平原實施大規模機械化「專業化農業帶」（如玉米帶、小麥帶、乳酪帶），而太平洋沿岸加州則崛起高科技「矽谷」。這兩大現象共同展現美國何種經濟特色？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 完全依賴人工耕作且缺乏科技研發</button>
+          <button type="button" class="q-opt" data-i="1">B. 依自然環境與人才條件進行高度空間分工與商品化生產</button>
+          <button type="button" class="q-opt" data-i="2">C. 所有農民必須在同一年種植同一種作物</button>
+          <button type="button" class="q-opt" data-i="3">D. 美國不具備任何太平洋出海口</button>
+        </div>
+        <div class="q-exp">解析：美國幅員遼闊且資本技術雄厚，<strong>依自然環境與人才條件進行高度空間分工與商品化生產</strong>，使農產品與科技產品皆具全球競爭力。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge46" data-cat="world" data-ans="3">
+        <p class="q-stem"><span class="q-tag">中南美洲</span>46. 古代印加文明位於赤道附近的南美洲安地斯山脈，居民卻選擇居住在「高海拔山區」而非低窪的亞馬孫盆地，主要氣候考量為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 高山氣溫比低地更炎熱潮濕</button>
+          <button type="button" class="q-opt" data-i="1">B. 亞馬孫盆地終年降雪結冰</button>
+          <button type="button" class="q-opt" data-i="2">C. 高山鄰近北極海便於捕鯨</button>
+          <button type="button" class="q-opt" data-i="3">D. 熱帶高地垂直氣候隨海拔升高變得涼爽宜居且少傳染病</button>
+        </div>
+        <div class="q-exp">解析：低緯熱帶低地過於悶熱潮濕，而<strong>熱帶高地垂直氣候隨海拔升高變得涼爽宜居且少傳染病</strong>，因此中南美洲許多大城與古文明均建於高地。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge47" data-cat="world" data-ans="0">
+        <p class="q-stem"><span class="q-tag">撒哈拉以南非洲</span>47. 撒哈拉以南非洲的氣候帶大致以「赤道」為中心呈現南北對稱分布，而在歷史上受歐洲殖民影響，許多國家長期面臨哪一項經濟困境？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 依賴單一農礦初級原料出口，易受國際價格波動衝擊</button>
+          <button type="button" class="q-opt" data-i="1">B. 高科技半導體產量過剩導致無法銷售</button>
+          <button type="button" class="q-opt" data-i="2">C. 人口極度稀少且完全沒有天然礦產</button>
+          <button type="button" class="q-opt" data-i="3">D. 全境皆位於溫帶海洋性氣候區</button>
+        </div>
+        <div class="q-exp">解析：殖民時期將非洲定位為原料供應地，導致獨立後仍普遍<strong>依賴單一農礦初級原料出口，易受國際價格波動衝擊</strong>，工業轉型困難。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge48" data-cat="world" data-ans="2">
+        <p class="q-stem"><span class="q-tag">大洋洲</span>48. 臺灣國中生若在 1 月下旬寒假前往澳洲雪梨旅遊，行李與服裝準備應注意哪一項地理常識？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 澳洲正值暴風雪冬季，必須攜帶極厚羽絨衣</button>
+          <button type="button" class="q-opt" data-i="1">B. 澳洲與臺灣同在北半球，季節完全相同</button>
+          <button type="button" class="q-opt" data-i="2">C. 澳洲位於南半球季節與臺灣相反，1 月正值盛夏應帶夏季衣物</button>
+          <button type="button" class="q-opt" data-i="3">D. 雪梨位於北回歸線上全年零下氣溫</button>
+        </div>
+        <div class="q-exp">解析：因地軸傾斜與地球公轉，<strong>澳洲位於南半球季節與臺灣相反，1 月正值盛夏應帶夏季衣物</strong>，並注意防曬與補充水分。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge49" data-cat="world" data-ans="1">
+        <p class="q-stem"><span class="q-tag">海洋氣候異象</span>49. 「聖嬰現象」發生時，赤道太平洋東岸（南美洲秘魯沿海）的海水溫度與漁獲會出現何種變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 海水異常變冷、湧升流增強，漁獲量暴增</button>
+          <button type="button" class="q-opt" data-i="1">B. 海水異常偏暖、湧升流減弱，魚群食物減少導致漁獲大減</button>
+          <button type="button" class="q-opt" data-i="2">C. 秘魯沿海全面封凍，且當地降雨徹底歸零</button>
+          <button type="button" class="q-opt" data-i="3">D. 與東南信風強弱完全無關，僅發生在大西洋</button>
+        </div>
+        <div class="q-exp">解析：聖嬰年赤道東風減弱，暖水往東堆積造成<strong>海水異常偏暖、湧升流減弱，魚群食物減少導致漁獲大減</strong>；同時秘魯西岸易出現豪雨、澳洲與東南亞易發生乾旱。</div>
+      </div>
+
+      <div class="q-item" data-qid="ge50" data-cat="world" data-ans="3">
+        <p class="q-stem"><span class="q-tag">全球環境議題</span>50. 關於當代「全球暖化」的主要成因與跨國企業減碳責任，下列敘述何者最精準？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 大氣中原本不應存在任何溫室氣體，溫室效應百害無一利</button>
+          <button type="button" class="q-opt" data-i="1">B. 全球暖化只影響赤道國家，極地冰川面積反而快速擴張</button>
+          <button type="button" class="q-opt" data-i="2">C. 跨國企業只會在單一國家設廠，不涉及全球碳排放分工</button>
+          <button type="button" class="q-opt" data-i="3">D. 溫室氣體過量（溫室效應加劇）導致全球暖化，需透過減碳與綠色轉型因應</button>
+        </div>
+        <div class="q-exp">解析：適度溫室效應能維持地球溫暖，真正問題在於人類大量燃燒化石燃料造成<strong>溫室氣體過量（溫室效應加劇）導致全球暖化</strong>，各國與跨國企業正透過《巴黎協定》與 ESG 推動淨零減碳。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
