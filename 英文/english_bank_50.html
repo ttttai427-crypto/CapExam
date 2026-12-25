@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・英文會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・英文會考 50 題實戰題庫｜含時態、被動連綴使役感官、to V/V-ing、代名詞比較級、連接詞與關代間接問句附加問句，支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・英文會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・英文會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・英文會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="english_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="english_reading_quiz.html">閱讀專區</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="tense">時態（10）</button>
+        <button type="button" class="chip" data-cat="voice">被動／連綴／使役／感官（8）</button>
+        <button type="button" class="chip" data-cat="gerund">to V vs. V-ing（7）</button>
+        <button type="button" class="chip" data-cat="basic">代名詞／祈使／There be／比較級（8）</button>
+        <button type="button" class="chip" data-cat="conj">連接詞／副詞子句（7）</button>
+        <button type="button" class="chip" data-cat="adv">關代／間接・附加問句／too…to（10）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 時態 (10) -->
+      <div class="q-item" data-qid="en01" data-cat="tense" data-ans="0">
+        <p class="q-stem"><span class="q-tag">時態</span>1. Look! The school bus ______ down the street right now.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. is coming</button>
+          <button type="button" class="q-opt" data-i="1">B. comes</button>
+          <button type="button" class="q-opt" data-i="2">C. came</button>
+          <button type="button" class="q-opt" data-i="3">D. has come</button>
+        </div>
+        <div class="q-exp">解析：句首 <strong>Look!</strong> 與句尾 <strong>right now</strong> 提示動作正在發生，需用現在進行式 <strong>is coming</strong>；一般現在式 comes 表習慣，過去式 came 與現在完成式 has come 皆不合語境。</div>
+      </div>
+
+      <div class="q-item" data-qid="en02" data-cat="tense" data-ans="1">
+        <p class="q-stem"><span class="q-tag">時態</span>2. My dad usually ______ coffee before work, but today he is drinking tea.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. drank</button>
+          <button type="button" class="q-opt" data-i="1">B. drinks</button>
+          <button type="button" class="q-opt" data-i="2">C. is drinking</button>
+          <button type="button" class="q-opt" data-i="3">D. will drink</button>
+        </div>
+        <div class="q-exp">解析：<strong>usually</strong> 表平常習慣，主詞 my dad 為第三人稱單數，故用現在簡單式 <strong>drinks</strong>；與後半句「今天正在喝茶（is drinking）」形成對比。</div>
+      </div>
+
+      <div class="q-item" data-qid="en03" data-cat="tense" data-ans="2">
+        <p class="q-stem"><span class="q-tag">時態</span>3. Tina ______ to Japan with her family last winter.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. goes</button>
+          <button type="button" class="q-opt" data-i="1">B. has gone</button>
+          <button type="button" class="q-opt" data-i="2">C. went</button>
+          <button type="button" class="q-opt" data-i="3">D. will go</button>
+        </div>
+        <div class="q-exp">解析：<strong>last winter</strong> 是明確過去時間，必須用過去式 <strong>went</strong>；陷阱：現在完成式 <strong>has gone</strong> 不可與明確過去時間連用。</div>
+      </div>
+
+      <div class="q-item" data-qid="en04" data-cat="tense" data-ans="3">
+        <p class="q-stem"><span class="q-tag">時態</span>4. While I ______ my homework at 8 p.m., the lights suddenly went out.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. do</button>
+          <button type="button" class="q-opt" data-i="1">B. did</button>
+          <button type="button" class="q-opt" data-i="2">C. will do</button>
+          <button type="button" class="q-opt" data-i="3">D. was doing</button>
+        </div>
+        <div class="q-exp">解析：過去某時間點「正在進行」的動作被突發事件（went out）打斷，<strong>while</strong> 子句用過去進行式 <strong>was doing</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en05" data-cat="tense" data-ans="0">
+        <p class="q-stem"><span class="q-tag">時態</span>5. If it ______ tomorrow, we will stay home and play board games.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. rains</button>
+          <button type="button" class="q-opt" data-i="1">B. will rain</button>
+          <button type="button" class="q-opt" data-i="2">C. rained</button>
+          <button type="button" class="q-opt" data-i="3">D. is raining</button>
+        </div>
+        <div class="q-exp">解析：高頻會考陷阱：<strong>if / when</strong> 引導的時間或條件副詞子句中，必須用<strong>現在簡單式代替未來式</strong>，故選 <strong>rains</strong>，不可選 will rain。</div>
+      </div>
+
+      <div class="q-item" data-qid="en06" data-cat="tense" data-ans="1">
+        <p class="q-stem"><span class="q-tag">時態</span>6. Ben ______ in Taipei for five years, and he still lives there now.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. lived</button>
+          <button type="button" class="q-opt" data-i="1">B. has lived</button>
+          <button type="button" class="q-opt" data-i="2">C. lives</button>
+          <button type="button" class="q-opt" data-i="3">D. will live</button>
+        </div>
+        <div class="q-exp">解析：<strong>for five years</strong> 搭配「現在仍住在那裡」，表動作從過去持續至今，必須用現在完成式 <strong>has lived</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en07" data-cat="tense" data-ans="2">
+        <p class="q-stem"><span class="q-tag">時態</span>7. Have you ever ______ the new art museum? — Yes, I went there two months ago.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. visit</button>
+          <button type="button" class="q-opt" data-i="1">B. visiting</button>
+          <button type="button" class="q-opt" data-i="2">C. visited</button>
+          <button type="button" class="q-opt" data-i="3">D. to visit</button>
+        </div>
+        <div class="q-exp">解析：現在完成式結構為 <strong>have / has + p.p.</strong>，故填過去分詞 <strong>visited</strong>（問經驗常用 ever）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en08" data-cat="tense" data-ans="3">
+        <p class="q-stem"><span class="q-tag">時態</span>8. We haven’t seen each other ______ we graduated from elementary school.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. for</button>
+          <button type="button" class="q-opt" data-i="1">B. ago</button>
+          <button type="button" class="q-opt" data-i="2">C. in</button>
+          <button type="button" class="q-opt" data-i="3">D. since</button>
+        </div>
+        <div class="q-exp">解析：後方接「過去式子句（we graduated…）」代表起始時間點，必須用 <strong>since</strong>；<strong>for</strong> 後只能接一段時間（如 for three years）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en09" data-cat="tense" data-ans="0">
+        <p class="q-stem"><span class="q-tag">時態</span>9. Don’t worry. I ______ you as soon as I get home.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. will call</button>
+          <button type="button" class="q-opt" data-i="1">B. called</button>
+          <button type="button" class="q-opt" data-i="2">C. call</button>
+          <button type="button" class="q-opt" data-i="3">D. have called</button>
+        </div>
+        <div class="q-exp">解析：<strong>as soon as</strong> 引導時間副詞子句用現在式（get），<strong>主要子句</strong>則正常使用未來式 <strong>will call</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en10" data-cat="tense" data-ans="2">
+        <p class="q-stem"><span class="q-tag">時態</span>10. Has Kevin finished his science report ______? — No, he is still working on it.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. already</button>
+          <button type="button" class="q-opt" data-i="1">B. ago</button>
+          <button type="button" class="q-opt" data-i="2">C. yet</button>
+          <button type="button" class="q-opt" data-i="3">D. ever</button>
+        </div>
+        <div class="q-exp">解析：<strong>yet</strong> 用於現在完成式的疑問句與否定句句尾（表「已經／還沒」）；<strong>already</strong> 通常用於肯定句中。</div>
+      </div>
+
+      <!-- 2. 被動／連綴／使役／感官 (8) -->
+      <div class="q-item" data-qid="en11" data-cat="voice" data-ans="1">
+        <p class="q-stem"><span class="q-tag">被動語態</span>11. These butter cookies ______ by my grandma every Christmas.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. make</button>
+          <button type="button" class="q-opt" data-i="1">B. are made</button>
+          <button type="button" class="q-opt" data-i="2">C. made</button>
+          <button type="button" class="q-opt" data-i="3">D. were making</button>
+        </div>
+        <div class="q-exp">解析：主詞「餅乾」是被製作的對象，加上 <strong>every Christmas</strong> 表每年習慣，故用現在簡單式被動 <strong>are made</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en12" data-cat="voice" data-ans="3">
+        <p class="q-stem"><span class="q-tag">被動語態</span>12. The old stone bridge ______ in 1998, and thousands of cars cross it every day.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. builds</button>
+          <button type="button" class="q-opt" data-i="1">B. built</button>
+          <button type="button" class="q-opt" data-i="2">C. is built</button>
+          <button type="button" class="q-opt" data-i="3">D. was built</button>
+        </div>
+        <div class="q-exp">解析：主詞為橋（被動），且有過去年份 <strong>in 1998</strong>，故須用過去式被動 <strong>was built</strong>（不可誤選現在被動 is built）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en13" data-cat="voice" data-ans="0">
+        <p class="q-stem"><span class="q-tag">連綴動詞</span>13. That chicken soup smells ______. Did you put some garlic in it?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. delicious</button>
+          <button type="button" class="q-opt" data-i="1">B. deliciously</button>
+          <button type="button" class="q-opt" data-i="2">C. well</button>
+          <button type="button" class="q-opt" data-i="3">D. nicely</button>
+        </div>
+        <div class="q-exp">解析：<strong>smell</strong> 為連綴動詞（look/sound/smell/taste/feel），後面必須接<strong>形容詞 delicious</strong>，不可接副詞 deliciously / nicely。</div>
+      </div>
+
+      <div class="q-item" data-qid="en14" data-cat="voice" data-ans="2">
+        <p class="q-stem"><span class="q-tag">連綴動詞</span>14. The story sounds ______ a true event from our town’s history.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. as</button>
+          <button type="button" class="q-opt" data-i="1">B. of</button>
+          <button type="button" class="q-opt" data-i="2">C. like</button>
+          <button type="button" class="q-opt" data-i="3">D. about</button>
+        </div>
+        <div class="q-exp">解析：連綴動詞後若要接<strong>名詞（a true event）</strong>，必須搭配介系詞 <strong>like</strong>（sound like＋N「聽起來像……」）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en15" data-cat="voice" data-ans="1">
+        <p class="q-stem"><span class="q-tag">使役動詞</span>15. Mrs. Wu made her students ______ the classroom before going home.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. to clean</button>
+          <button type="button" class="q-opt" data-i="1">B. clean</button>
+          <button type="button" class="q-opt" data-i="2">C. cleaning</button>
+          <button type="button" class="q-opt" data-i="3">D. cleaned</button>
+        </div>
+        <div class="q-exp">解析：主動使役句型 <strong>make / have / let + O + 原形動詞 V</strong>，學生主動打掃教室，故選原形 <strong>clean</strong>（不可加 to）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en16" data-cat="voice" data-ans="3">
+        <p class="q-stem"><span class="q-tag">使役被動</span>16. The boy was made ______ the window he broke during recess.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. fix</button>
+          <button type="button" class="q-opt" data-i="1">B. fixing</button>
+          <button type="button" class="q-opt" data-i="2">C. fixed</button>
+          <button type="button" class="q-opt" data-i="3">D. to fix</button>
+        </div>
+        <div class="q-exp">解析：會考高頻陷阱：<strong>使役動詞 make 與感官動詞改成被動語態（be made）時，原本省略的 to 必須還原</strong>，故選 <strong>to fix</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en17" data-cat="voice" data-ans="0">
+        <p class="q-stem"><span class="q-tag">感官動詞</span>17. When I walked past the music room, I heard someone ______ a soft song.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. singing</button>
+          <button type="button" class="q-opt" data-i="1">B. to sing</button>
+          <button type="button" class="q-opt" data-i="2">C. sang</button>
+          <button type="button" class="q-opt" data-i="3">D. sings</button>
+        </div>
+        <div class="q-exp">解析：感官動詞 <strong>hear / see / watch + O + V 或 V-ing</strong>（強調正在進行用 V-ing），不可接 to V 或動詞變化型 sang/sings，故選 <strong>singing</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en18" data-cat="voice" data-ans="2">
+        <p class="q-stem"><span class="q-tag">被動語態</span>18. Your homework must ______ before you turn on the TV tonight.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. finish</button>
+          <button type="button" class="q-opt" data-i="1">B. finished</button>
+          <button type="button" class="q-opt" data-i="2">C. be finished</button>
+          <button type="button" class="q-opt" data-i="3">D. been finished</button>
+        </div>
+        <div class="q-exp">解析：情態助動詞（must / can / should）的被動公式為 <strong>助動詞 + be + p.p.</strong>，故選 <strong>be finished</strong>。</div>
+      </div>
+
+      <!-- 3. to V vs. V-ing (7) -->
+      <div class="q-item" data-qid="en19" data-cat="gerund" data-ans="1">
+        <p class="q-stem"><span class="q-tag">動名詞</span>19. Would you mind ______ the window? It’s getting cold inside.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. to close</button>
+          <button type="button" class="q-opt" data-i="1">B. closing</button>
+          <button type="button" class="q-opt" data-i="2">C. close</button>
+          <button type="button" class="q-opt" data-i="3">D. closed</button>
+        </div>
+        <div class="q-exp">解析：<strong>mind（介意）</strong>後面固定只能接動名詞 <strong>V-ing</strong>（<strong>closing</strong>），不可接 to V。</div>
+      </div>
+
+      <div class="q-item" data-qid="en20" data-cat="gerund" data-ans="3">
+        <p class="q-stem"><span class="q-tag">動名詞</span>20. My brother enjoys ______ comic books in his free time.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. read</button>
+          <button type="button" class="q-opt" data-i="1">B. reads</button>
+          <button type="button" class="q-opt" data-i="2">C. to read</button>
+          <button type="button" class="q-opt" data-i="3">D. reading</button>
+        </div>
+        <div class="q-exp">解析：<strong>enjoy / finish / practice / keep / avoid / mind</strong> 等動詞後必接 <strong>V-ing</strong>，故選 <strong>reading</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en21" data-cat="gerund" data-ans="0">
+        <p class="q-stem"><span class="q-tag">雙義動詞</span>21. Remember ______ off the lights before you leave the classroom.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. to turn</button>
+          <button type="button" class="q-opt" data-i="1">B. turning</button>
+          <button type="button" class="q-opt" data-i="2">C. turn</button>
+          <button type="button" class="q-opt" data-i="3">D. turned</button>
+        </div>
+        <div class="q-exp">解析：<strong>remember + to V</strong> 表「記得去……（動作還沒做）」；leaving 前提醒關燈屬未發生的動作，故選 <strong>to turn</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en22" data-cat="gerund" data-ans="2">
+        <p class="q-stem"><span class="q-tag">雙義動詞</span>22. I still clearly remember ______ you at the beach three summers ago.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. meet</button>
+          <button type="button" class="q-opt" data-i="1">B. to meet</button>
+          <button type="button" class="q-opt" data-i="2">C. meeting</button>
+          <button type="button" class="q-opt" data-i="3">D. met</button>
+        </div>
+        <div class="q-exp">解析：<strong>remember + V-ing</strong> 表「記得曾經做過……」；three summers ago 明顯是過去已發生的事，故選 <strong>meeting</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en23" data-cat="gerund" data-ans="1">
+        <p class="q-stem"><span class="q-tag">雙義動詞</span>23. Tom stopped ______ his phone because his mom called him for dinner.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. to play with</button>
+          <button type="button" class="q-opt" data-i="1">B. playing with</button>
+          <button type="button" class="q-opt" data-i="2">C. play with</button>
+          <button type="button" class="q-opt" data-i="3">D. played with</button>
+        </div>
+        <div class="q-exp">解析：<strong>stop + V-ing</strong> 表「停止原本正在做的事」；媽媽叫吃飯所以停下滑手機，故選 <strong>playing with</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en24" data-cat="gerund" data-ans="3">
+        <p class="q-stem"><span class="q-tag">雙義動詞</span>24. On our way home, we stopped ______ some fresh fruit at the market.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. buy</button>
+          <button type="button" class="q-opt" data-i="1">B. buying</button>
+          <button type="button" class="q-opt" data-i="2">C. bought</button>
+          <button type="button" class="q-opt" data-i="3">D. to buy</button>
+        </div>
+        <div class="q-exp">解析：<strong>stop + to V</strong> 表「停下來（原本的動作）去做另一件事」；回家路上停下來去買水果，故選 <strong>to buy</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en25" data-cat="gerund" data-ans="0">
+        <p class="q-stem"><span class="q-tag">動名詞主詞</span>25. ______ enough sleep every night is important for junior high students.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. Getting</button>
+          <button type="button" class="q-opt" data-i="1">B. Get</button>
+          <button type="button" class="q-opt" data-i="2">C. Got</button>
+          <button type="button" class="q-opt" data-i="3">D. Gets</button>
+        </div>
+        <div class="q-exp">解析：動詞放句首當整句主詞時，必須改為<strong>動名詞 V-ing</strong>（或不定詞 to V），並視作單數搭配 is，故選 <strong>Getting</strong>。</div>
+      </div>
+
+      <!-- 4. 代名詞／祈使／There be／比較級 (8) -->
+      <div class="q-item" data-qid="en26" data-cat="basic" data-ans="2">
+        <p class="q-stem"><span class="q-tag">代名詞</span>26. The red umbrella isn’t mine. It belongs to ______ sister.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. she</button>
+          <button type="button" class="q-opt" data-i="1">B. hers</button>
+          <button type="button" class="q-opt" data-i="2">C. her</button>
+          <button type="button" class="q-opt" data-i="3">D. herself</button>
+        </div>
+        <div class="q-exp">解析：空格後面有名詞 <strong>sister</strong>，需要用<strong>所有格形容詞 her</strong>；<strong>hers</strong> 是所有格代名詞（後面不能再接名詞）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en27" data-cat="basic" data-ans="0">
+        <p class="q-stem"><span class="q-tag">反身代名詞</span>27. Eric accidentally cut ______ when he was chopping carrots for dinner.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. himself</button>
+          <button type="button" class="q-opt" data-i="1">B. him</button>
+          <button type="button" class="q-opt" data-i="2">C. his</button>
+          <button type="button" class="q-opt" data-i="3">D. he</button>
+        </div>
+        <div class="q-exp">解析：主詞 Eric 與受詞為同一人（切到他自己），需用反身代名詞 <strong>himself</strong>；若用 him 則指切到另一個男生。</div>
+      </div>
+
+      <div class="q-item" data-qid="en28" data-cat="basic" data-ans="1">
+        <p class="q-stem"><span class="q-tag">祈使句</span>28. ______ quiet in the library, or the clerk will ask you to leave.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. Are</button>
+          <button type="button" class="q-opt" data-i="1">B. Be</button>
+          <button type="button" class="q-opt" data-i="2">C. Being</button>
+          <button type="button" class="q-opt" data-i="3">D. To be</button>
+        </div>
+        <div class="q-exp">解析：祈使句一律以<strong>原形動詞</strong>開頭；因後方 quiet 為形容詞，須補原形 be 動詞 <strong>Be</strong>（不可用 Are 或 Being）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en29" data-cat="basic" data-ans="3">
+        <p class="q-stem"><span class="q-tag">There be</span>29. There ______ a bookstore and two coffee shops near the train station.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. are</button>
+          <button type="button" class="q-opt" data-i="1">B. were</button>
+          <button type="button" class="q-opt" data-i="2">C. have</button>
+          <button type="button" class="q-opt" data-i="3">D. is</button>
+        </div>
+        <div class="q-exp">解析：會考陷阱：<strong>There be 採就近一致原則</strong>，動詞單複數配合緊接在後的名詞 <strong>a bookstore（單數）</strong>，且不可用 There have，故選 <strong>is</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en30" data-cat="basic" data-ans="0">
+        <p class="q-stem"><span class="q-tag">比較級</span>30. This math test is ______ easier than the one we took last month.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. much</button>
+          <button type="button" class="q-opt" data-i="1">B. very</button>
+          <button type="button" class="q-opt" data-i="2">C. more</button>
+          <button type="button" class="q-opt" data-i="3">D. too</button>
+        </div>
+        <div class="q-exp">解析：修飾<strong>比較級（easier）</strong>只能用 <strong>much / even / a lot / far / a little</strong>；<strong>very</strong> 與 <strong>too</strong> 只能修飾原級，more easier 則為雙重比較錯誤。</div>
+      </div>
+
+      <div class="q-item" data-qid="en31" data-cat="basic" data-ans="2">
+        <p class="q-stem"><span class="q-tag">最高級</span>31. Of all the runners on the team, Ken runs ______.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. fast</button>
+          <button type="button" class="q-opt" data-i="1">B. faster</button>
+          <button type="button" class="q-opt" data-i="2">C. the fastest</button>
+          <button type="button" class="q-opt" data-i="3">D. most fast</button>
+        </div>
+        <div class="q-exp">解析：範圍 <strong>Of all the runners</strong>（三者以上）需使用最高級 <strong>the fastest</strong>（fast 為單音節，字尾加 -est）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en32" data-cat="basic" data-ans="1">
+        <p class="q-stem"><span class="q-tag">數量詞</span>32. ______ students showed up for the rainy picnic, so we canceled it early.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. A little</button>
+          <button type="button" class="q-opt" data-i="1">B. Few</button>
+          <button type="button" class="q-opt" data-i="2">C. Much</button>
+          <button type="button" class="q-opt" data-i="3">D. Little</button>
+        </div>
+        <div class="q-exp">解析：<strong>students</strong> 為複數可數名詞，且後半「因此提早取消」帶有否定語氣，故選表「幾乎沒有」的 <strong>Few</strong>（little/much 用於不可數）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en33" data-cat="basic" data-ans="3">
+        <p class="q-stem"><span class="q-tag">比較級</span>33. The more carefully you check your answers, ______ mistakes you will make.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. the less</button>
+          <button type="button" class="q-opt" data-i="1">B. the least</button>
+          <button type="button" class="q-opt" data-i="2">C. fewer</button>
+          <button type="button" class="q-opt" data-i="3">D. the fewer</button>
+        </div>
+        <div class="q-exp">解析：「愈……愈……」固定句型 <strong>The + 比較級, the + 比較級</strong>；因 <strong>mistakes</strong> 為可數複數名詞，故用 <strong>the fewer</strong>（less 用於不可數）。</div>
+      </div>
+
+      <!-- 5. 連接詞／副詞子句 (7) -->
+      <div class="q-item" data-qid="en34" data-cat="conj" data-ans="0">
+        <p class="q-stem"><span class="q-tag">連接詞</span>34. ______ it was raining heavily, they still finished the soccer game.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. Although</button>
+          <button type="button" class="q-opt" data-i="1">B. Because</button>
+          <button type="button" class="q-opt" data-i="2">C. So</button>
+          <button type="button" class="q-opt" data-i="3">D. Or</button>
+        </div>
+        <div class="q-exp">解析：「下大雨」與「仍踢完比賽」為讓步轉折語意，故選 <strong>Although</strong>（注意英文中 although 與 but 不可同時出現）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en35" data-cat="conj" data-ans="2">
+        <p class="q-stem"><span class="q-tag">連接詞</span>35. I stayed up late last night, ______ I feel very sleepy during class now.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. because</button>
+          <button type="button" class="q-opt" data-i="1">B. although</button>
+          <button type="button" class="q-opt" data-i="2">C. so</button>
+          <button type="button" class="q-opt" data-i="3">D. unless</button>
+        </div>
+        <div class="q-exp">解析：前句是原因（熬夜）、後句是結果（很想睡），中間必須使用連接結果的 <strong>so</strong>（because 後面才接原因）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en36" data-cat="conj" data-ans="1">
+        <p class="q-stem"><span class="q-tag">副詞子句</span>36. You will miss the first train ______ you leave the house right now.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. if</button>
+          <button type="button" class="q-opt" data-i="1">B. unless</button>
+          <button type="button" class="q-opt" data-i="2">C. when</button>
+          <button type="button" class="q-opt" data-i="3">D. because</button>
+        </div>
+        <div class="q-exp">解析：語意為「除非你現在立刻出門，否則會錯過首班車」，故選 <strong>unless（＝if…not）</strong>；若選 if 則邏輯剛好相反。</div>
+      </div>
+
+      <div class="q-item" data-qid="en37" data-cat="conj" data-ans="3">
+        <p class="q-stem"><span class="q-tag">對等連接詞</span>37. Either Amy or her brothers ______ going to help clean the kitchen.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. is</button>
+          <button type="button" class="q-opt" data-i="1">B. am</button>
+          <button type="button" class="q-opt" data-i="2">C. be</button>
+          <button type="button" class="q-opt" data-i="3">D. are</button>
+        </div>
+        <div class="q-exp">解析：<strong>either A or B</strong> 動詞採<strong>就近一致原則</strong>，配合靠近動詞的主詞 <strong>her brothers（複數）</strong>，故選 <strong>are</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en38" data-cat="conj" data-ans="0">
+        <p class="q-stem"><span class="q-tag">對等連接詞</span>38. Neither Joe nor his sister ______ spicy food.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. likes</button>
+          <button type="button" class="q-opt" data-i="1">B. like</button>
+          <button type="button" class="q-opt" data-i="2">C. doesn’t like</button>
+          <button type="button" class="q-opt" data-i="3">D. liking</button>
+        </div>
+        <div class="q-exp">解析：<strong>neither…nor…</strong> 本身已含否定意義（不可再搭 doesn’t like 造成雙重否定），且就近配合單數 <strong>his sister</strong>，故選 <strong>likes</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en39" data-cat="conj" data-ans="2">
+        <p class="q-stem"><span class="q-tag">對等連接詞</span>39. Not only the teacher but also the students ______ excited about the field trip yesterday.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. was</button>
+          <button type="button" class="q-opt" data-i="1">B. is</button>
+          <button type="button" class="q-opt" data-i="2">C. were</button>
+          <button type="button" class="q-opt" data-i="3">D. are</button>
+        </div>
+        <div class="q-exp">解析：<strong>not only A but also B</strong> 同樣採<strong>就近一致</strong>，配合複數 <strong>the students</strong>，加上時間 <strong>yesterday</strong>，故用過去複數 <strong>were</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en40" data-cat="conj" data-ans="1">
+        <p class="q-stem"><span class="q-tag">副詞子句</span>40. I didn’t understand the game rule ______ Mr. Lin explained it twice.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. because</button>
+          <button type="button" class="q-opt" data-i="1">B. until</button>
+          <button type="button" class="q-opt" data-i="2">C. if</button>
+          <button type="button" class="q-opt" data-i="3">D. or</button>
+        </div>
+        <div class="q-exp">解析：<strong>not…until…</strong> 表示「直到……才……」（直到林老師解釋兩次我才聽懂），故選 <strong>until</strong>。</div>
+      </div>
+
+      <!-- 6. 關代／間接問句／附加問句／too…to・so…that (10) -->
+      <div class="q-item" data-qid="en41" data-cat="adv" data-ans="2">
+        <p class="q-stem"><span class="q-tag">關係代名詞</span>41. The girl ______ is wearing a blue jacket is my cousin.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. which</button>
+          <button type="button" class="q-opt" data-i="1">B. whose</button>
+          <button type="button" class="q-opt" data-i="2">C. who</button>
+          <button type="button" class="q-opt" data-i="3">D. where</button>
+        </div>
+        <div class="q-exp">解析：先行詞 <strong>The girl</strong> 是人，關係子句缺主詞，應使用主格關代 <strong>who</strong>（或 that）；<strong>which</strong> 只指物，<strong>whose</strong> 表所有格。</div>
+      </div>
+
+      <div class="q-item" data-qid="en42" data-cat="adv" data-ans="0">
+        <p class="q-stem"><span class="q-tag">關係代名詞</span>42. This is the bicycle ______ my uncle gave me for my birthday.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. which</button>
+          <button type="button" class="q-opt" data-i="1">B. who</button>
+          <button type="button" class="q-opt" data-i="2">C. whose</button>
+          <button type="button" class="q-opt" data-i="3">D. what</button>
+        </div>
+        <div class="q-exp">解析：先行詞 <strong>the bicycle</strong> 是物，關代在子句中作 gave 的受詞，故選 <strong>which</strong>（who 指人、what 前面不可有先行詞）。</div>
+      </div>
+
+      <div class="q-item" data-qid="en43" data-cat="adv" data-ans="3">
+        <p class="q-stem"><span class="q-tag">關係代名詞</span>43. The boy and his dog ______ were walking in the park looked very happy.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. who</button>
+          <button type="button" class="q-opt" data-i="1">B. which</button>
+          <button type="button" class="q-opt" data-i="2">C. whom</button>
+          <button type="button" class="q-opt" data-i="3">D. that</button>
+        </div>
+        <div class="q-exp">解析：會考超高頻陷阱：先行詞同時包含<strong>「人＋動物／事物」（The boy and his dog）</strong>時，關係代名詞<strong>只能用 that</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en44" data-cat="adv" data-ans="1">
+        <p class="q-stem"><span class="q-tag">間接問句</span>44. Excuse me. Could you tell me where ______?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. is the train station</button>
+          <button type="button" class="q-opt" data-i="1">B. the train station is</button>
+          <button type="button" class="q-opt" data-i="2">C. does the train station</button>
+          <button type="button" class="q-opt" data-i="3">D. was the train station</button>
+        </div>
+        <div class="q-exp">解析：間接問句（名詞子句）必須使用<strong>直述句語序：疑問詞 + 主詞 + 動詞</strong>，不可倒裝，故選 <strong>the train station is</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en45" data-cat="adv" data-ans="0">
+        <p class="q-stem"><span class="q-tag">間接問句</span>45. Do you know if he ______ to the birthday party tonight?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. will come</button>
+          <button type="button" class="q-opt" data-i="1">B. came</button>
+          <button type="button" class="q-opt" data-i="2">C. come</button>
+          <button type="button" class="q-opt" data-i="3">D. coming</button>
+        </div>
+        <div class="q-exp">解析：高頻對比陷阱：這裡的 <strong>if</strong> 意思是<strong>「是否」（引導名詞子句）</strong>，而非條件句「如果」，因此搭配 tonight 照常使用未來式 <strong>will come</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en46" data-cat="adv" data-ans="3">
+        <p class="q-stem"><span class="q-tag">附加問句</span>46. Nancy has already finished her lunch, ______?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. doesn’t she</button>
+          <button type="button" class="q-opt" data-i="1">B. didn’t she</button>
+          <button type="button" class="q-opt" data-i="2">C. has she</button>
+          <button type="button" class="q-opt" data-i="3">D. hasn’t she</button>
+        </div>
+        <div class="q-exp">解析：前句為現在完成式肯定句（<strong>has already finished</strong>），後句附加問句需「前肯後否」並保留助動詞 has，故選 <strong>hasn’t she</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en47" data-cat="adv" data-ans="2">
+        <p class="q-stem"><span class="q-tag">附加問句</span>47. Let’s take a short break after class, ______?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. will you</button>
+          <button type="button" class="q-opt" data-i="1">B. don’t we</button>
+          <button type="button" class="q-opt" data-i="2">C. shall we</button>
+          <button type="button" class="q-opt" data-i="3">D. aren’t we</button>
+        </div>
+        <div class="q-exp">解析：固定句型必背：以 <strong>Let’s…</strong> 開頭的附加問句一律使用 <strong>shall we</strong>；一般祈使句則多用 will you。</div>
+      </div>
+
+      <div class="q-item" data-qid="en48" data-cat="adv" data-ans="1">
+        <p class="q-stem"><span class="q-tag">附加問句</span>48. You never forget to lock the front door, ______?</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. don’t you</button>
+          <button type="button" class="q-opt" data-i="1">B. do you</button>
+          <button type="button" class="q-opt" data-i="2">C. are you</button>
+          <button type="button" class="q-opt" data-i="3">D. aren’t you</button>
+        </div>
+        <div class="q-exp">解析：高頻陷阱：前句含否定頻率副詞 <strong>never</strong>，整句視為<strong>否定句</strong>，故附加問句必須用肯定 <strong>do you</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="en49" data-cat="adv" data-ans="0">
+        <p class="q-stem"><span class="q-tag">too…to / so…that</span>49. The box was ______ heavy that the little boy couldn’t lift it.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. so</button>
+          <button type="button" class="q-opt" data-i="1">B. too</button>
+          <button type="button" class="q-opt" data-i="2">C. such</button>
+          <button type="button" class="q-opt" data-i="3">D. very</button>
+        </div>
+        <div class="q-exp">解析：<strong>so + 形容詞（heavy）+ that + 子句</strong>（可改寫成 The box was too heavy for the little boy to lift.）；<strong>too</strong> 後面接 to V 而非 that。</div>
+      </div>
+
+      <div class="q-item" data-qid="en50" data-cat="adv" data-ans="3">
+        <p class="q-stem"><span class="q-tag">such…that</span>50. It was ______ an interesting movie that we watched it twice.</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. so</button>
+          <button type="button" class="q-opt" data-i="1">B. very</button>
+          <button type="button" class="q-opt" data-i="2">C. too</button>
+          <button type="button" class="q-opt" data-i="3">D. such</button>
+        </div>
+        <div class="q-exp">解析：後方接<strong>名詞片語（an interesting movie）+ that 子句</strong>，必須用 <strong>such</strong>（公式：such + a/an + adj + N + that）；<strong>so</strong> 後只直接接形容詞／副詞。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all'; // 'all' | 'rand10' | 'wrong'
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
