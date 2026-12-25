@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・自然會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・自然會考 50 題實戰題庫｜含生物（16）、八年級理化（16）、九年級理化（10）、地球科學（8），支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:title" content="108 課綱・自然會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・自然會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・自然會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="science_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="../九年級/science_grade9.html">九年級</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="bio">生物（16）</button>
+        <button type="button" class="chip" data-cat="pc8">八年級理化（16）</button>
+        <button type="button" class="chip" data-cat="pc9">九年級理化（10）</button>
+        <button type="button" class="chip" data-cat="earth">地球科學（8）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 生物 (16) -->
+      <div class="q-item" data-qid="sc01" data-cat="bio" data-ans="1">
+        <p class="q-stem"><span class="q-tag">生物</span>1. 植物細胞有而動物細胞「沒有」的構造為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 細胞核</button>
+          <button type="button" class="q-opt" data-i="1">B. 細胞壁</button>
+          <button type="button" class="q-opt" data-i="2">C. 細胞膜</button>
+          <button type="button" class="q-opt" data-i="3">D. 粒線體</button>
+        </div>
+        <div class="q-exp">解析：<strong>細胞壁</strong>（與葉綠體、大液胞）為植物細胞特有構造；細胞核、細胞膜、粒線體則動植物細胞都有。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc02" data-cat="bio" data-ans="2">
+        <p class="q-stem"><span class="q-tag">生物</span>2. 若將紅血球放入「純水」中，紅血球最可能發生什麼變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 皺縮變小</button>
+          <button type="button" class="q-opt" data-i="1">B. 毫無變化</button>
+          <button type="button" class="q-opt" data-i="2">C. 膨脹甚至破裂</button>
+          <button type="button" class="q-opt" data-i="3">D. 立即分裂成兩個</button>
+        </div>
+        <div class="q-exp">解析：滲透作用使水分從低濃度（純水）流向細胞內高濃度處，紅血球沒有細胞壁保護，故會<strong>膨脹甚至破裂</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc03" data-cat="bio" data-ans="0">
+        <p class="q-stem"><span class="q-tag">生物</span>3. 關於人體酵素（酶）的敘述，下列何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 主要成分為蛋白質，高溫會永久變性失活</button>
+          <button type="button" class="q-opt" data-i="1">B. 低溫冷凍會永久破壞酵素結構</button>
+          <button type="button" class="q-opt" data-i="2">C. 一種酵素可以催化所有化學反應</button>
+          <button type="button" class="q-opt" data-i="3">D. 反應完成後酵素會被消耗殆盡</button>
+        </div>
+        <div class="q-exp">解析：酵素<strong>主要成分為蛋白質，高溫會永久變性失活</strong>（低溫僅暫時抑制），具專一性且可重複使用。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc04" data-cat="bio" data-ans="3">
+        <p class="q-stem"><span class="q-tag">生物</span>4. 綠色植物行「光合作用」的主要場所與產生氣體分別為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 粒線體；二氧化碳</button>
+          <button type="button" class="q-opt" data-i="1">B. 粒線體；氧氣</button>
+          <button type="button" class="q-opt" data-i="2">C. 葉綠體；二氧化碳</button>
+          <button type="button" class="q-opt" data-i="3">D. 葉綠體；氧氣</button>
+        </div>
+        <div class="q-exp">解析：光合作用在<strong>葉綠體</strong>進行，吸收二氧化碳與水產生葡萄糖與<strong>氧氣</strong>；粒線體則行呼吸作用產生二氧化碳與能量。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc05" data-cat="bio" data-ans="1">
+        <p class="q-stem"><span class="q-tag">生物</span>5. 植物莖內「韌皮部」的主要運輸物質與方向為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 水分與礦物質；單向向上</button>
+          <button type="button" class="q-opt" data-i="1">B. 養分（蔗糖）；上下雙向</button>
+          <button type="button" class="q-opt" data-i="2">C. 氧氣；單向向下</button>
+          <button type="button" class="q-opt" data-i="3">D. 二氧化碳；上下雙向</button>
+        </div>
+        <div class="q-exp">解析：<strong>韌皮部</strong>運送<strong>養分（蔗糖）；上下雙向</strong>（環狀剝皮切斷此處）；木質部才運送水分與礦物質（單向向上）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc06" data-cat="bio" data-ans="2">
+        <p class="q-stem"><span class="q-tag">生物</span>6. 植物葉片調節「蒸散作用」與氣體進出的構造為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 角質層</button>
+          <button type="button" class="q-opt" data-i="1">B. 根毛</button>
+          <button type="button" class="q-opt" data-i="2">C. 氣孔（由保衛細胞控制）</button>
+          <button type="button" class="q-opt" data-i="3">D. 形成層</button>
+        </div>
+        <div class="q-exp">解析：<strong>氣孔（由保衛細胞控制）</strong>開閉，負責調控蒸散作用與 O₂／CO₂ 進出。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc07" data-cat="bio" data-ans="0">
+        <p class="q-stem"><span class="q-tag">生物</span>7. 關於人體血管的比較，下列何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 動脈管壁最厚、血流離心；靜脈內有瓣膜防逆流</button>
+          <button type="button" class="q-opt" data-i="1">B. 靜脈管壁最厚、血壓最高</button>
+          <button type="button" class="q-opt" data-i="2">C. 動脈內皆流動充滿氧氣的充氧血</button>
+          <button type="button" class="q-opt" data-i="3">D. 微血管管壁最厚，負責快速推送血液</button>
+        </div>
+        <div class="q-exp">解析：<strong>動脈管壁最厚、血流離心；靜脈內有瓣膜防逆流</strong>。陷阱：肺動脈流動缺氧血，並非所有動脈都是充氧血。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc08" data-cat="bio" data-ans="3">
+        <p class="q-stem"><span class="q-tag">生物</span>8. 醫師用小槌輕敲病人膝蓋下方引起「膝跳反射」，此反射的協調中樞位於何處？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 大腦</button>
+          <button type="button" class="q-opt" data-i="1">B. 小腦</button>
+          <button type="button" class="q-opt" data-i="2">C. 腦幹</button>
+          <button type="button" class="q-opt" data-i="3">D. 脊髓</button>
+        </div>
+        <div class="q-exp">解析：<strong>膝跳反射</strong>屬於軀幹與四肢的快速反射，中樞在<strong>脊髓</strong>（不經大腦思考）；小腦管平衡、腦幹管心跳呼吸。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc09" data-cat="bio" data-ans="1">
+        <p class="q-stem"><span class="q-tag">生物</span>9. 人體中負責維持「身體平衡與協調肌肉運動」的中樞為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 大腦</button>
+          <button type="button" class="q-opt" data-i="1">B. 小腦</button>
+          <button type="button" class="q-opt" data-i="2">C. 腦幹</button>
+          <button type="button" class="q-opt" data-i="3">D. 脊髓</button>
+        </div>
+        <div class="q-exp">解析：<strong>小腦</strong>負責平衡與運動協調；大腦管意識記憶語言；腦幹是生命中樞（呼吸、心跳、吞嚥）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc10" data-cat="bio" data-ans="2">
+        <p class="q-stem"><span class="q-tag">生物</span>10. 飯後血糖上升時，人體哪一種激素會分泌以「降低血糖」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 升糖素</button>
+          <button type="button" class="q-opt" data-i="1">B. 腎上腺素</button>
+          <button type="button" class="q-opt" data-i="2">C. 胰島素</button>
+          <button type="button" class="q-opt" data-i="3">D. 甲狀腺素</button>
+        </div>
+        <div class="q-exp">解析：<strong>胰島素</strong>將血糖轉存肝醣或促細胞利用以降低血糖；升糖素與腎上腺素則使血糖升高。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc11" data-cat="bio" data-ans="0">
+        <p class="q-stem"><span class="q-tag">生物</span>11. 關於「有絲分裂（細胞分裂）」與「減數分裂」的比較，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 有絲分裂 1→2 染色體不變；減數分裂 1→4 染色體減半</button>
+          <button type="button" class="q-opt" data-i="1">B. 減數分裂用來修補皮膚傷口</button>
+          <button type="button" class="q-opt" data-i="2">C. 有絲分裂會使染色體數目減半</button>
+          <button type="button" class="q-opt" data-i="3">D. 兩者皆需複製染色體兩次</button>
+        </div>
+        <div class="q-exp">解析：<strong>有絲分裂 1→2 染色體不變；減數分裂 1→4 染色體減半</strong>（產生精卵配子，使受精後染色體恢復成套）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc12" data-cat="bio" data-ans="3">
+        <p class="q-stem"><span class="q-tag">生物</span>12. 父母雙方基因型皆為 Aa（A 為顯性高莖、a 為隱性矮莖），子代出現隱性「矮莖（aa）」的機率為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 0%</button>
+          <button type="button" class="q-opt" data-i="1">B. 50%</button>
+          <button type="button" class="q-opt" data-i="2">C. 75%</button>
+          <button type="button" class="q-opt" data-i="3">D. 25%</button>
+        </div>
+        <div class="q-exp">解析：Aa × Aa 產生 AA：Aa：aa＝1：2：1，故隱性 aa 佔 1/4＝<strong>25%</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc13" data-cat="bio" data-ans="1">
+        <p class="q-stem"><span class="q-tag">生物</span>13. 關於基因「突變」的敘述，下列何者最正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 突變一定會讓生物變得更強壯</button>
+          <button type="button" class="q-opt" data-i="1">B. 多數突變為有害或中性，但少數可能提供演化變異來源</button>
+          <button type="button" class="q-opt" data-i="2">C. 只有照到紫外線才會發生突變</button>
+          <button type="button" class="q-opt" data-i="3">D. 體細胞突變必定會遺傳給下一代</button>
+        </div>
+        <div class="q-exp">解析：<strong>多數突變為有害或中性，但少數可能提供演化變異來源</strong>；僅「生殖細胞」突變才會遺傳給後代。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc14" data-cat="bio" data-ans="2">
+        <p class="q-stem"><span class="q-tag">生物</span>14. 達爾文「天擇說」解釋長頸鹿長頸演化的順序為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 為了吃高處葉子而努力拉長脖子（用進廢退）</button>
+          <button type="button" class="q-opt" data-i="1">B. 全部長頸鹿同時突變變長</button>
+          <button type="button" class="q-opt" data-i="2">C. 個體先有個體差異 → 生存競爭 → 環境篩選留下長頸者</button>
+          <button type="button" class="q-opt" data-i="3">D. 只要脖子短就會立刻變異成脖子長</button>
+        </div>
+        <div class="q-exp">解析：天擇核心順序為：<strong>個體先有個體差異 → 生存競爭 → 環境篩選留下長頸者</strong>（非拉馬克的用進廢退）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc15" data-cat="bio" data-ans="0">
+        <p class="q-stem"><span class="q-tag">生物</span>15. 關於生態系中的「能量流動」與「物質循環」，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 能量逐層遞減且無法循環；碳與水可以循環</button>
+          <button type="button" class="q-opt" data-i="1">B. 能量可以無限循環使用</button>
+          <button type="button" class="q-opt" data-i="2">C. 生產者的總能量比消費者少</button>
+          <button type="button" class="q-opt" data-i="3">D. 碳元素只能單向流失無法回到大氣</button>
+        </div>
+        <div class="q-exp">解析：生態系中<strong>能量逐層遞減且無法循環；碳與水可以循環</strong>（靠分解者與呼吸作用回到環境）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc16" data-cat="bio" data-ans="3">
+        <p class="q-stem"><span class="q-tag">生物</span>16. 在五界分類中，下列哪一類生物屬於「沒有真正細胞核」的原核生物？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 真菌界（香菇、酵母菌）</button>
+          <button type="button" class="q-opt" data-i="1">B. 原生生物界（草履蟲）</button>
+          <button type="button" class="q-opt" data-i="2">C. 植物界（苔蘚）</button>
+          <button type="button" class="q-opt" data-i="3">D. 原核生物界（細菌、藍綠菌）</button>
+        </div>
+        <div class="q-exp">解析：<strong>原核生物界（細菌、藍綠菌）</strong>缺乏核膜包圍的細胞核；真菌、原生生物、植物、動物皆為真核生物。</div>
+      </div>
+
+      <!-- 2. 八年級理化 (16) -->
+      <div class="q-item" data-qid="sc17" data-cat="pc8" data-ans="1">
+        <p class="q-stem"><span class="q-tag">密度</span>17. 某金屬塊質量 135 g、體積 50 cm³，其密度為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1.7 g/cm³</button>
+          <button type="button" class="q-opt" data-i="1">B. 2.7 g/cm³</button>
+          <button type="button" class="q-opt" data-i="2">C. 3.7 g/cm³</button>
+          <button type="button" class="q-opt" data-i="3">D. 0.37 g/cm³</button>
+        </div>
+        <div class="q-exp">解析：D＝M÷V＝135÷50＝<strong>2.7 g/cm³</strong>（此為鋁的密度，密度與質量大小無關）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc18" data-cat="pc8" data-ans="2">
+        <p class="q-stem"><span class="q-tag">水溶液</span>18. 將 20 g 糖完全溶於 80 g 水中，此糖水的重量百分濃度為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 25%</button>
+          <button type="button" class="q-opt" data-i="1">B. 16%</button>
+          <button type="button" class="q-opt" data-i="2">C. 20%</button>
+          <button type="button" class="q-opt" data-i="3">D. 80%</button>
+        </div>
+        <div class="q-exp">解析：分母必須是「溶液總重＝溶質＋溶劑」：20÷(20＋80)×100%＝<strong>20%</strong>（陷阱：不可誤除以 80）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc19" data-cat="pc8" data-ans="0">
+        <p class="q-stem"><span class="q-tag">波動</span>19. 一繩波頻率為 2 Hz、波長為 1.5 m，則此波的波速為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 3 m/s</button>
+          <button type="button" class="q-opt" data-i="1">B. 0.75 m/s</button>
+          <button type="button" class="q-opt" data-i="2">C. 3.5 m/s</button>
+          <button type="button" class="q-opt" data-i="3">D. 1.5 m/s</button>
+        </div>
+        <div class="q-exp">解析：波速 v＝f×λ＝2×1.5＝<strong>3 m/s</strong>（同介質波速相同）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc20" data-cat="pc8" data-ans="3">
+        <p class="q-stem"><span class="q-tag">聲音</span>20. 若當時聲速為 340 m/s，人對山壁大喊後 2 秒聽到回聲，人與山壁距離為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 680 m</button>
+          <button type="button" class="q-opt" data-i="1">B. 170 m</button>
+          <button type="button" class="q-opt" data-i="2">C. 510 m</button>
+          <button type="button" class="q-opt" data-i="3">D. 340 m</button>
+        </div>
+        <div class="q-exp">解析：聲音走來回兩趟，故單程距離＝340×2÷2＝<strong>340 m</strong>（陷阱：別忘記除以 2）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc21" data-cat="pc8" data-ans="1">
+        <p class="q-stem"><span class="q-tag">聲音三要素</span>21. 用不同力氣撥動同一條吉他弦，主要會改變聲音的哪一項特徵？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 音調（頻率）</button>
+          <button type="button" class="q-opt" data-i="1">B. 響度（振幅）</button>
+          <button type="button" class="q-opt" data-i="2">C. 音色（波形）</button>
+          <button type="button" class="q-opt" data-i="3">D. 聲速</button>
+        </div>
+        <div class="q-exp">解析：撥弦力道影響振幅大小，主要改變<strong>響度（振幅）</strong>；弦的長短鬆緊影響音調（頻率）；樂器種類影響音色（波形）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc22" data-cat="pc8" data-ans="2">
+        <p class="q-stem"><span class="q-tag">光學</span>22. 物體放在「平面鏡」前所形成的像，其性質為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 放大倒立實像</button>
+          <button type="button" class="q-opt" data-i="1">B. 縮小正立虛像</button>
+          <button type="button" class="q-opt" data-i="2">C. 等大正立虛像</button>
+          <button type="button" class="q-opt" data-i="3">D. 等大倒立實像</button>
+        </div>
+        <div class="q-exp">解析：平面鏡遵循反射定律，成像必為<strong>等大正立虛像</strong>（物距＝像距，左右相反）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc23" data-cat="pc8" data-ans="0">
+        <p class="q-stem"><span class="q-tag">熱量比熱</span>23. 將 100 g 的水（比熱 1 cal/g·°C）由 20°C 加熱至 50°C，需要吸收多少熱量？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 3000 cal</button>
+          <button type="button" class="q-opt" data-i="1">B. 5000 cal</button>
+          <button type="button" class="q-opt" data-i="2">C. 2000 cal</button>
+          <button type="button" class="q-opt" data-i="3">D. 300 cal</button>
+        </div>
+        <div class="q-exp">解析：H＝m×s×ΔT＝100×1×(50−20)＝<strong>3000 cal</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc24" data-cat="pc8" data-ans="3">
+        <p class="q-stem"><span class="q-tag">原子結構</span>24. 電中性原子中，「質子數」必定等於下列何者？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 中子數</button>
+          <button type="button" class="q-opt" data-i="1">B. 質量數</button>
+          <button type="button" class="q-opt" data-i="2">C. 質量數＋原子序</button>
+          <button type="button" class="q-opt" data-i="3">D. 核外電子數（＝原子序）</button>
+        </div>
+        <div class="q-exp">解析：電中性原子中正負電平衡，故質子數＝<strong>核外電子數（＝原子序）</strong>；質量數則＝質子數＋中子數。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc25" data-cat="pc8" data-ans="1">
+        <p class="q-stem"><span class="q-tag">質量守恆</span>25. 在「密閉容器」內燃燒木材前後，容器內所有物質的總質量如何變化？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 明顯變輕</button>
+          <button type="button" class="q-opt" data-i="1">B. 保持不變</button>
+          <button type="button" class="q-opt" data-i="2">C. 明顯變重</button>
+          <button type="button" class="q-opt" data-i="3">D. 歸零</button>
+        </div>
+        <div class="q-exp">解析：依質量守恆定律，在密閉系統內化學反應前後總質量<strong>保持不變</strong>（開放容器才會因氣體逸出變輕）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc26" data-cat="pc8" data-ans="2">
+        <p class="q-stem"><span class="q-tag">酸鹼指示劑</span>26. 在無色「酚酞」指示劑中滴入鹼性氫氧化鈉水溶液，顏色會變為何者？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 黃色</button>
+          <button type="button" class="q-opt" data-i="1">B. 藍色</button>
+          <button type="button" class="q-opt" data-i="2">C. 紅色</button>
+          <button type="button" class="q-opt" data-i="3">D. 維持無色</button>
+        </div>
+        <div class="q-exp">解析：酚酞的特性是「酸中性無色、鹼性<strong>紅色</strong>」；廣用指示劑則由紅（酸）→綠（中）→紫（鹼）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc27" data-cat="pc8" data-ans="0">
+        <p class="q-stem"><span class="q-tag">莫耳數</span>27. 已知水（H₂O）的分子量為 18，則 9 g 的純水含有幾莫耳水分子？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 0.5 mol</button>
+          <button type="button" class="q-opt" data-i="1">B. 1 mol</button>
+          <button type="button" class="q-opt" data-i="2">C. 2 mol</button>
+          <button type="button" class="q-opt" data-i="3">D. 18 mol</button>
+        </div>
+        <div class="q-exp">解析：莫耳數＝質量÷原子量（或分子量）＝9÷18＝<strong>0.5 mol</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc28" data-cat="pc8" data-ans="3">
+        <p class="q-stem"><span class="q-tag">酸鹼 pH</span>28. 下列四種水溶液的 pH 值，何者酸性「最強」？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. pH＝7</button>
+          <button type="button" class="q-opt" data-i="1">B. pH＝5</button>
+          <button type="button" class="q-opt" data-i="2">C. pH＝10</button>
+          <button type="button" class="q-opt" data-i="3">D. pH＝2</button>
+        </div>
+        <div class="q-exp">解析：25°C 下 pH 越小酸性越強（H⁺ 濃度越高），故 <strong>pH＝2</strong> 酸性最強；pH＝7 為中性、pH＝10 為鹼性。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc29" data-cat="pc8" data-ans="1">
+        <p class="q-stem"><span class="q-tag">氧化還原</span>29. 關於「氧化與還原」的配對，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 獲得氧＝還原反應</button>
+          <button type="button" class="q-opt" data-i="1">B. 獲得氧＝氧化反應，失去氧＝還原反應</button>
+          <button type="button" class="q-opt" data-i="2">C. 氧化可以單獨發生，不必伴隨還原</button>
+          <button type="button" class="q-opt" data-i="3">D. 活性大的金屬難被氧化</button>
+        </div>
+        <div class="q-exp">解析：<strong>獲得氧＝氧化反應，失去氧＝還原反應</strong>，且兩者必同時發生；活性越大的金屬越容易氧化。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc30" data-cat="pc8" data-ans="2">
+        <p class="q-stem"><span class="q-tag">反應速率</span>30. 下列哪一項做法「無法」加快化學反應速率？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 把大塊固體磨成細粉（增加表面積）</button>
+          <button type="button" class="q-opt" data-i="1">B. 提高反應溫度</button>
+          <button type="button" class="q-opt" data-i="2">C. 加入大量純水稀釋反應物濃度</button>
+          <button type="button" class="q-opt" data-i="3">D. 加入適當的催化劑</button>
+        </div>
+        <div class="q-exp">解析：<strong>加入大量純水稀釋反應物濃度</strong>會降低單位體積碰撞機率，使反應變慢；溫度、濃度、表面積與催化劑皆能加速。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc31" data-cat="pc8" data-ans="0">
+        <p class="q-stem"><span class="q-tag">可逆反應</span>31. 關於密閉系統中「可逆反應達到化學平衡」的敘述，何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 正反應速率＝逆反應速率，巨觀濃度不再改變</button>
+          <button type="button" class="q-opt" data-i="1">B. 正逆反應完全停止</button>
+          <button type="button" class="q-opt" data-i="2">C. 反應物與生成物濃度一定相等</button>
+          <button type="button" class="q-opt" data-i="3">D. 只有加熱才會達到平衡</button>
+        </div>
+        <div class="q-exp">解析：平衡為動態平衡——<strong>正反應速率＝逆反應速率，巨觀濃度不再改變</strong>（並不是濃度相等或停止反應）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc32" data-cat="pc8" data-ans="3">
+        <p class="q-stem"><span class="q-tag">金屬氧化物</span>32. 一般來說，「金屬氧化物」與「非金屬氧化物」溶於水後，酸鹼性傾向分別為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 皆偏酸性</button>
+          <button type="button" class="q-opt" data-i="1">B. 金屬偏酸、非金屬偏鹼</button>
+          <button type="button" class="q-opt" data-i="2">C. 皆呈中性</button>
+          <button type="button" class="q-opt" data-i="3">D. 金屬多偏鹼、非金屬多偏酸</button>
+        </div>
+        <div class="q-exp">解析：<strong>金屬多偏鹼（如 MgO、Na₂O）、非金屬多偏酸（如 CO₂、SO₂）</strong>。</div>
+      </div>
+
+      <!-- 3. 九年級理化 (10) -->
+      <div class="q-item" data-qid="sc33" data-cat="pc9" data-ans="1">
+        <p class="q-stem"><span class="q-tag">牛頓定律</span>33. 質量 4 kg 的靜止木塊受水平淨力 20 N 推動，其加速度大小為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 4 m/s²</button>
+          <button type="button" class="q-opt" data-i="1">B. 5 m/s²</button>
+          <button type="button" class="q-opt" data-i="2">C. 16 m/s²</button>
+          <button type="button" class="q-opt" data-i="3">D. 80 m/s²</button>
+        </div>
+        <div class="q-exp">解析：由 F＝ma 得 a＝F÷m＝20÷4＝<strong>5 m/s²</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc34" data-cat="pc9" data-ans="2">
+        <p class="q-stem"><span class="q-tag">功與能</span>34. 以 10 N 的水平力推著箱子沿施力方向移動 5 m，此力對箱子作功多少？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 2 J</button>
+          <button type="button" class="q-opt" data-i="1">B. 15 J</button>
+          <button type="button" class="q-opt" data-i="2">C. 50 J</button>
+          <button type="button" class="q-opt" data-i="3">D. 0 J</button>
+        </div>
+        <div class="q-exp">解析：W＝F×s＝10×5＝<strong>50 J</strong>（力與位移方向垂直時作功才為 0）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc35" data-cat="pc9" data-ans="0">
+        <p class="q-stem"><span class="q-tag">動能</span>35. 質量 2 kg 的物體以 4 m/s 等速前進，其動能為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 16 J</button>
+          <button type="button" class="q-opt" data-i="1">B. 8 J</button>
+          <button type="button" class="q-opt" data-i="2">C. 32 J</button>
+          <button type="button" class="q-opt" data-i="3">D. 4 J</button>
+        </div>
+        <div class="q-exp">解析：K＝½mv²＝½×2×4²＝<strong>16 J</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc36" data-cat="pc9" data-ans="3">
+        <p class="q-stem"><span class="q-tag">位能</span>36. 質量 2 kg 的球位於離地 5 m 高處（取 g＝10 m/s²），其重力位能為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 10 J</button>
+          <button type="button" class="q-opt" data-i="1">B. 50 J</button>
+          <button type="button" class="q-opt" data-i="2">C. 20 J</button>
+          <button type="button" class="q-opt" data-i="3">D. 100 J</button>
+        </div>
+        <div class="q-exp">解析：U＝mgh＝2×10×5＝<strong>100 J</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc37" data-cat="pc9" data-ans="1">
+        <p class="q-stem"><span class="q-tag">歐姆定律</span>37. 某電阻值為 4 Ω，接上 12 V 電源時通過的電流為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 48 A</button>
+          <button type="button" class="q-opt" data-i="1">B. 3 A</button>
+          <button type="button" class="q-opt" data-i="2">C. 8 A</button>
+          <button type="button" class="q-opt" data-i="3">D. 1/3 A</button>
+        </div>
+        <div class="q-exp">解析：由歐姆定律 V＝IR 得 I＝V÷R＝12÷4＝<strong>3 A</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc38" data-cat="pc9" data-ans="2">
+        <p class="q-stem"><span class="q-tag">電功率</span>38. 某電器接在 110 V 插座上，正常工作電流為 10 A，其電功率為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 11 W</button>
+          <button type="button" class="q-opt" data-i="1">B. 120 W</button>
+          <button type="button" class="q-opt" data-i="2">C. 1100 W</button>
+          <button type="button" class="q-opt" data-i="3">D. 110 W</button>
+        </div>
+        <div class="q-exp">解析：電功率 P＝IV＝10×110＝<strong>1100 W</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc39" data-cat="pc9" data-ans="0">
+        <p class="q-stem"><span class="q-tag">電度計算</span>39. 一台 1000 W 的吹風機連續使用 2 小時，共消耗幾度電？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 2 度</button>
+          <button type="button" class="q-opt" data-i="1">B. 1 度</button>
+          <button type="button" class="q-opt" data-i="2">C. 2000 度</button>
+          <button type="button" class="q-opt" data-i="3">D. 0.5 度</button>
+        </div>
+        <div class="q-exp">解析：1 度電＝1 千瓦・小時（kWh），1000 W＝1 kW，故 1×2＝<strong>2 度</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc40" data-cat="pc9" data-ans="3">
+        <p class="q-stem"><span class="q-tag">簡單機械</span>40. 關於「動滑輪」與「斜面」的特性，下列敘述何者最正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 省力又省功</button>
+          <button type="button" class="q-opt" data-i="1">B. 費力但省距離</button>
+          <button type="button" class="q-opt" data-i="2">C. 可以憑空增加總能量</button>
+          <button type="button" class="q-opt" data-i="3">D. 省力費距離（不省功）</button>
+        </div>
+        <div class="q-exp">解析：理想機械遵守能量守恆，動滑輪與斜面皆為<strong>省力費距離（不省功）</strong>；定滑輪只改變施力方向。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc41" data-cat="pc9" data-ans="1">
+        <p class="q-stem"><span class="q-tag">浮力壓力</span>41. 體積 100 cm³ 的鐵塊完全沒入純水（密度 1 g/cm³）中，所受浮力大小為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 50 gw</button>
+          <button type="button" class="q-opt" data-i="1">B. 100 gw</button>
+          <button type="button" class="q-opt" data-i="2">C. 780 gw</button>
+          <button type="button" class="q-opt" data-i="3">D. 0 gw</button>
+        </div>
+        <div class="q-exp">解析：浮力 B＝排開液體重量＝V液×D液＝100×1＝<strong>100 gw</strong>（與物體自身密度無關）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc42" data-cat="pc9" data-ans="2">
+        <p class="q-stem"><span class="q-tag">槓桿</span>42. 槓桿平衡時，抗力 20 gw 距支點 20 cm，若施力距支點 40 cm，則需施力多少 gw？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 40 gw</button>
+          <button type="button" class="q-opt" data-i="1">B. 20 gw</button>
+          <button type="button" class="q-opt" data-i="2">C. 10 gw</button>
+          <button type="button" class="q-opt" data-i="3">D. 5 gw</button>
+        </div>
+        <div class="q-exp">解析：力矩平衡：F₁×40＝20×20 ⇒ F₁＝<strong>10 gw</strong>（施力臂＞抗力臂，故省力費距離）。</div>
+      </div>
+
+      <!-- 4. 地球科學 (8) -->
+      <div class="q-item" data-qid="sc43" data-cat="earth" data-ans="0">
+        <p class="q-stem"><span class="q-tag">地科・四季</span>43. 地球產生「四季交替變化」的根本原因為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 地球公轉加上地軸傾斜 23.5°</button>
+          <button type="button" class="q-opt" data-i="1">B. 夏天離太陽最近、冬天最遠</button>
+          <button type="button" class="q-opt" data-i="2">C. 地球自轉速度忽快忽慢</button>
+          <button type="button" class="q-opt" data-i="3">D. 月球引力遮蔽陽光</button>
+        </div>
+        <div class="q-exp">解析：<strong>地球公轉加上地軸傾斜 23.5°</strong>，造成太陽直射緯度與晝夜長短季節性變化（不是因為離太陽遠近！）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc44" data-cat="earth" data-ans="3">
+        <p class="q-stem"><span class="q-tag">地科・日月食</span>44. 發生「日食」時的農曆日期與日、地、月排列順序為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 農曆十五；日—地—月</button>
+          <button type="button" class="q-opt" data-i="1">B. 農曆初七；日—地—月</button>
+          <button type="button" class="q-opt" data-i="2">C. 農曆十五；日—月—地</button>
+          <button type="button" class="q-opt" data-i="3">D. 農曆初一；日—月—地</button>
+        </div>
+        <div class="q-exp">解析：日食必在<strong>農曆初一（朔）；日—月—地</strong>（月球遮住陽光）；月食則在農曆十五（望）、日—地—月。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc45" data-cat="earth" data-ans="1">
+        <p class="q-stem"><span class="q-tag">地科・潮汐</span>45. 在同一個海岸，農曆初一與十五出現的「大潮」屬於何種週期？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 每日只有一次漲潮</button>
+          <button type="button" class="q-opt" data-i="1">B. 每日約 2 次漲退潮，朔望日潮差最大</button>
+          <button type="button" class="q-opt" data-i="2">C. 上下弦月潮差最大</button>
+          <button type="button" class="q-opt" data-i="3">D. 只有冬天才會漲潮</button>
+        </div>
+        <div class="q-exp">解析：臺灣多數海岸<strong>每日約 2 次漲退潮，朔望日潮差最大</strong>（日、地、月成一直線，引力疊加）。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc46" data-cat="earth" data-ans="2">
+        <p class="q-stem"><span class="q-tag">地科・板塊</span>46. 臺灣地震頻繁且高山聳立，主要是位於哪兩大板塊的聚合交界處？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 太平洋板塊與北美板塊</button>
+          <button type="button" class="q-opt" data-i="1">B. 非洲板塊與印度洋板塊</button>
+          <button type="button" class="q-opt" data-i="2">C. 歐亞板塊與菲律賓海板塊</button>
+          <button type="button" class="q-opt" data-i="3">D. 南極洲板塊與歐亞板塊</button>
+        </div>
+        <div class="q-exp">解析：臺灣位於<strong>歐亞板塊與菲律賓海板塊</strong>聚合擠壓帶，故多逆斷層地震與褶皺山脈。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc47" data-cat="earth" data-ans="0">
+        <p class="q-stem"><span class="q-tag">地科・地史</span>47. 在未發生倒轉的沉積岩層中，越「下層」的岩層與所含化石通常代表什麼？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 形成年代越古老</button>
+          <button type="button" class="q-opt" data-i="1">B. 形成年代越年輕</button>
+          <button type="button" class="q-opt" data-i="2">C. 一定是變質岩</button>
+          <button type="button" class="q-opt" data-i="3">D. 一定來自火山噴發</button>
+        </div>
+        <div class="q-exp">解析：依地層疊置律，未倒轉地層中「下老上新」，越下層代表<strong>形成年代越古老</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc48" data-cat="earth" data-ans="3">
+        <p class="q-stem"><span class="q-tag">地科・大氣</span>48. 關於「溫室氣體過量」與「全球暖化」的關係，下列敘述何者正確？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 溫室效應本身完全有害、地球不該有任何溫室氣體</button>
+          <button type="button" class="q-opt" data-i="1">B. 臭氧層破洞是造成全球暖化的主因</button>
+          <button type="button" class="q-opt" data-i="2">C. 二氧化碳會使地球平均溫度大幅下降</button>
+          <button type="button" class="q-opt" data-i="3">D. 溫室氣體過量（溫室效應加劇）導致全球暖化</button>
+        </div>
+        <div class="q-exp">解析：適度溫室效應維持地球宜居溫度，但人類排放使<strong>溫室氣體過量（溫室效應加劇）導致全球暖化</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc49" data-cat="earth" data-ans="1">
+        <p class="q-stem"><span class="q-tag">地科・臭氧層</span>49. 保護地表生物免受過量紫外線傷害的「臭氧層」，位於大氣的哪一層？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 對流層</button>
+          <button type="button" class="q-opt" data-i="1">B. 平流層</button>
+          <button type="button" class="q-opt" data-i="2">C. 中氣層</button>
+          <button type="button" class="q-opt" data-i="3">D. 增溫層</button>
+        </div>
+        <div class="q-exp">解析：<strong>平流層</strong>富含臭氧吸收紫外線，使氣溫隨高度上升而升高；雲雨颱風天氣則發生在對流層。</div>
+      </div>
+
+      <div class="q-item" data-qid="sc50" data-cat="earth" data-ans="2">
+        <p class="q-stem"><span class="q-tag">地科・聖嬰現象</span>50. 發生「聖嬰現象」時，東太平洋赤道附近海域會出現什麼異常特徵？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 海水異常偏冷、秘魯漁場大豐收</button>
+          <button type="button" class="q-opt" data-i="1">B. 太平洋完全停止任何洋流</button>
+          <button type="button" class="q-opt" data-i="2">C. 海水異常偏暖、湧升流減弱</button>
+          <button type="button" class="q-opt" data-i="3">D. 臺灣全年零降雨</button>
+        </div>
+        <div class="q-exp">解析：聖嬰現象期間東風減弱，<strong>海水異常偏暖、湧升流減弱</strong>，導致南美西岸秘魯漁獲減少、多雨易洪。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
