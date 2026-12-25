@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108 課綱・數學會考 50 題實戰題庫</title>
+  <meta name="description" content="108 課綱・數學會考 50 題實戰題庫｜含指數科學記號、方程式不等式、坐標比例函數、乘法公式平方根畢氏、一元二次、數列統計機率與幾何圓三心三視圖，全部計算題經 Python 雙重驗算，支援單元篩選與錯題重做。" />
+  <meta property="og:title" content="108 課綱・數學會考 50 題實戰題庫" />
+  <meta property="og:description" content="108 課綱・數學會考 50 題實戰題庫｜支援單元篩選、隨機抽 10 題、只重做錯題與選項自動洗牌。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#141518; --surface:#181a1f; --surface-alt:#1d2026; --head:#24272f; --meta:#20232a; --fg:#dadde4; --strong:#f4f6fa; --muted:#a0a8b6; --line:#484f60; --line-strong:#757e94; }
+    html[data-theme="light"], html[data-theme="light"] body {
+      --bg:#f3f4f6; --surface:#ffffff; --surface-alt:#f7f8fa; --head:#e8ebf0; --meta:#eff1f5;
+      --fg:#262930; --strong:#111318; --muted:#5c6370; --line:#b8bfcc; --line-strong:#6d7585;
+      background:#f3f4f6; color:#262930;
+    }
+    html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+      transition: background-color 0.42s cubic-bezier(0.4,0,0.2,1), color 0.42s cubic-bezier(0.4,0,0.2,1), border-color 0.42s cubic-bezier(0.4,0,0.2,1) !important;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:19px; line-height:1.6; letter-spacing:0.015em; -webkit-font-smoothing:antialiased; }
+    html[data-fs="sm"], html[data-fs="sm"] body { font-size:17px; }
+    html[data-fs="md"], html[data-fs="md"] body { font-size:19px; }
+    html[data-fs="lg"], html[data-fs="lg"] body { font-size:21px; }
+    html[data-fs="xl"], html[data-fs="xl"] body { font-size:23px; }
+    body { padding:0 20px 72px; }
+
+    .page-head { position:sticky; top:0; z-index:25; background:rgba(20,21,24,0.94); backdrop-filter:blur(8px); margin:0 -20px; padding:10px 20px 9px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+    html[data-theme="light"] .page-head { background:rgba(243,244,246,0.94); }
+    h1 { margin:0; font-size:1.12em; font-weight:700; color:var(--strong); }
+    .head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    .live-clock { font-size:1.08em; font-weight:700; color:var(--strong); border:1px solid var(--line-strong); background:var(--surface); border-radius:6px; padding:4px 13px; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:0.05em; white-space:nowrap; }
+    .head-link, .theme-btn, .abtn, .chip { background:var(--head); color:var(--strong); border:1px solid var(--line-strong); border-radius:6px; padding:4px 10px; font:inherit; font-size:0.78em; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .head-link:hover, .theme-btn:hover, .abtn:hover, .chip:hover, .chip.active, .abtn.active { background:var(--strong); color:var(--bg); border-color:var(--strong); }
+    .fs-grp { display:inline-flex; border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; background:var(--head); }
+    .fs-btn { background:transparent; color:var(--fg); border:none; border-right:1px solid var(--line); padding:4px 9px; font:inherit; font-size:0.76em; font-weight:700; cursor:pointer; }
+    .fs-btn:last-child { border-right:none; }
+    .fs-btn:hover, .fs-btn.active { background:var(--strong); color:var(--bg); }
+
+    .wrap { max-width:980px; margin:20px auto 0; }
+    .ctrl-panel { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); padding:14px 16px; margin-bottom:18px; display:flex; flex-direction:column; gap:12px; }
+    .score-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.9em; }
+    .score-row strong { color:var(--strong); font-variant-numeric:tabular-nums; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cat-row { display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px dashed var(--line); }
+
+    .q-box { border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .q-item { padding:15px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .q-item:nth-of-type(even) { background:var(--surface-alt); }
+    .q-item:last-child { border-bottom:none; }
+    .q-item.hidden { display:none; }
+    .q-tag { display:inline-block; font-size:0.73em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 7px; margin-right:6px; vertical-align:middle; font-weight:600; }
+    .q-stem { margin:0 0 10px; color:var(--strong); font-weight:700; }
+    .q-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .q-opt { text-align:left; background:var(--head); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:9px 12px; font:inherit; font-size:0.9em; cursor:pointer; }
+    .q-opt:hover:not(:disabled) { border-color:var(--strong); color:var(--strong); }
+    .q-opt.correct { background:var(--strong); color:var(--bg); border-color:var(--strong); font-weight:700; }
+    .q-opt.wrong { border-color:var(--strong); text-decoration:line-through; color:var(--muted); }
+    .q-exp { display:none; margin-top:9px; padding:9px 13px; border-left:2px solid var(--strong); background:var(--head); font-size:0.88em; border-radius:0 6px 6px 0; line-height:1.62; }
+    .q-item.answered .q-exp { display:block; }
+    .empty-msg { display:none; padding:26px; text-align:center; color:var(--muted); font-size:0.95em; }
+    .empty-msg.show { display:block; }
+  </style>
+  <style id="responsive-print-css">
+    @media (max-width: 768px) {
+      body { padding: 10px 8px 36px !important; }
+      .wrap { padding: 0 2px !important; }
+      .page-head, .score-row, .btn-row, .cat-row { flex-wrap: wrap !important; gap: 6px !important; }
+      .page-head h1, h1 { font-size: 1.12em !important; line-height: 1.35 !important; }
+      .head-right { flex-wrap: wrap !important; gap: 4px !important; }
+      .abtn, .chip, .head-link, .theme-btn, .fs-btn { padding: 4px 8px !important; font-size: 12px !important; }
+      .q-opts { grid-template-columns: 1fr !important; }
+    }
+    @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        background: #ffffff !important; color: #111111 !important; padding: 0 !important;
+      }
+      .page-head, .ctrl-panel, .theme-btn, .fs-grp, .abtn, .chip { display: none !important; }
+      .q-box, .q-item { background: #ffffff !important; color: #111111 !important; border-color: #666666 !important; break-inside: avoid; }
+      .q-item.hidden { display: none !important; }
+      .q-exp { background: #f5f5f5 !important; color: #111111 !important; }
+      strong, h1, .q-stem { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>108 課綱・數學會考 50 題實戰題庫</h1>
+    <div class="head-right">
+      <a class="head-link" href="../index.html">&larr; 總入口</a>
+      <a class="head-link" href="math_grade7_8_b.html">重點 B</a>
+      <a class="head-link" href="../九年級/math_grade9.html">九年級</a>
+      <span class="live-clock" id="liveClock">--:--:--</span>
+      <button type="button" class="theme-btn" id="themeBtn" title="切換深色／淺色模式（全站同步記住）">淺色</button>
+      <span class="fs-grp" title="調整全站字體大小（切換科目自動記住）">
+        <button type="button" class="fs-btn" data-fs="sm">小</button>
+        <button type="button" class="fs-btn" data-fs="md">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg">大</button>
+        <button type="button" class="fs-btn" data-fs="xl">特大</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ctrl-panel">
+      <div class="score-row">
+        <span>顯示 <strong id="qShown">50</strong> 題｜已答 <strong id="qDone">0</strong>｜答對 <strong id="qRight">0</strong>｜正確率 <strong id="qAcc">0%</strong>｜累計錯題 <strong id="qWrongCnt">0</strong></span>
+        <div class="btn-row">
+          <button type="button" class="abtn" id="btnRand10">隨機抽 10 題</button>
+          <button type="button" class="abtn active" id="btnShowAll">顯示全部 50 題</button>
+          <button type="button" class="abtn" id="btnWrongOnly">只重做錯題</button>
+          <button type="button" class="abtn" id="qReset">重做本測驗</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="chip active" data-cat="all">全部（50）</button>
+        <button type="button" class="chip" data-cat="num">指數／科學記號（7）</button>
+        <button type="button" class="chip" data-cat="eq">方程式／不等式（8）</button>
+        <button type="button" class="chip" data-cat="func">坐標／比例／函數（7）</button>
+        <button type="button" class="chip" data-cat="alg">乘法／根式畢氏／二次（10）</button>
+        <button type="button" class="chip" data-cat="stat">數列與統計機率（6）</button>
+        <button type="button" class="chip" data-cat="geo">幾何／相似／圓／三心（12）</button>
+      </div>
+    </div>
+
+    <div class="q-box" id="qBox">
+      <div class="empty-msg" id="emptyMsg">目前沒有錯題紀錄！先做幾題，答錯的會自動收進「只重做錯題」。</div>
+
+      <!-- 1. 整數指數／科學記號 (7) -->
+      <div class="q-item" data-qid="ma01" data-cat="num" data-ans="2">
+        <p class="q-stem"><span class="q-tag">整數運算</span>1. 計算 (−3)² − (−2)³ 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1</button>
+          <button type="button" class="q-opt" data-i="1">B. −17</button>
+          <button type="button" class="q-opt" data-i="2">C. 17</button>
+          <button type="button" class="q-opt" data-i="3">D. −1</button>
+        </div>
+        <div class="q-exp">解析：(−3)²＝9，(−2)³＝−8，故 9 − (−8)＝9＋8＝<strong>17</strong>（陷阱：負負得正）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma02" data-cat="num" data-ans="0">
+        <p class="q-stem"><span class="q-tag">絕對值</span>2. 計算 |−7| − |3 − 8| 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 2</button>
+          <button type="button" class="q-opt" data-i="1">B. 12</button>
+          <button type="button" class="q-opt" data-i="2">C. −2</button>
+          <button type="button" class="q-opt" data-i="3">D. −12</button>
+        </div>
+        <div class="q-exp">解析：|−7|＝7，|3−8|＝|−5|＝5，所以 7 − 5＝<strong>2</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma03" data-cat="num" data-ans="1">
+        <p class="q-stem"><span class="q-tag">指數律</span>3. 計算 2⁵ × 2⁻² 的結果為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 4</button>
+          <button type="button" class="q-opt" data-i="1">B. 8</button>
+          <button type="button" class="q-opt" data-i="2">C. 16</button>
+          <button type="button" class="q-opt" data-i="3">D. 128</button>
+        </div>
+        <div class="q-exp">解析：同底數相乘指數相加：2⁵⁺⁽⁻²⁾＝2³＝<strong>8</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma04" data-cat="num" data-ans="3">
+        <p class="q-stem"><span class="q-tag">科學記號</span>4. 將 0.000045 寫成科學記號應為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 45 × 10⁻⁶</button>
+          <button type="button" class="q-opt" data-i="1">B. 4.5 × 10⁻⁴</button>
+          <button type="button" class="q-opt" data-i="2">C. 4.5 × 10⁵</button>
+          <button type="button" class="q-opt" data-i="3">D. 4.5 × 10⁻⁵</button>
+        </div>
+        <div class="q-exp">解析：小數點向右移 5 位變成 4.5（必須滿足 1 ≤ a ＜ 10），指數記為 −5，故為 <strong>4.5 × 10⁻⁵</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma05" data-cat="num" data-ans="2">
+        <p class="q-stem"><span class="q-tag">科學記號</span>5. 計算 (3 × 10⁶) × (4 × 10⁻²) 的值以科學記號表示為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 12 × 10⁴</button>
+          <button type="button" class="q-opt" data-i="1">B. 1.2 × 10⁴</button>
+          <button type="button" class="q-opt" data-i="2">C. 1.2 × 10⁵</button>
+          <button type="button" class="q-opt" data-i="3">D. 7 × 10⁴</button>
+        </div>
+        <div class="q-exp">解析：(3×4) × 10⁶⁻²＝12 × 10⁴＝<strong>1.2 × 10⁵</strong>（陷阱：12 不是標準科學記號，要再進一位）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma06" data-cat="num" data-ans="0">
+        <p class="q-stem"><span class="q-tag">因倍數</span>6. 兩數 36 與 48 的最大公因數為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 12</button>
+          <button type="button" class="q-opt" data-i="1">B. 6</button>
+          <button type="button" class="q-opt" data-i="2">C. 24</button>
+          <button type="button" class="q-opt" data-i="3">D. 144</button>
+        </div>
+        <div class="q-exp">解析：36＝2²×3²，48＝2⁴×3，取共同質因數最小次方得 2²×3＝<strong>12</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma07" data-cat="num" data-ans="1">
+        <p class="q-stem"><span class="q-tag">因倍數</span>7. 兩數 12 與 18 的最小公倍數為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 6</button>
+          <button type="button" class="q-opt" data-i="1">B. 36</button>
+          <button type="button" class="q-opt" data-i="2">C. 72</button>
+          <button type="button" class="q-opt" data-i="3">D. 216</button>
+        </div>
+        <div class="q-exp">解析：12＝2²×3，18＝2×3²，取全部質因數最大次方得 2²×3²＝<strong>36</strong>。</div>
+      </div>
+
+      <!-- 2. 一元／二元聯立／不等式 (8) -->
+      <div class="q-item" data-qid="ma08" data-cat="eq" data-ans="3">
+        <p class="q-stem"><span class="q-tag">一元一次</span>8. 解方程式 3x − 7＝2x＋5，求 x＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. −2</button>
+          <button type="button" class="q-opt" data-i="1">B. 2</button>
+          <button type="button" class="q-opt" data-i="2">C. −12</button>
+          <button type="button" class="q-opt" data-i="3">D. 12</button>
+        </div>
+        <div class="q-exp">解析：移項得 3x−2x＝5＋7 ⇒ x＝<strong>12</strong>（驗算：36−7＝29＝24＋5）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma09" data-cat="eq" data-ans="0">
+        <p class="q-stem"><span class="q-tag">一元一次</span>9. 解方程式 2(x − 3)＋4＝10，求 x＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 6</button>
+          <button type="button" class="q-opt" data-i="1">B. 3</button>
+          <button type="button" class="q-opt" data-i="2">C. 4.5</button>
+          <button type="button" class="q-opt" data-i="3">D. 9</button>
+        </div>
+        <div class="q-exp">解析：展開得 2x−6＋4＝10 ⇒ 2x−2＝10 ⇒ 2x＝12 ⇒ x＝<strong>6</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma10" data-cat="eq" data-ans="1">
+        <p class="q-stem"><span class="q-tag">二元聯立</span>10. 已知 x＋y＝10 且 x−y＝4，則 xy 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 12</button>
+          <button type="button" class="q-opt" data-i="1">B. 21</button>
+          <button type="button" class="q-opt" data-i="2">C. 24</button>
+          <button type="button" class="q-opt" data-i="3">D. 40</button>
+        </div>
+        <div class="q-exp">解析：兩式相加得 2x＝14 ⇒ x＝7，代入得 y＝3，故 xy＝7×3＝<strong>21</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma11" data-cat="eq" data-ans="2">
+        <p class="q-stem"><span class="q-tag">二元聯立</span>11. 若 2x＋y＝11 且 x−y＝1，則 x＋y＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5</button>
+          <button type="button" class="q-opt" data-i="1">B. 6</button>
+          <button type="button" class="q-opt" data-i="2">C. 7</button>
+          <button type="button" class="q-opt" data-i="3">D. 8</button>
+        </div>
+        <div class="q-exp">解析：兩式相加得 3x＝12 ⇒ x＝4，代入得 y＝3，故 x＋y＝4＋3＝<strong>7</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma12" data-cat="eq" data-ans="0">
+        <p class="q-stem"><span class="q-tag">應用題</span>12. 展覽成人票 100 元、兒童票 60 元。小明共買 5 張花了 420 元，請問成人票買了幾張？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 3 張</button>
+          <button type="button" class="q-opt" data-i="1">B. 2 張</button>
+          <button type="button" class="q-opt" data-i="2">C. 4 張</button>
+          <button type="button" class="q-opt" data-i="3">D. 1 張</button>
+        </div>
+        <div class="q-exp">解析：設成人 x 張、兒童 5−x 張，則 100x＋60(5−x)＝420 ⇒ 40x＝120 ⇒ x＝<strong>3 張</strong>（驗算：300＋120＝420）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma13" data-cat="eq" data-ans="3">
+        <p class="q-stem"><span class="q-tag">不等式</span>13. 解一元一次不等式 −2x＋5 ≤ 11，得 x 的範圍為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. x ≤ −3</button>
+          <button type="button" class="q-opt" data-i="1">B. x ≤ 3</button>
+          <button type="button" class="q-opt" data-i="2">C. x ≥ 3</button>
+          <button type="button" class="q-opt" data-i="3">D. x ≥ −3</button>
+        </div>
+        <div class="q-exp">解析：移項 −2x ≤ 6，<strong>兩邊同除以負數 −2 時不等號必須轉向</strong>，得 <strong>x ≥ −3</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma14" data-cat="eq" data-ans="1">
+        <p class="q-stem"><span class="q-tag">不等式</span>14. 滿足不等式 2x − 3 ＜ 7 的「最大整數解」為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5</button>
+          <button type="button" class="q-opt" data-i="1">B. 4</button>
+          <button type="button" class="q-opt" data-i="2">C. 3</button>
+          <button type="button" class="q-opt" data-i="3">D. 6</button>
+        </div>
+        <div class="q-exp">解析：2x ＜ 10 ⇒ x ＜ 5（不含 5），故最大整數解為 <strong>4</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma15" data-cat="eq" data-ans="2">
+        <p class="q-stem"><span class="q-tag">一元一次</span>15. 若 (x＋2) ÷ 3＝4，則 x＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 14</button>
+          <button type="button" class="q-opt" data-i="1">B. 6</button>
+          <button type="button" class="q-opt" data-i="2">C. 10</button>
+          <button type="button" class="q-opt" data-i="3">D. 8</button>
+        </div>
+        <div class="q-exp">解析：兩邊同乘 3 得 x＋2＝12 ⇒ x＝<strong>10</strong>。</div>
+      </div>
+
+      <!-- 3. 坐標／比與比例／函數 (7) -->
+      <div class="q-item" data-qid="ma16" data-cat="func" data-ans="1">
+        <p class="q-stem"><span class="q-tag">直角坐標</span>16. 坐標平面上的點 P(−3, 4) 位於第幾象限？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 第一象限</button>
+          <button type="button" class="q-opt" data-i="1">B. 第二象限</button>
+          <button type="button" class="q-opt" data-i="2">C. 第三象限</button>
+          <button type="button" class="q-opt" data-i="3">D. 第四象限</button>
+        </div>
+        <div class="q-exp">解析：象限符號順序：(＋,＋)一、(−,＋)二、(−,−)三、(＋,−)四。故 (−3, 4) 在<strong>第二象限</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma17" data-cat="func" data-ans="0">
+        <p class="q-stem"><span class="q-tag">坐標距離</span>17. 坐標平面上兩點 A(1, 2) 與 B(4, 6) 的距離為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5</button>
+          <button type="button" class="q-opt" data-i="1">B. 7</button>
+          <button type="button" class="q-opt" data-i="2">C. 4</button>
+          <button type="button" class="q-opt" data-i="3">D. 25</button>
+        </div>
+        <div class="q-exp">解析：距離＝√((4−1)²＋(6−2)²)＝√(3²＋4²)＝√25＝<strong>5</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma18" data-cat="func" data-ans="3">
+        <p class="q-stem"><span class="q-tag">線型函數</span>18. 已知函數 y＝2x − 3，當 x＝4 時，y 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 11</button>
+          <button type="button" class="q-opt" data-i="1">B. 2</button>
+          <button type="button" class="q-opt" data-i="2">C. 8</button>
+          <button type="button" class="q-opt" data-i="3">D. 5</button>
+        </div>
+        <div class="q-exp">解析：代入 x＝4 得 y＝2×4 − 3＝8 − 3＝<strong>5</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma19" data-cat="func" data-ans="2">
+        <p class="q-stem"><span class="q-tag">線型函數</span>19. 若一直線通過 (0, 2) 與 (2, 6)，則當 x＝3 時，y 值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 7</button>
+          <button type="button" class="q-opt" data-i="1">B. 6</button>
+          <button type="button" class="q-opt" data-i="2">C. 8</button>
+          <button type="button" class="q-opt" data-i="3">D. 9</button>
+        </div>
+        <div class="q-exp">解析：設 y＝ax＋b，代入 (0,2) 得 b＝2，代入 (2,6) 得 a＝2，故 y＝2x＋2；x＝3 時 y＝<strong>8</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma20" data-cat="func" data-ans="0">
+        <p class="q-stem"><span class="q-tag">比與比例</span>20. 已知 a：b＝2：3 且 a＋b＝35，則 a 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 14</button>
+          <button type="button" class="q-opt" data-i="1">B. 21</button>
+          <button type="button" class="q-opt" data-i="2">C. 15</button>
+          <button type="button" class="q-opt" data-i="3">D. 10</button>
+        </div>
+        <div class="q-exp">解析：設 a＝2k、b＝3k，則 5k＝35 ⇒ k＝7，故 a＝2×7＝<strong>14</strong>（b＝21）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma21" data-cat="func" data-ans="1">
+        <p class="q-stem"><span class="q-tag">正反比</span>21. 若 y 與 x 成反比，且 x＝3 時 y＝8，則當 x＝6 時 y＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 16</button>
+          <button type="button" class="q-opt" data-i="1">B. 4</button>
+          <button type="button" class="q-opt" data-i="2">C. 2</button>
+          <button type="button" class="q-opt" data-i="3">D. 12</button>
+        </div>
+        <div class="q-exp">解析：反比代表乘積固定：xy＝3×8＝24；x＝6 時 y＝24÷6＝<strong>4</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma22" data-cat="func" data-ans="3">
+        <p class="q-stem"><span class="q-tag">二次函數</span>22. 二次函數 y＝(x − 2)²＋3 的頂點坐標與開口方向為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. (−2, 3)，開口向下</button>
+          <button type="button" class="q-opt" data-i="1">B. (−2, 3)，開口向上</button>
+          <button type="button" class="q-opt" data-i="2">C. (2, −3)，開口向上</button>
+          <button type="button" class="q-opt" data-i="3">D. (2, 3)，開口向上</button>
+        </div>
+        <div class="q-exp">解析：頂點式 y＝a(x−h)²＋k 中 h＝2、k＝3，且 a＝1＞0，故為<strong>(2, 3)，開口向上</strong>（有最小值 3）。</div>
+      </div>
+
+      <!-- 4. 乘法公式／平方根畢氏／因式分解／一元二次 (10) -->
+      <div class="q-item" data-qid="ma23" data-cat="alg" data-ans="2">
+        <p class="q-stem"><span class="q-tag">乘法公式</span>23. 已知 a＋b＝7 且 ab＝10，則 a²＋b² 的值為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 49</button>
+          <button type="button" class="q-opt" data-i="1">B. 39</button>
+          <button type="button" class="q-opt" data-i="2">C. 29</button>
+          <button type="button" class="q-opt" data-i="3">D. 19</button>
+        </div>
+        <div class="q-exp">解析：由 (a＋b)²＝a²＋2ab＋b² 得 a²＋b²＝7² − 2×10＝49−20＝<strong>29</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma24" data-cat="alg" data-ans="0">
+        <p class="q-stem"><span class="q-tag">乘法公式</span>24. 利用平方差公式計算 102 × 98＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 9996</button>
+          <button type="button" class="q-opt" data-i="1">B. 9998</button>
+          <button type="button" class="q-opt" data-i="2">C. 10004</button>
+          <button type="button" class="q-opt" data-i="3">D. 9992</button>
+        </div>
+        <div class="q-exp">解析：(100＋2)(100−2)＝100² − 2²＝10000 − 4＝<strong>9996</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma25" data-cat="alg" data-ans="1">
+        <p class="q-stem"><span class="q-tag">平方根</span>25. 化簡 √18 ＋ √8 的結果為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. √26</button>
+          <button type="button" class="q-opt" data-i="1">B. 5√2</button>
+          <button type="button" class="q-opt" data-i="2">C. 6√2</button>
+          <button type="button" class="q-opt" data-i="3">D. 4√2</button>
+        </div>
+        <div class="q-exp">解析：√18＝3√2，√8＝2√2，相加得 <strong>5√2</strong>（陷阱：根號不可直接相加變 √26）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma26" data-cat="alg" data-ans="3">
+        <p class="q-stem"><span class="q-tag">畢氏定理</span>26. 一直角三角形兩股長為 5 與 12，則斜邊長為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 14</button>
+          <button type="button" class="q-opt" data-i="1">B. 17</button>
+          <button type="button" class="q-opt" data-i="2">C. 15</button>
+          <button type="button" class="q-opt" data-i="3">D. 13</button>
+        </div>
+        <div class="q-exp">解析：5²＋12²＝25＋144＝169＝13²，故斜邊為 <strong>13</strong>（必背組：3-4-5、5-12-13、8-15-17）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma27" data-cat="alg" data-ans="2">
+        <p class="q-stem"><span class="q-tag">畢氏定理</span>27. 一直角三角形兩股長為 6 與 8，則此三角形的周長為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 10</button>
+          <button type="button" class="q-opt" data-i="1">B. 20</button>
+          <button type="button" class="q-opt" data-i="2">C. 24</button>
+          <button type="button" class="q-opt" data-i="3">D. 28</button>
+        </div>
+        <div class="q-exp">解析：斜邊＝√(6²＋8²)＝10，故周長＝6＋8＋10＝<strong>24</strong>（陷阱：別忘記問的是周長不是斜邊）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma28" data-cat="alg" data-ans="0">
+        <p class="q-stem"><span class="q-tag">因式分解</span>28. 將 x² − 5x＋6 因式分解的結果為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. (x−2)(x−3)</button>
+          <button type="button" class="q-opt" data-i="1">B. (x+2)(x+3)</button>
+          <button type="button" class="q-opt" data-i="2">C. (x−1)(x−6)</button>
+          <button type="button" class="q-opt" data-i="3">D. (x+1)(x−6)</button>
+        </div>
+        <div class="q-exp">解析：十字交乘：(−2)×(−3)＝＋6 且 (−2)＋(−3)＝−5，故為 <strong>(x−2)(x−3)</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma29" data-cat="alg" data-ans="1">
+        <p class="q-stem"><span class="q-tag">因式分解</span>29. 將 9x² − 16 因式分解的結果為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. (3x−4)²</button>
+          <button type="button" class="q-opt" data-i="1">B. (3x+4)(3x−4)</button>
+          <button type="button" class="q-opt" data-i="2">C. (9x+4)(x−4)</button>
+          <button type="button" class="q-opt" data-i="3">D. (3x+16)(3x−1)</button>
+        </div>
+        <div class="q-exp">解析：平方差公式 a²−b²＝(a+b)(a−b)，故 (3x)² − 4²＝<strong>(3x+4)(3x−4)</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma30" data-cat="alg" data-ans="3">
+        <p class="q-stem"><span class="q-tag">一元二次</span>30. 一元二次方程式 x² − 6x＋9＝0 的解為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 無實數解</button>
+          <button type="button" class="q-opt" data-i="1">B. x＝−3（重根）</button>
+          <button type="button" class="q-opt" data-i="2">C. x＝3 或 −3</button>
+          <button type="button" class="q-opt" data-i="3">D. x＝3（重根）</button>
+        </div>
+        <div class="q-exp">解析：判別式 D＝(−6)² − 4×1×9＝0，原式＝(x−3)²＝0，故為 <strong>x＝3（重根）</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma31" data-cat="alg" data-ans="2">
+        <p class="q-stem"><span class="q-tag">一元二次</span>31. 判斷一元二次方程式 x² − 2x＋5＝0 的實數解情形為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 兩相異實數解</button>
+          <button type="button" class="q-opt" data-i="1">B. 重根（兩相等實數解）</button>
+          <button type="button" class="q-opt" data-i="2">C. 無實數解</button>
+          <button type="button" class="q-opt" data-i="3">D. 無限多組解</button>
+        </div>
+        <div class="q-exp">解析：判別式 D＝(−2)² − 4×1×5＝4−20＝−16 ＜ 0，故此方程式<strong>無實數解</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma32" data-cat="alg" data-ans="0">
+        <p class="q-stem"><span class="q-tag">一元二次</span>32. 解方程式 (x − 1)²＝16，求 x＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5 或 −3</button>
+          <button type="button" class="q-opt" data-i="1">B. 5</button>
+          <button type="button" class="q-opt" data-i="2">C. 17 或 −15</button>
+          <button type="button" class="q-opt" data-i="3">D. 4 或 −4</button>
+        </div>
+        <div class="q-exp">解析：兩邊開平方得 x−1＝±4（陷阱：不可漏掉負號），故 x＝1＋4＝5 或 1−4＝−3，即<strong>5 或 −3</strong>。</div>
+      </div>
+
+      <!-- 5. 數列與統計機率 (6) -->
+      <div class="q-item" data-qid="ma33" data-cat="stat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">等差數列</span>33. 一等差數列首項 a₁＝3、公差 d＝4，則第 10 項 a₁₀＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 43</button>
+          <button type="button" class="q-opt" data-i="1">B. 39</button>
+          <button type="button" class="q-opt" data-i="2">C. 36</button>
+          <button type="button" class="q-opt" data-i="3">D. 35</button>
+        </div>
+        <div class="q-exp">解析：a₁₀＝a₁＋(10−1)d＝3＋9×4＝3＋36＝<strong>39</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma34" data-cat="stat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">等差級數</span>34. 計算等差級數 2＋4＋6＋…＋20 的和為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 100</button>
+          <button type="button" class="q-opt" data-i="1">B. 120</button>
+          <button type="button" class="q-opt" data-i="2">C. 220</button>
+          <button type="button" class="q-opt" data-i="3">D. 110</button>
+        </div>
+        <div class="q-exp">解析：共 10 項，S₁₀＝n(a₁+aₙ)/2＝10×(2+20)÷2＝<strong>110</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma35" data-cat="stat" data-ans="0">
+        <p class="q-stem"><span class="q-tag">等比數列</span>35. 一等比數列首項 a₁＝2、公比 r＝3，則第 4 項 a₄＝？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 54</button>
+          <button type="button" class="q-opt" data-i="1">B. 18</button>
+          <button type="button" class="q-opt" data-i="2">C. 24</button>
+          <button type="button" class="q-opt" data-i="3">D. 162</button>
+        </div>
+        <div class="q-exp">解析：a₄＝a₁×r³＝2×3³＝2×27＝<strong>54</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma36" data-cat="stat" data-ans="2">
+        <p class="q-stem"><span class="q-tag">統計四分位距</span>36. 資料 2, 4, 6, 8, 10, 12, 14 的四分位距（IQR）為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 6</button>
+          <button type="button" class="q-opt" data-i="1">B. 12</button>
+          <button type="button" class="q-opt" data-i="2">C. 8</button>
+          <button type="button" class="q-opt" data-i="3">D. 10</button>
+        </div>
+        <div class="q-exp">解析：中位數為 8；前半（2,4,6）中位數 Q₁＝4，後半（10,12,14）中位數 Q₃＝12，故 IQR＝Q₃−Q₁＝12−4＝<strong>8</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma37" data-cat="stat" data-ans="1">
+        <p class="q-stem"><span class="q-tag">機率</span>37. 同時投擲兩顆公正六面骰子，點數和恰好為 7 的機率為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 1/12</button>
+          <button type="button" class="q-opt" data-i="1">B. 1/6</button>
+          <button type="button" class="q-opt" data-i="2">C. 1/9</button>
+          <button type="button" class="q-opt" data-i="3">D. 7/36</button>
+        </div>
+        <div class="q-exp">解析：全部情形 36 種，和為 7 有 (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) 共 6 種，機率＝6/36＝<strong>1/6</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma38" data-cat="stat" data-ans="3">
+        <p class="q-stem"><span class="q-tag">機率</span>38. 袋中有 3 顆紅球與 2 顆藍球，隨機抽 1 球為紅球的機率為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 2/5</button>
+          <button type="button" class="q-opt" data-i="1">B. 1/3</button>
+          <button type="button" class="q-opt" data-i="2">C. 1/2</button>
+          <button type="button" class="q-opt" data-i="3">D. 3/5</button>
+        </div>
+        <div class="q-exp">解析：總球數 3＋2＝5，紅球 3 顆，故機率為 <strong>3/5</strong>。</div>
+      </div>
+
+      <!-- 6. 平行四邊形／全等／相似／圓／三心／三視圖 (12) -->
+      <div class="q-item" data-qid="ma39" data-cat="geo" data-ans="0">
+        <p class="q-stem"><span class="q-tag">平行四邊形</span>39. 平行四邊形 ABCD 中，若 ∠A＝65°，則鄰角 ∠B 為幾度？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 115°</button>
+          <button type="button" class="q-opt" data-i="1">B. 65°</button>
+          <button type="button" class="q-opt" data-i="2">C. 125°</button>
+          <button type="button" class="q-opt" data-i="3">D. 25°</button>
+        </div>
+        <div class="q-exp">解析：平行四邊形「鄰角互補」（對角相等），故 ∠B＝180° − 65°＝<strong>115°</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma40" data-cat="geo" data-ans="2">
+        <p class="q-stem"><span class="q-tag">平行四邊形</span>40. 平行四邊形 ABCD 的兩鄰邊 AB＝7、BC＝5，則其周長為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 12</button>
+          <button type="button" class="q-opt" data-i="1">B. 35</button>
+          <button type="button" class="q-opt" data-i="2">C. 24</button>
+          <button type="button" class="q-opt" data-i="3">D. 19</button>
+        </div>
+        <div class="q-exp">解析：平行四邊形兩對邊分別相等，周長＝2×(7＋5)＝<strong>24</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma41" data-cat="geo" data-ans="1">
+        <p class="q-stem"><span class="q-tag">三角形角度</span>41. 已知一三角形其中兩個內角分別為 50° 與 60°，則第三個內角為幾度？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 110°</button>
+          <button type="button" class="q-opt" data-i="1">B. 70°</button>
+          <button type="button" class="q-opt" data-i="2">C. 80°</button>
+          <button type="button" class="q-opt" data-i="3">D. 60°</button>
+        </div>
+        <div class="q-exp">解析：三角形內角和恆為 180°，第三角＝180°−50°−60°＝<strong>70°</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma42" data-cat="geo" data-ans="3">
+        <p class="q-stem"><span class="q-tag">外角定理</span>42. 三角形某一外角與不相鄰的兩內角分別為 45° 與 55°，則此外角為幾度？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 80°</button>
+          <button type="button" class="q-opt" data-i="1">B. 90°</button>
+          <button type="button" class="q-opt" data-i="2">C. 110°</button>
+          <button type="button" class="q-opt" data-i="3">D. 100°</button>
+        </div>
+        <div class="q-exp">解析：三角形外角等於不相鄰兩內角和：45°＋55°＝<strong>100°</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma43" data-cat="geo" data-ans="2">
+        <p class="q-stem"><span class="q-tag">全等性質</span>43. 下列哪一組條件「無法」保證兩個三角形全等？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. SSS</button>
+          <button type="button" class="q-opt" data-i="1">B. ASA</button>
+          <button type="button" class="q-opt" data-i="2">C. SSA（邊邊角）</button>
+          <button type="button" class="q-opt" data-i="3">D. RHS</button>
+        </div>
+        <div class="q-exp">解析：全等五大性質為 SSS、SAS、ASA、AAS、RHS；<strong>SSA（邊邊角）</strong>與 AAA 皆不能保證全等。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma44" data-cat="geo" data-ans="0">
+        <p class="q-stem"><span class="q-tag">相似形</span>44. 兩個相似三角形的對應邊長比為 2：3，則其面積比為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 4：9</button>
+          <button type="button" class="q-opt" data-i="1">B. 2：3</button>
+          <button type="button" class="q-opt" data-i="2">C. 8：27</button>
+          <button type="button" class="q-opt" data-i="3">D. 3：2</button>
+        </div>
+        <div class="q-exp">解析：相似形的「面積比＝邊長平方比」，故 2²：3²＝<strong>4：9</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma45" data-cat="geo" data-ans="1">
+        <p class="q-stem"><span class="q-tag">相似應用</span>45. 同一時間，高 1.6 m 的人影長 4 m，旁邊大樹影長 10 m，則大樹高幾公尺？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 3.2 m</button>
+          <button type="button" class="q-opt" data-i="1">B. 4 m</button>
+          <button type="button" class="q-opt" data-i="2">C. 5 m</button>
+          <button type="button" class="q-opt" data-i="3">D. 2.5 m</button>
+        </div>
+        <div class="q-exp">解析：同時間太陽光線平行形成相似三角形：樹高÷10＝1.6÷4 ⇒ 樹高＝<strong>4 m</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma46" data-cat="geo" data-ans="3">
+        <p class="q-stem"><span class="q-tag">圓的性質</span>46. 同一個圓上，若某段弧所對的圓心角為 110°，則該弧所對的圓周角為幾度？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 110°</button>
+          <button type="button" class="q-opt" data-i="1">B. 220°</button>
+          <button type="button" class="q-opt" data-i="2">C. 70°</button>
+          <button type="button" class="q-opt" data-i="3">D. 55°</button>
+        </div>
+        <div class="q-exp">解析：同弧所對「圓周角＝½ 圓心角」，故 110°÷2＝<strong>55°</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma47" data-cat="geo" data-ans="2">
+        <p class="q-stem"><span class="q-tag">圓的性質</span>47. 在圓內，半圓（直徑）所對的圓周角恆為幾度？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 60°</button>
+          <button type="button" class="q-opt" data-i="1">B. 180°</button>
+          <button type="button" class="q-opt" data-i="2">C. 90°</button>
+          <button type="button" class="q-opt" data-i="3">D. 45°</button>
+        </div>
+        <div class="q-exp">解析：半圓圓心角為 180°，故其所對圓周角恆為 180°÷2＝<strong>90°</strong>（直角）。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma48" data-cat="geo" data-ans="0">
+        <p class="q-stem"><span class="q-tag">外心</span>48. 一直角三角形三邊長為 6, 8, 10，則其外接圓半徑為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 5</button>
+          <button type="button" class="q-opt" data-i="1">B. 10</button>
+          <button type="button" class="q-opt" data-i="2">C. 4</button>
+          <button type="button" class="q-opt" data-i="3">D. 3</button>
+        </div>
+        <div class="q-exp">解析：直角三角形的「外心就在斜邊中點」，故外接圓半徑＝斜邊÷2＝10÷2＝<strong>5</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma49" data-cat="geo" data-ans="1">
+        <p class="q-stem"><span class="q-tag">重心</span>49. 三角形中若一條中線長 12，則該中線上「頂點到重心」的距離為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 4</button>
+          <button type="button" class="q-opt" data-i="1">B. 8</button>
+          <button type="button" class="q-opt" data-i="2">C. 6</button>
+          <button type="button" class="q-opt" data-i="3">D. 9</button>
+        </div>
+        <div class="q-exp">解析：重心將中線分為「頂點到重心：重心到邊中點＝2：1」，故頂點到重心＝12×(2/3)＝<strong>8</strong>。</div>
+      </div>
+
+      <div class="q-item" data-qid="ma50" data-cat="geo" data-ans="3">
+        <p class="q-stem"><span class="q-tag">三視圖</span>50. 一個直立圓柱體，若由「正前方（前視）」與「正上方（上視）」觀看，看到的圖形依序為何？</p>
+        <div class="q-opts">
+          <button type="button" class="q-opt" data-i="0">A. 圓形、圓形</button>
+          <button type="button" class="q-opt" data-i="1">B. 三角形、圓形</button>
+          <button type="button" class="q-opt" data-i="2">C. 長方形、長方形</button>
+          <button type="button" class="q-opt" data-i="3">D. 長方形、圓形</button>
+        </div>
+        <div class="q-exp">解析：直立圓柱體側面平行投影為<strong>長方形</strong>（前視／右視），頂面正視投影為<strong>圓形</strong>（上視），故依序為<strong>長方形、圓形</strong>。</div>
+      </div>
+    </div>
+  </div>
+
+  <script id="clock-js">
+    (function(){
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const tick = () => {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script id="theme-ctrl">
+    (function(){
+      const K = 'capexam_theme', btn = document.getElementById('themeBtn');
+      function apply(t, anim){
+        if (anim) {
+          document.documentElement.classList.add('theme-fade');
+          setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'light' ? '深色' : '淺色';
+      }
+      apply(localStorage.getItem(K) || 'dark', false);
+      if (btn) btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(K, next); apply(next, true);
+      });
+    })();
+  </script>
+  <script id="fs-ctrl">
+    (function(){
+      const K = 'capexam_fs_v2';
+      const apply = v => {
+        document.documentElement.setAttribute('data-fs', v);
+        document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === v));
+      };
+      apply(localStorage.getItem(K) || 'md');
+      document.querySelectorAll('.fs-btn').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem(K, b.dataset.fs); apply(b.dataset.fs);
+      }));
+    })();
+  </script>
+  <script id="quiz-shuffle-js">
+    (function(){
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const WRONG_KEY = 'capexam_wrong_' + decodeURIComponent(location.pathname);
+      const items = Array.from(document.querySelectorAll('.q-item[data-ans]'));
+      const shownEl = document.getElementById('qShown');
+      const doneEl = document.getElementById('qDone');
+      const rightEl = document.getElementById('qRight');
+      const accEl = document.getElementById('qAcc');
+      const wrongCntEl = document.getElementById('qWrongCnt');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const btnRand10 = document.getElementById('btnRand10');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnWrongOnly = document.getElementById('btnWrongOnly');
+      const btnReset = document.getElementById('qReset');
+      const chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+
+      let mode = 'all';
+      let activeCat = 'all';
+      let randSet = new Set();
+      let wrongSet = new Set();
+      try { wrongSet = new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch(e) {}
+
+      function saveWrong() {
+        try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongSet))); } catch(e) {}
+      }
+
+      function updateStats() {
+        const visible = items.filter(it => !it.classList.contains('hidden'));
+        const answered = visible.filter(it => it.classList.contains('answered'));
+        const right = answered.filter(it => it.dataset.isRight === '1');
+        if (shownEl) shownEl.textContent = String(visible.length);
+        if (doneEl) doneEl.textContent = String(answered.length);
+        if (rightEl) rightEl.textContent = String(right.length);
+        if (accEl) accEl.textContent = answered.length ? Math.round((right.length / answered.length) * 100) + '%' : '0%';
+        if (wrongCntEl) wrongCntEl.textContent = String(wrongSet.size);
+        if (emptyMsg) emptyMsg.classList.toggle('show', visible.length === 0);
+      }
+
+      function applyFilter() {
+        btnRand10.classList.toggle('active', mode === 'rand10');
+        btnShowAll.classList.toggle('active', mode === 'all');
+        btnWrongOnly.classList.toggle('active', mode === 'wrong');
+        chips.forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+        items.forEach(it => {
+          const catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+          let modeOk = true;
+          if (mode === 'rand10') modeOk = randSet.has(it.dataset.qid);
+          else if (mode === 'wrong') modeOk = wrongSet.has(it.dataset.qid);
+          it.classList.toggle('hidden', !(catOk && modeOk));
+        });
+        updateStats();
+      }
+
+      function shuffleAndBind(item) {
+        const optsWrap = item.querySelector('.q-opts');
+        if (!optsWrap) return;
+        const oldBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        if (oldBtns.length < 2) return;
+        const curAns = Number(item.dataset.ans);
+        const pairs = oldBtns.map(btn => ({
+          btn: btn.cloneNode(true),
+          isCorrect: Number(btn.dataset.i) === curAns
+        }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        optsWrap.innerHTML = '';
+        let newAns = 0;
+        pairs.forEach((p, idx) => {
+          p.btn.disabled = false;
+          p.btn.classList.remove('correct', 'wrong');
+          p.btn.dataset.i = String(idx);
+          p.btn.textContent = p.btn.textContent.replace(/^[A-D]\.\s*/, LETTERS[idx] + '. ');
+          if (p.isCorrect) newAns = idx;
+          optsWrap.appendChild(p.btn);
+        });
+        item.dataset.ans = String(newAns);
+        item.dataset.isRight = '';
+        item.classList.remove('answered');
+
+        const freshBtns = Array.from(optsWrap.querySelectorAll('.q-opt'));
+        freshBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (item.classList.contains('answered')) return;
+            item.classList.add('answered');
+            const liveAns = Number(item.dataset.ans);
+            const qid = item.dataset.qid;
+            if (Number(btn.dataset.i) === liveAns) {
+              btn.classList.add('correct');
+              item.dataset.isRight = '1';
+              if (wrongSet.delete(qid)) saveWrong();
+            } else {
+              btn.classList.add('wrong');
+              item.dataset.isRight = '0';
+              const rightBtn = optsWrap.querySelector('.q-opt[data-i="' + liveAns + '"]');
+              if (rightBtn) rightBtn.classList.add('correct');
+              wrongSet.add(qid);
+              saveWrong();
+            }
+            freshBtns.forEach(b => { b.disabled = true; });
+            updateStats();
+          });
+        });
+      }
+
+      function pickRand10() {
+        const pool = items.filter(it => activeCat === 'all' || it.dataset.cat === activeCat);
+        const copy = pool.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        randSet = new Set(copy.slice(0, 10).map(it => it.dataset.qid));
+      }
+
+      function resetQuiz() {
+        items.forEach(shuffleAndBind);
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }
+
+      items.forEach(shuffleAndBind);
+      applyFilter();
+
+      btnRand10.addEventListener('click', () => {
+        mode = 'rand10';
+        pickRand10();
+        items.forEach(it => { if (randSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnShowAll.addEventListener('click', () => { mode = 'all'; applyFilter(); });
+      btnWrongOnly.addEventListener('click', () => {
+        mode = 'wrong';
+        items.forEach(it => { if (wrongSet.has(it.dataset.qid)) shuffleAndBind(it); });
+        applyFilter();
+      });
+      btnReset.addEventListener('click', resetQuiz);
+      chips.forEach(c => c.addEventListener('click', () => {
+        activeCat = c.dataset.cat;
+        if (mode === 'rand10') pickRand10();
+        applyFilter();
+      }));
+    })();
+  </script>
+  <script src="../search_popup.js" defer></script>
+</body>
+</html>
