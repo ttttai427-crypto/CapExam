@@ -338,6 +338,83 @@
     .ann-box.open { display: block; }
     .ann-box b { color: var(--strong); }
   </style>
+  <style id="geo-map-style">
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .map-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 14px 16px 12px;
+    }
+    .map-title {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--strong);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .geo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .geo-svg text {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      fill: var(--fg);
+      font-size: 12.5px;
+    }
+    .geo-svg .t-strong { fill: var(--strong); font-weight: 700; font-size: 13px; }
+    .geo-svg .t-muted { fill: var(--muted); font-size: 11.5px; }
+    .fig-split {
+      display: grid;
+      grid-template-columns: minmax(190px, 1fr) minmax(200px, 1.18fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .tri-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tri-heading {
+      font-size: 0.84em;
+      font-weight: 700;
+      color: var(--strong);
+      margin-bottom: 2px;
+    }
+    .tri-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--head);
+      padding: 8px 11px;
+      line-height: 1.42;
+    }
+    .tri-card .tri-name {
+      font-size: 0.84em;
+      font-weight: 700;
+      color: var(--strong);
+    }
+    .tri-card .tri-desc {
+      font-size: 0.76em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    @media (max-width: 600px) {
+      .fig-split { grid-template-columns: 1fr; }
+    }
+    .map-note {
+      margin-top: 8px;
+      font-size: 0.8em;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
   <style id="responsive-print-css">
     @media (max-width: 768px) {
       body { padding: 10px 8px 36px !important; }
@@ -535,33 +612,36 @@
     <h2>重點概念圖解（圓・三心・二次函數）</h2>
     <div class="map-grid" style="margin-bottom:24px;">
       <div class="map-card">
-        <div class="map-title">圖一：圓心角 vs. 圓周角（2 倍關係）</div>
-        <svg class="geo-svg" viewBox="0 0 600 245" role="img" aria-label="圓心角與圓周角示意圖">
-          <circle cx="170" cy="128" r="82" fill="none" stroke="var(--strong)" stroke-width="2.2"/>
-          <circle cx="170" cy="128" r="3.5" fill="var(--strong)"/>
-          <line x1="170" y1="128" x2="108" y2="182" stroke="var(--strong)" stroke-width="1.8"/>
-          <line x1="170" y1="128" x2="232" y2="182" stroke="var(--strong)" stroke-width="1.8"/>
-          <line x1="170" y1="46" x2="108" y2="182" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <line x1="170" y1="46" x2="232" y2="182" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="170" y="34" class="t-strong" text-anchor="middle">圓周角 θ</text>
-          <text x="170" y="156" class="t-strong" text-anchor="middle">圓心角 2θ</text>
-          <text x="170" y="232" class="t-muted" text-anchor="middle">同弧：圓周角＝½圓心角</text>
-
-          <line x1="300" y1="24" x2="300" y2="225" stroke="var(--line)" stroke-dasharray="3 3"/>
-
-          <text x="330" y="46" class="t-strong">三角形「三心」速判表</text>
-          <rect x="330" y="62" width="246" height="44" rx="6" fill="var(--head)" stroke="var(--line-strong)"/>
-          <text x="344" y="81" class="t-strong">外心（中垂線）</text>
-          <text x="344" y="98" class="t-muted">到三頂點等距・直角在斜邊中點</text>
-
-          <rect x="330" y="118" width="246" height="44" rx="6" fill="var(--head)" stroke="var(--line-strong)"/>
-          <text x="344" y="137" class="t-strong">內心（角平分線）</text>
-          <text x="344" y="154" class="t-muted">到三邊等距・r＝2×面積÷周長</text>
-
-          <rect x="330" y="174" width="246" height="44" rx="6" fill="var(--head)" stroke="var(--line-strong)"/>
-          <text x="344" y="193" class="t-strong">重心（中線）</text>
-          <text x="344" y="210" class="t-muted">頂點到重心：重心到邊中點＝2：1</text>
-        </svg>
+        <div class="map-title">圖一：圓心角 vs. 圓周角（2 倍關係）與三角形三心</div>
+        <div class="fig-split">
+          <svg class="geo-svg" viewBox="0 0 280 245" role="img" aria-label="圓心角與圓周角示意圖">
+            <circle cx="140" cy="124" r="78" fill="none" stroke="var(--strong)" stroke-width="2.2"/>
+            <circle cx="140" cy="124" r="3.5" fill="var(--strong)"/>
+            <line x1="140" y1="124" x2="82" y2="176" stroke="var(--strong)" stroke-width="1.8"/>
+            <line x1="140" y1="124" x2="198" y2="176" stroke="var(--strong)" stroke-width="1.8"/>
+            <path d="M119.1,142.7 A28,28 0 0,0 160.9,142.7" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+            <line x1="140" y1="46" x2="82" y2="176" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="140" y1="46" x2="198" y2="176" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="140" y="30" class="t-strong" text-anchor="middle">圓周角 θ</text>
+            <text x="140" y="182" class="t-strong" text-anchor="middle">圓心角 2θ</text>
+            <text x="140" y="232" class="t-muted" text-anchor="middle">同弧：圓周角＝½圓心角</text>
+          </svg>
+          <div class="tri-cards">
+            <div class="tri-heading">三角形「三心」速判表</div>
+            <div class="tri-card">
+              <div class="tri-name">外心（中垂線）</div>
+              <div class="tri-desc">到三頂點等距・直角在斜邊中點</div>
+            </div>
+            <div class="tri-card">
+              <div class="tri-name">內心（角平分線）</div>
+              <div class="tri-desc">到三邊等距・r＝2×面積÷周長</div>
+            </div>
+            <div class="tri-card">
+              <div class="tri-name">重心（中線）</div>
+              <div class="tri-desc">頂點到重心：重心到邊中點＝2：1</div>
+            </div>
+          </div>
+        </div>
         <div class="map-note">秒記口訣：<strong>外中頂、內角邊、重中二比一</strong>；半圓所對圓周角恆為 <strong>90°</strong>。</div>
       </div>
       <div class="map-card">
